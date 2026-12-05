@@ -21,6 +21,7 @@ html,body{height:100%;overflow:hidden;background:var(--sky);color:var(--ivory);f
   overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #gl{position:fixed;inset:0;z-index:1;display:block}
+#fx{position:fixed;inset:0;z-index:6;pointer-events:none;width:100%;height:100%}
 .glow{text-shadow:0 0 18px rgba(255,200,120,.55),0 0 2px rgba(255,230,180,.6)}
 
 /* ---------- Welcome ---------- */
@@ -131,6 +132,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 </head>
 <body>
 <canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
 
 <!-- Welcome -->
 <div id="welcome">
@@ -189,7 +191,8 @@ body.inside .hud{opacity:1;pointer-events:auto}
     <div class="sep" style="--i:1;margin:14px auto"></div>
     <p class="lead glow" style="--i:1;font-size:1.2rem">As we begin our life together,<br>we would love to have you with us.<br>Your presence and blessings<br>will make our day complete.</p>
     <p class="it" style="--i:2;margin-top:14px;font-size:1rem">With love &amp; prayers,</p>
-    <div class="name glow" style="--i:3;font-size:clamp(2.4rem,11vw,3.4rem);margin-top:4px;line-height:1.05">Nancy <span style="font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold)">&amp;</span> Ajay</div>
+    <div class="name glow" id="names" style="--i:3;font-size:clamp(2.4rem,11vw,3.4rem);margin-top:4px;line-height:1.05;pointer-events:auto;cursor:pointer"><span id="nN">Nancy</span> <span style="font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold)">&amp;</span> <span id="nA">Ajay</span></div>
+    <p class="eb" id="namesHint" style="--i:4;margin-top:10px;color:rgba(246,227,184,.55);letter-spacing:.3em">tap our names ♡</p>
   </div>
 </div>
 
@@ -654,6 +657,37 @@ function updateStar(dt,t){
   star.hist.unshift(star.s.position.clone()); if(star.hist.length>28) star.hist.pop();
   star.trail.forEach((tr,i)=>{ const h=star.hist[i*2]; if(!h){ tr.visible=false; return; } tr.visible=true; tr.position.copy(h); tr.scale.setScalar(.35*(1-i/14)); tr.material.opacity=.55*(1-i/14)*star.s.material.opacity; });
 }
+
+/* =================== TAP OUR NAMES: two lights become a heart =================== */
+const fx=$('#fx'), fxc=fx.getContext('2d'); let fxRun=null;
+function fxSize(){ const d=Math.min(devicePixelRatio,2); fx.width=innerWidth*d; fx.height=innerHeight*d; fxc.setTransform(d,0,0,d,0,0); } fxSize(); addEventListener('resize',fxSize);
+function center(el){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; }
+function glowDot(x,y,r,a,hot){ const g=fxc.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(255,${hot?250:236},${hot?235:200},${a})`); g.addColorStop(.35,`rgba(255,196,110,${a*.55})`); g.addColorStop(1,'rgba(255,160,70,0)');
+  fxc.fillStyle=g; fxc.beginPath(); fxc.arc(x,y,r,0,Math.PI*2); fxc.fill(); }
+function heartPt(t,S){ const x=16*Math.pow(Math.sin(t),3), y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t); return {x:x*S/16,y:-y*S/16}; }
+function heartFx(){ if(fxRun) return; const A=center($('#nN')), B=center($('#nA')), box=$('#names').getBoundingClientRect();
+  const S=Math.min(innerWidth*.2,100), M={x:(A.x+B.x)/2,y:box.bottom+S*.78+14};
+  const P=[...Array(90)].map((_,i)=>{ const tt=i/90*Math.PI*2, h=heartPt(tt,S); return {tx:M.x+h.x,ty:M.y+h.y,ph:Math.random()*6,vx:(Math.random()-.5)*.6,vy:-Math.random()*.8-.2}; });
+  const t0=performance.now();
+  fxRun=true;
+  (function frame(now){ const t=(now-t0)/1000; fxc.clearRect(0,0,innerWidth,innerHeight); fxc.globalCompositeOperation='lighter';
+    if(t<1.4){ // two lights rise from the names and circle each other
+      const q=t/1.4, e=q*q*(3-2*q), ang=e*Math.PI*3, rad=(1-e)*Math.hypot(B.x-A.x,B.y-A.y)/2;
+      const cx=A.x+(M.x-A.x)*e*.0+(B.x-A.x)/2, cy=A.y+(M.y-A.y)*e;
+      [[0,1],[Math.PI,1]].forEach(([o])=>{ const x=cx+Math.cos(ang+o)*rad, y=cy+Math.sin(ang+o)*rad*.45; glowDot(x,y,16,1,true); glowDot(x,y,40,.35); });
+    } else if(t<2.8){ // they meet in a flash and draw a heart
+      const q=(t-1.4)/1.4, e=1-Math.pow(1-q,3); if(q<.25) glowDot(M.x,M.y,70*(1-q*4)+20,1-q*3,true);
+      P.forEach((p,i)=>{ const x=M.x+(p.tx-M.x)*e, y=M.y+(p.ty-M.y)*e; glowDot(x,y,5+Math.sin(t*9+p.ph),.95,i%3===0); });
+      fxc.strokeStyle=`rgba(255,210,140,${e*.45})`; fxc.lineWidth=1.6; fxc.beginPath(); P.forEach((p,i)=>{ const x=M.x+(p.tx-M.x)*e, y=M.y+(p.ty-M.y)*e; i?fxc.lineTo(x,y):fxc.moveTo(x,y); }); fxc.closePath(); fxc.stroke();
+    } else if(t<5.2){ // the heart glows, beats, and drifts up into the sky as sparks
+      const q=(t-2.8)/2.4, beat=1+.07*Math.max(0,Math.sin(t*6))*(q<.6?1:0), fade=q<.55?1:1-(q-.55)/.45;
+      fxc.fillStyle=`rgba(255,170,90,${.10*fade})`; fxc.beginPath(); P.forEach((p,i)=>{ const x=M.x+(p.tx-M.x)*beat, y=M.y+(p.ty-M.y)*beat; i?fxc.lineTo(x,y):fxc.moveTo(x,y); }); fxc.closePath(); fxc.fill();
+      fxc.strokeStyle=`rgba(255,215,150,${.55*fade})`; fxc.lineWidth=1.8; fxc.stroke();
+      P.forEach((p,i)=>{ const drift=q>.55?(q-.55)*60:0; const x=M.x+(p.tx-M.x)*beat+p.vx*drift, y=M.y+(p.ty-M.y)*beat+p.vy*drift*1.5; glowDot(x,y,5+Math.sin(t*9+p.ph)*1.5,fade,i%3===0); });
+    } else { fxc.clearRect(0,0,innerWidth,innerHeight); fxRun=null; return; }
+    requestAnimationFrame(frame); })(t0);
+  $('#namesHint').style.opacity='0'; }
+$('#names').addEventListener('click',e=>{ e.stopPropagation(); heartFx(); });
 
 /* =================== ACTIONS =================== */
 const ICON={
