@@ -480,24 +480,61 @@ for(let i=0;i<P/2;i++) strand(poles[i],poles[i+P/2],1.25);
 const bulbs=new THREE.Points((()=>{ const n=bulbPos.length/3; return pointsGeo(n,i=>({p:[bulbPos[i*3],bulbPos[i*3+1],bulbPos[i*3+2]],s:rnd(9,13),c:[1,.78,.45]})); })(),twinkleMat(.6));
 bulbs.material.uniforms.uA.value=.95; world.add(bulbs);
 
-/* =================== LANTERNS =================== */
-const lanternGeo=new THREE.LatheGeometry([[0,0],[.15,0],[.2,.06],[.235,.22],[.245,.4],[.22,.5],[.14,.56],[0,.565]].map(([x,y])=>new THREE.Vector2(x,y)),28);
-const paperMat=new THREE.MeshStandardMaterial({color:0xffcf9a,emissive:0xff8a32,emissiveIntensity:1.9,roughness:.9,side:THREE.DoubleSide,transparent:true,opacity:.96});
-const rimMat=new THREE.MeshBasicMaterial({color:0x3a2410});
-const paperDim=new THREE.MeshStandardMaterial({color:0xe8d2b0,emissive:0x3a2210,emissiveIntensity:.6,roughness:.9,side:THREE.DoubleSide,transparent:true,opacity:.96});
+/* =================== LANTERNS: paper sky lanterns =================== */
+// paper textures: fibres, glued panel seams, and a warm glow that is brightest near the flame
+const PANELS=8;
+const paperTex=(()=>{ const W=512,H=512,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  x.fillStyle='#f1d9b0'; x.fillRect(0,0,W,H);
+  for(let k=0;k<2600;k++){ x.strokeStyle=`rgba(${150+Math.random()*60},${110+Math.random()*40},${70},${Math.random()*.12})`; x.lineWidth=Math.random()*1.2+.3; const px=Math.random()*W, py=Math.random()*H, a=Math.random()*Math.PI;
+    x.beginPath(); x.moveTo(px,py); x.lineTo(px+Math.cos(a)*rnd(4,16),py+Math.sin(a)*rnd(4,16)); x.stroke(); }
+  for(let k=0;k<PANELS;k++){ const px=k/PANELS*W; x.fillStyle='rgba(120,70,30,.28)'; x.fillRect(px-2,0,4,H); x.fillStyle='rgba(255,240,210,.25)'; x.fillRect(px+2,0,3,H); }
+  x.fillStyle='rgba(120,70,30,.22)'; x.fillRect(0,H*.08,W,3);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t; })();
+const glowTex=(()=>{ const W=512,H=512,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,H,0,0); g.addColorStop(0,'#ffc878'); g.addColorStop(.18,'#f7a04a'); g.addColorStop(.55,'#e07a2c'); g.addColorStop(.85,'#9a4316'); g.addColorStop(1,'#5a240a');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  const hs=x.createRadialGradient(W/2,H*1.05,10,W/2,H*1.05,H*.55); hs.addColorStop(0,'rgba(255,225,170,.35)'); hs.addColorStop(1,'rgba(255,200,120,0)');
+  for(let k=0;k<=PANELS;k++){ x.save(); x.translate(k/PANELS*W-W/2,0); x.fillStyle=hs; x.fillRect(0,0,W,H); x.restore(); }
+  for(let k=0;k<3200;k++){ x.fillStyle=`rgba(${Math.random()<.5?60:255},${Math.random()<.5?30:200},10,${Math.random()*.07})`; x.fillRect(Math.random()*W,Math.random()*H,rnd(1,6),rnd(1,3)); }
+  for(let k=0;k<PANELS;k++){ const px=k/PANELS*W; x.fillStyle='rgba(70,25,5,.55)'; x.fillRect(px-2,0,4,H); }
+  x.fillStyle='rgba(70,25,5,.4)'; x.fillRect(0,H*.08,W,3);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+// tapered body, rounded top, open bottom
+const lanternGeo=new THREE.LatheGeometry([[.17,0],[.19,.06],[.208,.16],[.222,.28],[.232,.4],[.236,.48],[.232,.535],[.21,.575],[.16,.605],[.09,.622],[0,.628]].map(([x,y])=>new THREE.Vector2(x,y)),PANELS*3);
+const paperMat=new THREE.MeshStandardMaterial({map:paperTex,emissiveMap:glowTex,emissive:0xffffff,emissiveIntensity:1.4,roughness:1,side:THREE.DoubleSide,transparent:true,opacity:.97});
+const paperDim=new THREE.MeshStandardMaterial({map:paperTex,emissive:0x2a1608,emissiveIntensity:1,roughness:1,side:THREE.DoubleSide,transparent:true,opacity:.97});
+const bambooMat=new THREE.MeshStandardMaterial({color:0x8a6236,roughness:.8});
+const wireMatL=new THREE.MeshBasicMaterial({color:0x2a1e14});
+const fuelMat=new THREE.MeshBasicMaterial({color:0xffd8a0});
+const rimGeo=new THREE.TorusGeometry(.17,.007,6,32), wireGeo=new THREE.CylinderGeometry(.0025,.0025,.34,4), fuelGeo=new THREE.BoxGeometry(.05,.018,.05);
+const rimMat=bambooMat;
 function makeLantern(scale=1){
   const g=new THREE.Group();
-  const paper=new THREE.Mesh(lanternGeo,paperMat); g.add(paper);
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(.15,.008,6,24),rimMat); rim.rotation.x=Math.PI/2; rim.position.y=.005; g.add(rim);
-  const flame=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe0a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-  flame.scale.setScalar(.35); flame.position.y=.1; g.add(flame);
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xff9a40,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
-  halo.scale.setScalar(1.8); halo.position.y=.3; g.add(halo);
-  g.scale.setScalar(scale); g.userData={flame,halo}; return g;
+  const paper=new THREE.Mesh(lanternGeo,paperMat); paper.rotation.y=Math.random()*6; g.add(paper);
+  const rim=new THREE.Mesh(rimGeo,bambooMat); rim.rotation.x=Math.PI/2; rim.position.y=.004; g.add(rim);
+  [0,Math.PI/2].forEach(a=>{ const w=new THREE.Mesh(wireGeo,wireMatL); w.rotation.z=Math.PI/2; w.rotation.y=a; w.position.y=.02; g.add(w); });
+  const fuel=new THREE.Mesh(fuelGeo,fuelMat); fuel.position.y=.02; g.add(fuel);
+  const flame=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe6b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  flame.scale.setScalar(.3); flame.position.y=.07; g.add(flame);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xff9a40,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+  halo.scale.setScalar(1.7); halo.position.y=.3; g.add(halo);
+  g.scale.setScalar(scale); g.userData={flame,halo,paper,fuel,ph:Math.random()*9}; return g;
 }
-/* ground lanterns around the lawn */
-for(let i=0;i<12;i++){ const a=i/12*Math.PI*2+rnd(-.2,.2), r=rnd(3.4,6.2); const l=makeLantern(.8); l.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
-  l.rotation.y=Math.random()*3; l.userData.halo.material.opacity=.4; world.add(l); }
+/* lanterns resting on the lawn, each pooling warm light on the grass */
+const poolTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const g=x.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(255,190,110,.55)'); g.addColorStop(.35,'rgba(255,160,80,.22)'); g.addColorStop(1,'rgba(255,140,60,0)'); x.fillStyle=g; x.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const poolGeo=new THREE.PlaneGeometry(1,1);
+const groundLanterns=[];
+function placeGroundLantern(x,z,sc){ const l=makeLantern(sc); l.position.set(x,0,z); l.rotation.set(rnd(-.05,.05),Math.random()*6,rnd(-.05,.05)); l.userData.halo.material.opacity=.38; world.add(l); groundLanterns.push(l);
+  const pool=new THREE.Mesh(poolGeo,new THREE.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+  pool.rotation.x=-Math.PI/2; pool.position.set(x,.015,z); pool.scale.setScalar(2.4*sc); world.add(pool); }
+const GL=reduced?28:72;
+for(let i=0;i<GL;i++){ let a,r,ok,tries=0;
+  do{ a=Math.random()*Math.PI*2; r=2.4+Math.pow(Math.random(),1.1)*10; ok=groundLanterns.every(o=>Math.hypot(o.position.x-Math.cos(a)*r,o.position.z-Math.sin(a)*r)>.75); }while(!ok&&++tries<30);
+  placeGroundLantern(Math.cos(a)*r,Math.sin(a)*r,rnd(.75,1.05));
+  if(Math.random()<.35){ const b=a+rnd(-.12,.12), rr=r+rnd(-.5,.5); placeGroundLantern(Math.cos(b)*rr,Math.sin(b)*rr,rnd(.6,.85)); i++; } }
+[[0,-6],[5,3],[-5,3],[0,8]].forEach(([x,z])=>{ const L=new THREE.PointLight(0xffa860,3,9,1.8); L.position.set(x,.8,z); world.add(L); });
 
 /* distant drifting sky-lanterns (cheap sprites) */
 const skyLan=[]; const SKYL=reduced?10:38;
@@ -720,14 +757,15 @@ function loop(){
   camera.position.y=1.6+Math.sin(t*.5)*.012;
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.0+Math.sin(t*1.6)*.025;
-    held.rotation.y=t*.3; held.children[0].material=heldGlow>.5?paperMat:paperDim; const fl=(heldGlow>.5?.3+heldGlow*.15:.06)+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=heldGlow>.5?.35+heldGlow*.35:.05; }
+    held.rotation.y=t*.3; held.userData.paper.material=heldGlow>.5?paperMat:paperDim; held.userData.fuel.visible=heldGlow>.5; const fl=(heldGlow>.5?.3+heldGlow*.15:.06)+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=heldGlow>.5?.35+heldGlow*.35:.05; }
   updateStar(dt,t);
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
     const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=.35+1.35*ease; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
     F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt; F.l.rotation.y+=F.spin*dt;
-    F.l.userData.flame.scale.setScalar(.32+Math.sin(t*11+F.ph)*.03);
+    F.l.userData.flame.scale.setScalar(.3+Math.sin(t*11+F.ph)*.03+Math.sin(t*23+F.ph)*.02);
     if(F.l.position.y>260){ scene.remove(F.l); flying.splice(i,1); } }
+  groundLanterns.forEach(l=>{ const u=l.userData; u.flame.scale.setScalar(.28+Math.sin(t*11+u.ph)*.03+Math.sin(t*23+u.ph)*.02); u.halo.material.opacity=.34+Math.sin(t*7+u.ph)*.04; });
   // sky lanterns
   skyLan.forEach(s=>{ const u=s.userData; s.position.y+=u.vy*dt; s.position.x+=Math.sin(t*.2+u.ph)*.05*dt*10; if(s.position.y>140){ s.position.y=6; }
     s.scale.setScalar(u.sc*(1+Math.sin(t*5+u.ph)*.06)); });
