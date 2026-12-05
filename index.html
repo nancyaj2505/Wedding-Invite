@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Nancy &amp; Ajay — 01 February 2027</title>
+<meta name="description" content="Together with their families, Nancy & Ajay invite you to celebrate their Holy Matrimony — 01 February 2027, Chennai.">
+<meta property="og:title" content="Nancy & Ajay — Wedding Invitation">
+<meta property="og:description" content="Holy Matrimony · 01 February 2027 · St. Jude Shrine, Chennai">
+<meta name="theme-color" content="#070a18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+:root{--gold:#e2bd78;--gold-l:#f6e3b8;--ivory:#fff6e2;--sky:#070a18}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--sky);color:var(--ivory);font-family:'Cormorant Garamond',Georgia,serif;
+  overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#gl{position:fixed;inset:0;z-index:1;display:block}
+.glow{text-shadow:0 0 18px rgba(255,200,120,.55),0 0 2px rgba(255,230,180,.6)}
+
+/* ---------- Welcome ---------- */
+#welcome{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;
+  padding:0 30px max(13vh,90px);background:linear-gradient(transparent 35%,rgba(5,7,16,.75));transition:opacity 1.8s ease,visibility 0s 1.8s}
+#welcome.gone{opacity:0;visibility:hidden}
+#welcome .top{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);opacity:0;animation:up 1.6s ease 1.2s forwards}
+#welcome h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.04em;font-size:clamp(3rem,13vw,5rem);color:var(--gold-l);line-height:1.05;margin:14px 0 4px;opacity:0;animation:up 1.8s ease 1.6s forwards}
+#welcome .date{font-size:1.35rem;letter-spacing:.32em;opacity:0;animation:up 1.6s ease 2s forwards}
+#enter{margin-top:38px;padding:15px 30px;border-radius:999px;border:1px solid var(--gold);font-family:'Montserrat',sans-serif;font-size:.66rem;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ivory);background:rgba(226,189,120,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;animation:up 1.6s ease 2.4s forwards,ring 2.6s ease-out 4s infinite}
+#welcome .note{margin-top:16px;font-family:'Montserrat',sans-serif;font-size:.56rem;letter-spacing:.18em;color:rgba(246,227,184,.5);opacity:0;animation:up 1.6s ease 2.8s forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,189,120,.45)}100%{box-shadow:0 0 0 22px rgba(226,189,120,0)}}
+
+/* ---------- Story text in the sky ---------- */
+#story{position:fixed;left:0;right:0;top:max(66px,8vh);height:62vh;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#story::before{content:"";position:absolute;inset:-10% -10%;background:radial-gradient(ellipse at 50% 50%,rgba(4,6,14,.45),transparent 62%);opacity:0;transition:opacity 1.2s}
+#story.has::before{opacity:1}
+.chap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;visibility:hidden}
+.chap > *{opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity 1s ease,transform 1.2s ease,filter 1.2s ease}
+.chap.on{visibility:visible}
+.chap.on > *{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0) * .28s + .1s)}
+.chap.out > *{opacity:0;transform:translateY(-18px);filter:blur(6px);transition:all .7s ease}
+.eb{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.it{font-style:italic;font-size:1.12rem;color:rgba(255,240,215,.82);line-height:1.55}
+.scr{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold-l)}
+.name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--gold-l);letter-spacing:.04em}
+.big{font-size:clamp(3.4rem,16vw,5rem);line-height:1.05}
+.amp{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--gold)}
+.caps{font-size:1rem;letter-spacing:.36em;text-transform:uppercase}
+.verse{font-size:clamp(1.9rem,8vw,2.8rem);font-style:italic;font-weight:300;line-height:1.3;max-width:520px}
+.sep{width:120px;height:1px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fam .nm{font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1}
+.fam .org{font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.16em;color:rgba(246,227,184,.65);margin-top:3px}
+.fam .par{font-size:1.02rem;color:rgba(255,240,215,.85);margin-top:5px}
+.fam .par i{color:rgba(246,227,184,.6)}
+.date-big{font-size:clamp(2.3rem,10vw,3.2rem);font-weight:300;letter-spacing:.04em}
+.cd{display:flex;gap:16px;justify-content:center;margin-top:18px}
+.cd div{min-width:56px}
+.cd b{display:block;font-size:2.3rem;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.cd small{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:.25em;color:var(--gold)}
+.time{font-size:3.4rem;font-weight:300;line-height:1}
+.time small{font-size:1rem;letter-spacing:.2em;margin-left:6px;color:var(--gold)}
+.venue{font-size:clamp(2.2rem,10vw,3rem);font-weight:500;line-height:1.1}
+.addr{font-size:1.15rem;color:rgba(255,240,215,.8);line-height:1.45}
+.lead{font-size:1.45rem;font-weight:300;line-height:1.45}
+
+/* ---------- HUD ---------- */
+.hud{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+body.inside .hud{opacity:1;pointer-events:auto}
+.pill{position:fixed;z-index:10;top:max(14px,env(safe-area-inset-top));height:40px;min-width:40px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:8px;justify-content:center;
+  background:rgba(7,10,24,.45);border:1px solid rgba(226,189,120,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l)}
+#musicBtn{right:14px;padding:0}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}
+#musicBtn.muted .bars i{animation:none;height:3px}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+
+#dock{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:30px 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:linear-gradient(transparent,rgba(5,7,16,.6) 55%)}
+#actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;transition:opacity .5s,transform .5s}
+#actions.swap{opacity:0;transform:translateY(8px)}
+.act{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;border:1px solid rgba(226,189,120,.7);
+  font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);background:rgba(7,10,24,.5);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none}
+.act svg{width:13px;height:13px;flex:none}
+#release{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:.64rem;letter-spacing:.24em;
+  text-transform:uppercase;color:#2a1a08;background:linear-gradient(135deg,#ffd896,#e2a85a);box-shadow:0 0 28px rgba(255,180,90,.45);transition:opacity .5s,transform .5s}
+#release.hide{opacity:0;transform:scale(.9);pointer-events:none;position:absolute}
+#release svg{width:15px;height:15px}
+#nav{display:flex;align-items:center;gap:14px}
+#nav .nb{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,189,120,.45);display:flex;align-items:center;justify-content:center;color:var(--gold-l)}
+#nav .nb:disabled{opacity:.2}
+#dots{display:flex;gap:7px;align-items:center}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(246,227,184,.22);transition:all .4s}
+#dots i.lit{background:rgba(255,190,110,.65)}
+#dots i.on{background:#ffcf80;width:18px;border-radius:4px;box-shadow:0 0 10px rgba(255,190,110,.8)}
+.hint{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,227,184,.6)}
+
+/* ---------- Sheets ---------- */
+#sheetBg{position:fixed;inset:0;z-index:30;background:rgba(3,4,10,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#sheetBg.show{opacity:1;visibility:visible;transition:opacity .4s}
+.sheet{position:fixed;z-index:31;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:rgba(13,16,34,.96);border:1px solid rgba(226,189,120,.35);border-bottom:0;
+  border-radius:22px 22px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:auto;-webkit-user-select:text;user-select:text}
+.sheet.show{transform:none}
+.sheet h3{font-weight:400;font-size:1.6rem;text-align:center;color:var(--gold-l)}
+.sheet p.sub{text-align:center;font-style:italic;color:rgba(246,227,184,.65);margin-top:2px}
+.sheet iframe{width:100%;height:52vh;border:0;border-radius:14px;margin-top:14px;background:#151a30}
+.sheet input,.sheet textarea{width:100%;margin-top:12px;padding:13px 14px;border-radius:12px;border:1px solid rgba(226,189,120,.35);background:rgba(255,255,255,.04);
+  color:var(--ivory);font-family:'Cormorant Garamond',serif;font-size:1.15rem;outline:none;resize:none}
+.sheet input::placeholder,.sheet textarea::placeholder{color:rgba(246,227,184,.4)}
+.sheet .row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.sheet .solid{background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent}
+.toast{position:fixed;left:50%;top:66px;transform:translate(-50%,-20px);opacity:0;z-index:40;background:rgba(7,10,24,.85);border:1px solid rgba(226,189,120,.6);
+  font-family:'Montserrat',sans-serif;font-size:.66rem;letter-spacing:.08em;padding:10px 18px;border-radius:999px;transition:all .35s;pointer-events:none;color:var(--gold-l)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#fallback{display:none;position:fixed;inset:0;z-index:50;overflow:auto;padding:40px 24px;text-align:center;background:var(--sky);line-height:1.7;font-size:1.15rem;touch-action:auto}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- Welcome -->
+<div id="welcome">
+  <div class="top">Together with their families</div>
+  <h1 class="glow">Nancy <span style="font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold)">&amp;</span> Ajay</h1>
+  <div class="date glow">01 · 02 · 2027</div>
+  <button id="enter">Step into the night</button>
+  <div class="note">Sound on · Drag or move your phone to look around</div>
+</div>
+
+<!-- Words written in the sky -->
+<div id="story">
+  <div class="chap" data-c="0">
+    <p class="it" style="--i:0">In the name of the Father,<br>and of the Son, and of the Holy Spirit</p>
+    <div class="sep" style="--i:0"></div>
+    <div class="name big glow" style="--i:1">Nancy</div>
+    <div class="amp" style="--i:2">&amp;</div>
+    <div class="name big glow" style="--i:3">Ajay</div>
+    <p class="caps glow" style="--i:4;margin-top:16px">are getting married</p>
+  </div>
+  <div class="chap" data-c="1">
+    <p class="eb" style="--i:0">The Word</p>
+    <div class="sep" style="--i:0"></div>
+    <p class="verse glow" style="--i:1">“What therefore God has joined together, let no one separate.”</p>
+    <p class="eb" style="--i:3;margin-top:18px">Matthew 19 : 6</p>
+  </div>
+  <div class="chap fam" data-c="2">
+    <p class="eb" style="--i:0">Two families · One blessing</p>
+    <p class="it" style="--i:0;margin-top:8px">With the blessings of Almighty God<br>and the love of our families</p>
+    <div class="name nm glow" style="--i:1;margin-top:16px">C. Nancy Priyadharshini</div>
+    <div class="org" style="--i:1">Alpha Group of Institutions</div>
+    <div class="par" style="--i:1"><i>daughter of</i> Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</div>
+    <div class="amp" style="--i:2;margin:4px 0">&amp;</div>
+    <div class="name nm glow" style="--i:3">Ajay Raj</div>
+    <div class="org" style="--i:3">Deloitte</div>
+    <div class="par" style="--i:3"><i>son of</i> Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</div>
+    <p class="lead glow" style="--i:4;margin-top:14px;font-size:1.2rem">joyfully invite you to celebrate their <i>Holy Matrimony</i></p>
+  </div>
+  <div class="chap" data-c="4">
+    <p class="eb" style="--i:0">Holy Matrimony</p>
+    <div class="time glow" style="--i:1;margin-top:14px">3:30<small>PM</small></div>
+    <div class="sep" style="--i:1"></div>
+    <div class="venue glow" style="--i:2">St. Jude Shrine</div>
+    <p class="addr" style="--i:3;margin-top:6px">Vanuvampet, Chennai – 91</p>
+    <p class="eb" style="--i:4;margin-top:16px;color:rgba(246,227,184,.7)">Monday · 01 February 2027</p>
+  </div>
+  <div class="chap" data-c="5">
+    <p class="eb" style="--i:0">Wedding Reception</p>
+    <div class="time glow" style="--i:1;margin-top:14px">6:00<small>PM ONWARDS</small></div>
+    <div class="sep" style="--i:1"></div>
+    <div class="venue glow" style="--i:2">Vani Palace</div>
+    <p class="addr" style="--i:3;margin-top:6px">No. 19, Thiruvin Nagar, Echankadu Junction,<br>Keelkattalai, Chennai</p>
+    <p class="eb" style="--i:4;margin-top:16px;color:rgba(246,227,184,.7)">Monday · 01 February 2027</p>
+  </div>
+  <div class="chap" data-c="3">
+    <p class="eb" style="--i:0">Save the date</p>
+    <div class="date-big glow" style="--i:1;margin-top:12px">01 February 2027</div>
+    <p class="eb" style="--i:1;margin-top:8px;color:rgba(246,227,184,.7)">Monday · Chennai</p>
+    <div class="cd glow" id="cd" style="--i:2">
+      <div><b id="cd-d">0</b><small>DAYS</small></div><div><b id="cd-h">00</b><small>HOURS</small></div>
+      <div><b id="cd-m">00</b><small>MINS</small></div><div><b id="cd-s">00</b><small>SECS</small></div>
+    </div>
+  </div>
+  <div class="chap" data-c="6">
+    <p class="eb" style="--i:0">Your lantern</p>
+    <p class="lead glow" style="--i:1;margin-top:14px" id="wishLead">Send a lantern of your own<br>with a wish for Nancy &amp; Ajay</p>
+  </div>
+  <div class="chap" data-c="7">
+    <p class="lead glow" style="--i:0">Your gracious presence and blessings<br>will make our celebration complete.</p>
+    <div class="scr glow" style="--i:1;font-size:2.8rem;margin-top:16px">With Love &amp; Prayers</div>
+    <p class="addr" style="--i:2;margin-top:10px;color:var(--ivory)">Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</p>
+    <div class="amp" style="--i:2;font-size:1.8rem">&amp;</div>
+    <p class="addr" style="--i:3;color:var(--ivory)">Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</p>
+  </div>
+</div>
+
+<button class="pill hud" id="musicBtn" aria-label="Toggle music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+
+<div id="dock" class="hud">
+  <div id="actions"></div>
+  <button id="release"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h8l1 2H7zM6.5 6h11c.8 3 .8 8 0 11h-11c-.8-3-.8-8 0-11zM9 18h6l-1 3h-4z"/></svg><span>Release the lantern</span></button>
+  <div id="nav">
+    <button class="nb" id="prev" aria-label="Previous"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div id="dots"></div>
+    <button class="nb" id="next" aria-label="Next"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<div id="sheetBg"></div>
+<div class="sheet" id="mapSheet">
+  <h3 id="mapTitle">Map</h3>
+  <iframe id="mapFrame" title="Map" loading="lazy"></iframe>
+  <div class="row"><a class="act solid" id="mapGo" target="_blank" rel="noopener">Open in Google Maps</a><button class="act" data-close>Close</button></div>
+</div>
+<div class="sheet" id="wishSheet">
+  <h3>Make a wish</h3>
+  <p class="sub">for Nancy &amp; Ajay</p>
+  <form id="wform">
+    <input id="wname" type="text" placeholder="Your name" autocomplete="name">
+    <textarea id="wmsg" rows="4" placeholder="Your blessing or wish…"></textarea>
+    <div class="row"><button class="act solid" type="submit">Release my lantern</button><button class="act" type="button" data-close>Close</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<div id="fallback">
+  <h2 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem">Nancy &amp; Ajay</h2>
+  <p>With the blessings of Almighty God and the love of our families,<br><b>C. Nancy Priyadharshini</b> &amp; <b>Ajay Raj</b><br>joyfully invite you to celebrate their Holy Matrimony.</p><br>
+  <p><b>Holy Matrimony</b> · 01 February 2027 · 3:30 PM · St. Jude Shrine, Vanuvampet, Chennai – 91</p><br>
+  <p><b>Wedding Reception</b> · 6:00 PM onwards · Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai</p>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* =================== CONFIG ===================
+   WHATSAPP_NUMBER: your number with country code, no "+" (e.g. "919876543210")
+   so guests' wishes come straight to you. Leave "" to let guests choose a contact. */
+const WHATSAPP_NUMBER = "919361103244";
+const WEDDING = new Date("2027-02-01T15:30:00+05:30").getTime();
+const EVENTS = [
+  {key:"ceremony",title:"Holy Matrimony — Nancy & Ajay",start:"20270201T100000Z",end:"20270201T113000Z",
+   location:"St. Jude Shrine, Vanuvampet, Chennai - 91",details:"Holy Matrimony of C. Nancy Priyadharshini & Ajay Raj, 3:30 PM."},
+  {key:"reception",title:"Wedding Reception — Nancy & Ajay",start:"20270201T123000Z",end:"20270201T163000Z",
+   location:"Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai",details:"Wedding Reception of Nancy & Ajay, 6:00 PM onwards."}
+];
+const MAPS = { ceremony:{title:"St. Jude Shrine",q:"St. Jude Shrine, Vanuvampet, Chennai"},
+               reception:{title:"Vani Palace",q:"Vani Palace, Thiruvin Nagar, Keelkattalai, Chennai"} };
+const N = 8;
+const $ = s=>document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* =================== RENDERER =================== */
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true}); }
+catch(e){ $('#fallback').style.display='block'; $('#welcome').style.display='none'; throw e; }
+const DPR=Math.min(devicePixelRatio,2);
+renderer.setPixelRatio(DPR);
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+const HORIZON=new THREE.Color(0x231d33);
+scene.fog=new THREE.FogExp2(HORIZON,0.011);
+const camera=new THREE.PerspectiveCamera(60,1,0.05,2000);
+camera.rotation.order='YXZ'; camera.position.set(0,1.6,0);
+function resize(){ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.fov=camera.aspect<.8?66:56; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+
+const world=new THREE.Group(); scene.add(world);    // hidden in AR
+
+/* =================== TEXTURES =================== */
+function radial(stops,size=128){
+  const c=document.createElement('canvas'); c.width=c.height=size; const x=c.getContext('2d');
+  const g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2); stops.forEach(([o,col])=>g.addColorStop(o,col));
+  x.fillStyle=g; x.fillRect(0,0,size,size); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+const GLOW=radial([[0,'rgba(255,240,210,1)'],[.22,'rgba(255,190,100,.5)'],[1,'rgba(255,150,60,0)']]);
+const SOFT=radial([[0,'rgba(255,255,255,1)'],[.4,'rgba(255,255,255,.35)'],[1,'rgba(255,255,255,0)']]);
+const MOON=(()=>{ const s=256,c=document.createElement('canvas'); c.width=c.height=s; const x=c.getContext('2d');
+  let g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2); g.addColorStop(0,'rgba(255,248,230,.5)'); g.addColorStop(.25,'rgba(200,210,255,.12)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g; x.fillRect(0,0,s,s);
+  g=x.createRadialGradient(s/2-8,s/2-8,4,s/2,s/2,30); g.addColorStop(0,'#fffdf4'); g.addColorStop(1,'#efe6cc'); x.fillStyle=g; x.beginPath(); x.arc(s/2,s/2,28,0,7); x.fill();
+  x.fillStyle='rgba(190,180,160,.35)'; [[-8,-6,6],[9,4,5],[-2,10,4]].forEach(([a,b,r])=>{x.beginPath();x.arc(s/2+a,s/2+b,r,0,7);x.fill();});
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+
+/* =================== SKY =================== */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(900,48,24),new THREE.ShaderMaterial({
+  side:THREE.BackSide,depthWrite:false,fog:false,
+  uniforms:{},
+  vertexShader:`varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying vec3 vP;
+    void main(){ float h=vP.y;
+      vec3 top=vec3(.012,.018,.06), mid=vec3(.045,.05,.14), hor=vec3(.16,.11,.2), warm=vec3(.32,.17,.16), below=vec3(.03,.035,.05);
+      vec3 c=mix(hor,mid,smoothstep(.0,.25,h)); c=mix(c,top,smoothstep(.25,.9,h));
+      float w=pow(max(0.,1.-abs(h)*6.),2.)*(.55+.45*vP.z*-1.);  c=mix(c,warm,w*.45);
+      // milky way band
+      float band=exp(-pow(dot(vP,normalize(vec3(.55,.35,.75)))*5.,2.)); c+=vec3(.05,.05,.09)*band*smoothstep(0.,.3,h);
+      if(h<0.) c=mix(hor,below,smoothstep(0.,-.1,h));
+      gl_FragColor=vec4(c,1.); }`
+}));
+sky.renderOrder=-10; world.add(sky);
+
+/* twinkling points shader (stars, fireflies, constellation) */
+function twinkleMat(speed=1){
+  return new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,
+    uniforms:{uT:{value:0},uPR:{value:DPR},uS:{value:speed},uA:{value:1}},
+    vertexShader:`attribute float size; attribute float ph; attribute vec3 col; uniform float uT,uPR,uS; varying float vA; varying vec3 vC;
+      void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv;
+        float tw=.55+.45*sin(uT*uS*(1.+ph*2.)+ph*40.); vA=tw; vC=col; gl_PointSize=size*uPR*(.75+.5*tw); }`,
+    fragmentShader:`uniform float uA; varying float vA; varying vec3 vC;
+      void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.0,d); a=a*a; gl_FragColor=vec4(vC,a*vA*uA); }`
+  });
+}
+function pointsGeo(n,fn){
+  const p=new Float32Array(n*3), s=new Float32Array(n), ph=new Float32Array(n), c=new Float32Array(n*3);
+  for(let i=0;i<n;i++){ const o=fn(i); p.set(o.p,i*3); s[i]=o.s; ph[i]=Math.random(); c.set(o.c,i*3); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(p,3)); g.setAttribute('size',new THREE.BufferAttribute(s,1));
+  g.setAttribute('ph',new THREE.BufferAttribute(ph,1)); g.setAttribute('col',new THREE.BufferAttribute(c,3)); return g;
+}
+const starCols=[[1,1,1],[1,.93,.82],[.82,.88,1],[1,.85,.7]];
+const bandAxis=new THREE.Vector3(.55,.35,.75).normalize();
+const stars=new THREE.Points(pointsGeo(4200,i=>{
+  let v; do{ v=new THREE.Vector3(rnd(-1,1),rnd(-.05,1),rnd(-1,1)); if(i%3===0){ // densify along milky way
+      const d=v.clone().normalize().dot(bandAxis); if(Math.abs(d)>.12) continue; } } while(v.lengthSq()>1||v.lengthSq()<.05||v.y<0.02);
+  v.normalize().multiplyScalar(800);
+  const b=Math.random(); return {p:[v.x,v.y,v.z], s:b>.985?rnd(3.5,5):b>.9?rnd(2.2,3.2):rnd(1,2), c:starCols[Math.floor(Math.random()*4)]};
+}),twinkleMat(1.2));
+world.add(stars);
+
+/* constellation: two interlocking rings */
+const conGroup=new THREE.Group(); world.add(conGroup);
+const cdir=new THREE.Vector3(0,.95,-1).normalize().multiplyScalar(620);
+const cR=new THREE.Vector3(1,0,0), cU=new THREE.Vector3().crossVectors(cR,cdir.clone().normalize()).normalize();
+const ringPts=[];
+[-1,1].forEach(side=>{ const arr=[]; for(let k=0;k<13;k++){ const a=k/13*Math.PI*2+side*.3;
+  const p=cdir.clone().addScaledVector(cR,side*34+Math.cos(a)*52+rnd(-2,2)).addScaledVector(cU,Math.sin(a)*52+rnd(-2,2)); arr.push(p);} ringPts.push(arr); });
+const conStars=new THREE.Points(pointsGeo(26,i=>{ const p=ringPts[i<13?0:1][i%13]; return {p:[p.x,p.y,p.z],s:i%3===0?5.5:3.8,c:[1,.92,.75]}; }),twinkleMat(1.8));
+conGroup.add(conStars);
+const conLines=ringPts.map(arr=>{ const g=new THREE.BufferGeometry().setFromPoints([...arr,arr[0]]); g.setDrawRange(0,0);
+  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffd590,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,fog:false,depthWrite:false})); conGroup.add(l); return l; });
+let conT=0;
+
+/* moon */
+const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:MOON,fog:false,depthWrite:false,transparent:true}));
+moon.position.set(-.55,.42,-.72).normalize().multiplyScalar(700); moon.scale.setScalar(150); world.add(moon);
+
+/* shooting star */
+const shoot=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:SOFT,color:0xfff3d8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+world.add(shoot); let shootT=-1, shootNext=4, shootA=new THREE.Vector3(), shootB=new THREE.Vector3();
+
+/* =================== GROUND, GRASS, TREES, CHAPEL =================== */
+const ground=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x0b1510,roughness:1}));
+ground.rotation.x=-Math.PI/2; world.add(ground);
+
+const GRASS=reduced?6000:14000;
+const bladeGeo=new THREE.BufferGeometry(); bladeGeo.setAttribute('position',new THREE.Float32BufferAttribute([-.02,0,0, .02,0,0, 0,1,0],3));
+const grassMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uT:{value:0},uFog:{value:HORIZON}},
+  vertexShader:`uniform float uT; varying float vH; varying float vD;
+    void main(){ vec3 p=position; vec4 wp=modelMatrix*instanceMatrix*vec4(p,1.);
+      float s=sin(uT*1.4+wp.x*.45+wp.z*.35)+.4*sin(uT*2.7+wp.x*1.3); wp.x+=s*.07*p.y; wp.z+=cos(uT*1.1+wp.z*.4)*.04*p.y;
+      vH=p.y; vD=length(wp.xz); gl_Position=projectionMatrix*viewMatrix*wp; }`,
+  fragmentShader:`uniform vec3 uFog; varying float vH; varying float vD;
+    void main(){ vec3 c=mix(vec3(.012,.03,.02),vec3(.07,.13,.08),vH);
+      float warm=smoothstep(11.,1.5,vD); c+=vec3(.42,.26,.1)*warm*vH*.55;
+      c=mix(c,uFog*.55,smoothstep(8.,34.,vD)); gl_FragColor=vec4(c,1.); }`
+});
+const grass=new THREE.InstancedMesh(bladeGeo,grassMat,GRASS);
+const dm=new THREE.Object3D();
+for(let i=0;i<GRASS;i++){ const r=Math.pow(Math.random(),.6)*32+.6, a=Math.random()*Math.PI*2;
+  dm.position.set(Math.cos(a)*r,0,Math.sin(a)*r); dm.rotation.set(rnd(-.15,.15),Math.random()*3.14,rnd(-.15,.15));
+  const h=rnd(.18,.5)*(r<9?1:1.2); dm.scale.set(rnd(.8,1.6),h,1); dm.updateMatrix(); grass.setMatrixAt(i,dm.matrix); }
+grass.frustumCulled=false; world.add(grass);
+
+const treeMat=new THREE.MeshBasicMaterial({color:0x04060b});
+const coneG=new THREE.ConeGeometry(1,1,7), ballG=new THREE.IcosahedronGeometry(1,1);
+for(let i=0;i<70;i++){ const a=Math.random()*Math.PI*2, r=rnd(55,120);
+  const t=Math.random()<.6?new THREE.Mesh(coneG,treeMat):new THREE.Mesh(ballG,treeMat);
+  const h=rnd(9,22); if(t.geometry===coneG){ t.scale.set(h*.3,h,h*.3); t.position.y=h/2; } else { t.scale.set(h*.38,h*.45,h*.38); t.position.y=h*.55; }
+  t.position.x=Math.cos(a)*r; t.position.z=Math.sin(a)*r; if(Math.abs(Math.atan2(t.position.x+25,-t.position.z))<.18 && r<100) continue; world.add(t); }
+
+/* distant chapel with warm windows */
+const chapel=new THREE.Group(); world.add(chapel);
+const dark=new THREE.MeshBasicMaterial({color:0x05070d}), win=new THREE.MeshBasicMaterial({color:0xffb766,fog:false});
+const body=new THREE.Mesh(new THREE.BoxGeometry(7,6,12),dark); body.position.y=3; chapel.add(body);
+const roof=new THREE.Mesh(new THREE.CylinderGeometry(.01,5.2,3.2,4,1),dark); roof.rotation.y=Math.PI/4; roof.scale.z=1.7; roof.position.y=7.6; chapel.add(roof);
+const tower=new THREE.Mesh(new THREE.BoxGeometry(2.6,11,2.6),dark); tower.position.set(0,5.5,6.6); chapel.add(tower);
+const spire=new THREE.Mesh(new THREE.ConeGeometry(1.9,5,4),dark); spire.rotation.y=Math.PI/4; spire.position.set(0,13.5,6.6); chapel.add(spire);
+const cv=new THREE.Mesh(new THREE.BoxGeometry(.25,2,.25),win), ch=new THREE.Mesh(new THREE.BoxGeometry(1.1,.25,.25),win);
+cv.position.set(0,17,6.6); ch.position.set(0,17.3,6.6); chapel.add(cv,ch);
+[[-1.6,2.6],[1.6,2.6]].forEach(([x,y])=>{ const w=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.8),win); w.position.set(x,y,6.01+.0); chapel.add(w); });
+const door=new THREE.Mesh(new THREE.PlaneGeometry(1.2,2.4),win); door.position.set(0,1.2,7.91); chapel.add(door);
+const rose=new THREE.Mesh(new THREE.CircleGeometry(.6,20),win); rose.position.set(0,8,7.91); chapel.add(rose);
+const chGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffa050,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+chGlow.scale.setScalar(26); chGlow.position.set(0,4,9); chapel.add(chGlow);
+chapel.position.set(-22,0,-82); chapel.rotation.y=-.25;
+
+/* =================== STRING-LIGHT CANOPY =================== */
+scene.add(new THREE.HemisphereLight(0x4a5a9a,0x0a0f0a,.5));
+const warmLight=new THREE.PointLight(0xffc27a,10,22,1.6); warmLight.position.set(0,3.6,0); world.add(warmLight);
+const poleMat=new THREE.MeshStandardMaterial({color:0x2b2118,roughness:.8});
+const P=8, PR=7.2, PH=3.6, poles=[];
+for(let i=0;i<P;i++){ const a=i/P*Math.PI*2+Math.PI/P; const x=Math.cos(a)*PR, z=Math.sin(a)*PR;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,PH,8),poleMat); m.position.set(x,PH/2,z); world.add(m); poles.push(new THREE.Vector3(x,PH,z)); }
+const bulbPos=[], wireMat=new THREE.LineBasicMaterial({color:0x140f0a,transparent:true,opacity:.8});
+function strand(a,b,sag){ const pts=[]; const L=a.distanceTo(b), n=Math.max(8,Math.round(L/.38));
+  for(let k=0;k<=n;k++){ const t=k/n; const p=new THREE.Vector3().lerpVectors(a,b,t); p.y-=sag*4*t*(1-t); pts.push(p); if(k>0&&k<n) bulbPos.push(p.x,p.y-.05,p.z); }
+  world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),wireMat)); }
+for(let i=0;i<P;i++) strand(poles[i],poles[(i+1)%P],.55);
+for(let i=0;i<P/2;i++) strand(poles[i],poles[i+P/2],1.25);
+const bulbs=new THREE.Points((()=>{ const n=bulbPos.length/3; return pointsGeo(n,i=>({p:[bulbPos[i*3],bulbPos[i*3+1],bulbPos[i*3+2]],s:rnd(9,13),c:[1,.78,.45]})); })(),twinkleMat(.6));
+bulbs.material.uniforms.uA.value=.95; world.add(bulbs);
+
+/* =================== LANTERNS =================== */
+const lanternGeo=new THREE.LatheGeometry([[0,0],[.15,0],[.2,.06],[.235,.22],[.245,.4],[.22,.5],[.14,.56],[0,.565]].map(([x,y])=>new THREE.Vector2(x,y)),28);
+const paperMat=new THREE.MeshStandardMaterial({color:0xffcf9a,emissive:0xff8a32,emissiveIntensity:1.9,roughness:.9,side:THREE.DoubleSide,transparent:true,opacity:.96});
+const rimMat=new THREE.MeshBasicMaterial({color:0x3a2410});
+function makeLantern(scale=1){
+  const g=new THREE.Group();
+  const paper=new THREE.Mesh(lanternGeo,paperMat); g.add(paper);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.15,.008,6,24),rimMat); rim.rotation.x=Math.PI/2; rim.position.y=.005; g.add(rim);
+  const flame=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe0a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  flame.scale.setScalar(.35); flame.position.y=.1; g.add(flame);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xff9a40,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+  halo.scale.setScalar(1.8); halo.position.y=.3; g.add(halo);
+  g.scale.setScalar(scale); g.userData={flame,halo}; return g;
+}
+/* ground lanterns around the lawn */
+for(let i=0;i<12;i++){ const a=i/12*Math.PI*2+rnd(-.2,.2), r=rnd(3.4,6.2); const l=makeLantern(.8); l.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
+  l.rotation.y=Math.random()*3; l.userData.halo.material.opacity=.4; world.add(l); }
+
+/* distant drifting sky-lanterns (cheap sprites) */
+const skyLan=[]; const SKYL=reduced?10:38;
+for(let i=0;i<SKYL;i++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffa548,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+  const a=Math.random()*Math.PI*2, r=rnd(35,160); s.position.set(Math.cos(a)*r,rnd(6,110),Math.sin(a)*r); s.userData={vy:rnd(.35,.9),ph:Math.random()*9,sc:rnd(2.4,4)};
+  scene.add(s); skyLan.push(s); }
+
+/* released lanterns */
+const flying=[];
+function launch(pos,dir,{delay=0,scale=1}={}){
+  const l=makeLantern(scale); l.position.copy(pos); scene.add(l);
+  flying.push({l,v:0,t:-delay,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0)),spin:rnd(-.3,.3)});
+}
+
+/* the lantern in your hands */
+const held=makeLantern(.75); held.visible=false; scene.add(held);
+let heldGlow=0;
+
+/* fireflies */
+const FF=reduced?40:160, ffData=[];
+const ffGeo=pointsGeo(FF,i=>{ const a=Math.random()*6.28, r=rnd(1.5,16); const d={x:Math.cos(a)*r,y:rnd(.15,1.8),z:Math.sin(a)*r,ph:Math.random()*9,sp:rnd(.2,.5)}; ffData.push(d); return {p:[d.x,d.y,d.z],s:rnd(3,5),c:[.85,1,.5]}; });
+const fireflies=new THREE.Points(ffGeo,twinkleMat(3)); scene.add(fireflies);
+
+/* =================== LOOK: drag + gyro =================== */
+let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.62, lookT=.62, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
+const nrm=a=>((a+540)%360)-180;
+function onOri(e){ if(e.alpha==null) return; if(!g0) g0={a:e.alpha,b:e.beta}; gY=THREE.MathUtils.degToRad(nrm(e.alpha-g0.a)); gP=THREE.MathUtils.degToRad(e.beta-g0.b); gyroOn=true; }
+async function enableGyro(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ if(await DeviceOrientationEvent.requestPermission()!=='granted') return; } addEventListener('deviceorientation',onOri); }catch(e){} }
+const gl=$('#gl'); let last=null, moved=0;
+gl.addEventListener('pointerdown',e=>{ dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=vP=0; gl.setPointerCapture(e.pointerId); });
+gl.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-last.x, dy=e.clientY-last.y; last={x:e.clientX,y:e.clientY}; moved+=Math.abs(dx)+Math.abs(dy);
+  const k=1.6/innerWidth*camera.fov/60*1.6; yawB+=dx*k; pitchB+=dy*k; vY=dx*k; vP=dy*k; });
+gl.addEventListener('pointerup',e=>{ dragging=false; if(moved<8) tap(e); });
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); next(); } if(e.key==='ArrowLeft') prev(); });
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+function tap(e){ if(!inside) return; ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
+  if(held.visible && ray.intersectObject(held,true).length) next(); }
+
+/* =================== STORY FLOW =================== */
+let inside=false, cur=-1, unlocked=0, busy=false, wished=false;
+const chaps=[...document.querySelectorAll('.chap')], story=$('#story');
+const dotsEl=$('#dots'); dotsEl.innerHTML='<i></i>'.repeat(N);
+function showText(i){
+  chaps.forEach(c=>{ if(c.classList.contains('on')){ c.classList.remove('on'); c.classList.add('out'); setTimeout(()=>c.classList.remove('out'),800); } });
+  if(i<0){ story.classList.remove('has'); return; }
+  setTimeout(()=>{ chaps[i].classList.add('on'); story.classList.add('has'); },350);
+}
+function setCur(i){
+  cur=i; showText(i);
+  [...dotsEl.children].forEach((d,k)=>{ d.classList.toggle('on',k===i); d.classList.toggle('lit',k<unlocked); });
+  $('#prev').disabled=i<=0; $('#next').disabled=i>=unlocked-1;
+  updateDock();
+}
+function updateDock(){
+  const r=$('#release'), atFrontier=cur>=unlocked-1 && unlocked<N;
+  r.classList.toggle('hide',!atFrontier||busy);
+  r.querySelector('span').textContent = unlocked===0?'Release the first lantern':(cur===6&&!wished?'Continue':'Release the next lantern');
+  const A=$('#actions'); A.classList.add('swap');
+  setTimeout(()=>{ A.innerHTML=cur>=0?ACTIONS[cur]():'<span class="hint">Tap the lantern or the button to let it fly</span>'; A.classList.remove('swap'); },300);
+}
+function next(){
+  if(busy||!inside) return;
+  if(cur<unlocked-1){ setCur(cur+1); lookT=.5; return; }
+  if(unlocked>=N) return;
+  releaseHeld(()=>{ unlocked++; setCur(unlocked-1); });
+}
+function prev(){ if(busy||cur<=0) return; setCur(cur-1); lookT=.5; }
+$('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
+
+function fwdFlat(){ const y=camera.rotation.y; return new THREE.Vector3(-Math.sin(y),0,-Math.cos(y)); }
+function releaseHeld(after){
+  busy=true; updateDock(); showText(-1);
+  lookT=-.05; pitchB*=.2;                    // look down at the lantern in your hands
+  held.visible=true; heldGlow=0;
+  setTimeout(()=>{ heldGlow=1; chime(); },900);
+  setTimeout(()=>{
+    const f=fwdFlat(); launch(held.position.clone(),f,{scale:.75}); held.visible=false;
+    lookT=.5;                                // follow it up into the sky
+    setTimeout(()=>{ busy=false; after&&after(); if(unlocked<N) prepHeld(); },1700);
+  },1900);
+}
+function prepHeld(){ held.visible=false; }
+
+/* =================== ACTIONS =================== */
+const ICON={
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>',
+  wish:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 9l-5.2 4.3L17.6 20 12 16.3 6.4 20l1.8-6.7L3 9l6.6-.4z"/></svg>'
+};
+const gmaps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Wedding of Nancy & Ajay")+"&dates="+EVENTS[0].start+"/"+EVENTS[1].end+
+  "&location="+encodeURIComponent(EVENTS[0].location)+"&details="+encodeURIComponent("Holy Matrimony 3:30 PM — St. Jude Shrine, Vanuvampet\nReception 6:00 PM onwards — Vani Palace, Keelkattalai\n\n"+location.href);
+let wishText="";
+const ACTIONS=[
+  ()=>'', ()=>'', ()=>'',
+  ()=>`<a class="act" href="${gmaps(MAPS.ceremony.q)}" target="_blank" rel="noopener">${ICON.pin}Directions</a><button class="act" data-a="map-ceremony">${ICON.map}View map</button>`,
+  ()=>`<a class="act" href="${gmaps(MAPS.reception.q)}" target="_blank" rel="noopener">${ICON.pin}Directions</a><button class="act" data-a="map-reception">${ICON.map}View map</button>`,
+  ()=>`<a class="act" href="${gcal}" target="_blank" rel="noopener">${ICON.cal}Google Calendar</a><button class="act" data-a="ics">${ICON.dl}Apple / Outlook</button>`,
+  ()=> wished ? `<button class="act" data-a="send">${ICON.wa}Send your wish to the couple</button>` : `<button class="act" data-a="wish" style="background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent">${ICON.wish}Make a wish</button>`,
+  ()=>`<button class="act" data-a="share">${ICON.share}Share invite</button><button class="act" data-a="all">✦ Light up the sky</button>`
+];
+$('#actions').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
+  if(a==='ics') downloadIcs(); else if(a.startsWith('map-')) openMap(a.slice(4)); else if(a==='wish') openSheet('#wishSheet');
+  else if(a==='send') open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(wishText),"_blank");
+  else if(a==='share') share(); else if(a==='all') lightSky(); });
+
+function openSheet(s){ $('#sheetBg').classList.add('show'); $(s).classList.add('show'); }
+function closeSheets(){ $('#sheetBg').classList.remove('show'); document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('show')); }
+$('#sheetBg').onclick=closeSheets; document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+function openMap(k){ const m=MAPS[k]; $('#mapTitle').textContent=m.title; const src="https://maps.google.com/maps?q="+encodeURIComponent(m.q)+"&z=15&output=embed";
+  if($('#mapFrame').src!==src) $('#mapFrame').src=src; $('#mapGo').href=gmaps(m.q); openSheet('#mapSheet'); }
+$('#wform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#wname').value.trim(), m=$('#wmsg').value.trim();
+  if(!m){ toast('Write your wish first'); return; }
+  wishText="🏮 A wish for Nancy & Ajay\n\n"+m+(n?"\n\n— "+n:"");
+  closeSheets(); wished=true;
+  $('#wishLead').innerHTML=(n?n.replace(/[<>&]/g,'')+', y':'Y')+'our wish is on its way<br>to the stars';
+  releaseHeld(()=>{ setCur(6); toast('Your lantern is flying ✦'); });
+});
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
+function share(){ const d={title:"Nancy & Ajay — Wedding Invitation",text:"You're invited to the wedding of Nancy & Ajay · 01 February 2027 · Chennai",url:location.href};
+  if(navigator.share) navigator.share(d).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(()=>toast('Invite link copied')); else toast(location.href); }
+function downloadIcs(){ const esc=t=>t.replace(/([,;\\])/g,'\\$1'); const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nancy and Ajay//Wedding//EN"];
+  EVENTS.forEach(ev=>L.push("BEGIN:VEVENT","UID:"+ev.key+"-nancy-ajay-20270201@invite","DTSTAMP:20261205T000000Z","DTSTART:"+ev.start,"DTEND:"+ev.end,"SUMMARY:"+esc(ev.title),
+    "LOCATION:"+esc(ev.location),"DESCRIPTION:"+esc(ev.details),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Reminder","END:VALARM","END:VEVENT"));
+  L.push("END:VCALENDAR"); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:'text/calendar'})); a.download='Nancy-Ajay-Wedding.ics';
+  document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file downloaded'); }
+function lightSky(){ chime(); lookT=.55; const f=fwdFlat();
+  for(let i=0;i<34;i++){ const a=Math.random()*Math.PI*2, r=rnd(2,9); launch(new THREE.Vector3(Math.cos(a)*r,rnd(.2,.8),Math.sin(a)*r),f.clone().add(new THREE.Vector3(Math.cos(a),0,Math.sin(a))),{delay:rnd(0,4),scale:rnd(.8,1.2)}); } }
+
+/* countdown */
+setInterval(()=>{ const d=WEDDING-Date.now(); if(d<=0){ $('#cd').innerHTML='<div class="scr" style="font-size:2.4rem">Today is the day!</div>'; return; }
+  const s=Math.floor(d/1000); $('#cd-d').textContent=Math.floor(s/86400); $('#cd-h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+  $('#cd-m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0'); $('#cd-s').textContent=String(s%60).padStart(2,'0'); },1000);
+
+
+/* =================== MUSIC (generated) =================== */
+let AC,master,playing=false,nextT=0,step=0,timer;
+const prog=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]], pat=[0,2,1,3,2,1,3,2];
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function initAudio(){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0;
+  const dl=AC.createDelay(); dl.delayTime.value=.45; const fb=AC.createGain(); fb.gain.value=.42; const wet=AC.createGain(); wet.gain.value=.38;
+  const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200;
+  master.connect(lp); lp.connect(AC.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(AC.destination); return true; }catch(e){ return false; } }
+function bell(n,t,v){ const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain(); o.frequency.value=hz(n); o2.frequency.value=hz(n)*2.001; g2.gain.value=.16;
+  o2.connect(g2); g2.connect(g); o.connect(g); g.connect(master); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+3);
+  o.start(t); o2.start(t); o.stop(t+3.1); o2.stop(t+3.1); }
+function pad(ch,t,d){ ch.forEach(n=>{ const o=AC.createOscillator(),g=AC.createGain(); o.type='triangle'; o.frequency.value=hz(n-12); o.detune.value=rnd(-5,5); o.connect(g); g.connect(master);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.045,t+1.8); g.gain.linearRampToValueAtTime(.035,t+d-1); g.gain.linearRampToValueAtTime(0,t+d+.8); o.start(t); o.stop(t+d+.9); }); }
+function sched(){ while(nextT<AC.currentTime+1.2){ const ch=prog[Math.floor(step/8)%4], s=step%8; if(!s) pad(ch,nextT,5.4); if(Math.random()<.75) bell(ch[pat[s]]+12,nextT,s?.09:.15); nextT+=.68; step++; } }
+function startMusic(){ if(!AC&&!initAudio()) return; AC.resume(); if(!nextT) nextT=AC.currentTime+.1; master.gain.cancelScheduledValues(AC.currentTime);
+  master.gain.linearRampToValueAtTime(.9,AC.currentTime+3); clearInterval(timer); timer=setInterval(sched,250); sched(); playing=true; $('#musicBtn').classList.remove('muted'); }
+function stopMusic(){ if(!AC) return; master.gain.linearRampToValueAtTime(0,AC.currentTime+.8); playing=false; $('#musicBtn').classList.add('muted');
+  setTimeout(()=>{ if(!playing){ clearInterval(timer); AC.suspend(); nextT=0; } },900); }
+function chime(){ if(AC&&playing){ const t=AC.currentTime+.03; [84,88,91,96].forEach((n,i)=>bell(n,t+i*.17,.14-i*.02)); } }
+$('#musicBtn').onclick=()=>playing?stopMusic():startMusic();
+document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.hidden) AC.suspend(); else if(playing) AC.resume(); });
+
+/* =================== ENTER =================== */
+$('#enter').onclick=()=>{
+  enableGyro(); startMusic(); $('#welcome').classList.add('gone'); document.body.classList.add('inside');
+  inside=true; lookT=-.05; held.visible=true; heldGlow=.35; updateDock();
+};
+
+/* =================== LOOP =================== */
+const clock=new THREE.Clock(), tv=new THREE.Vector3();
+function loop(){
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+  // look
+  if(!dragging){ yawB+=vY; pitchB+=vP; vY*=.92; vP*=.92; }
+  const pLim=1.1; pitchB=THREE.MathUtils.clamp(pitchB,-.8,1);
+  lookUp+=(lookT-lookUp)*(1-Math.exp(-dt*1.5));
+  const gyaw=gyroOn?gY:0, gpit=gyroOn?THREE.MathUtils.clamp(gP,-1.2,1.2):0;
+  const yaw=yawB+gyaw+(inside?0:Math.sin(t*.08)*.12);
+  const pitch=THREE.MathUtils.clamp(pitchB+lookUp+gpit,-.6,pLim);
+  camera.rotation.set(pitch,yaw,0);
+  camera.position.y=1.6+Math.sin(t*.5)*.012;
+  // lantern in your hands
+  if(held.visible){ const f=fwdFlat(); held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.0+Math.sin(t*1.6)*.025;
+    held.rotation.y=t*.3; const fl=.3+heldGlow*.15+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=.35+heldGlow*.35; }
+  // flying lanterns
+  for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
+    F.v=Math.min(F.v+dt*.35,1.05); F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt);
+    F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt; F.l.rotation.y+=F.spin*dt;
+    F.l.userData.flame.scale.setScalar(.32+Math.sin(t*11+F.ph)*.03);
+    if(F.l.position.y>260){ scene.remove(F.l); flying.splice(i,1); } }
+  // sky lanterns
+  skyLan.forEach(s=>{ const u=s.userData; s.position.y+=u.vy*dt; s.position.x+=Math.sin(t*.2+u.ph)*.05*dt*10; if(s.position.y>140){ s.position.y=6; }
+    s.scale.setScalar(u.sc*(1+Math.sin(t*5+u.ph)*.06)); });
+  // fireflies
+  const fp=ffGeo.attributes.position;
+  ffData.forEach((d,i)=>{ fp.setXYZ(i,d.x+Math.sin(t*d.sp+d.ph)*.8,d.y+Math.sin(t*d.sp*1.7+d.ph)*.3,d.z+Math.cos(t*d.sp*1.3+d.ph)*.8); }); fp.needsUpdate=true;
+  // constellation drawing
+  if(conT<1){ conT=Math.min(conT+dt*.22,1); conLines.forEach(l=>l.geometry.setDrawRange(0,Math.floor(conT*14))); }
+  // shooting star
+  shootNext-=dt; if(shootNext<0&&shootT<0){ shootT=0; const a=Math.random()*6.28; shootA.set(Math.cos(a)*500,rnd(250,450),Math.sin(a)*500); shootB.copy(shootA).add(new THREE.Vector3(rnd(-1,1)*260,-rnd(80,160),rnd(-1,1)*260)); }
+  if(shootT>=0){ shootT+=dt*.9; const k=Math.min(shootT,1); shoot.position.lerpVectors(shootA,shootB,k); shoot.lookAt(camera.position);
+    const dir=tv.subVectors(shootB,shootA); shoot.scale.set(70,2,1); shoot.rotation.z=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))*.6;
+    shoot.material.opacity=Math.sin(k*Math.PI)*.9; if(shootT>1){ shootT=-1; shootNext=rnd(6,14); shoot.material.opacity=0; } }
+  // uniforms
+  [stars,conStars,bulbs,fireflies].forEach(o=>o.material.uniforms.uT.value=t); grassMat.uniforms.uT.value=t;
+  warmLight.intensity=10+Math.sin(t*2.3)*.6;
+  renderer.render(scene,camera); requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
