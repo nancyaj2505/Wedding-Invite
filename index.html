@@ -94,6 +94,11 @@ body.inside .hud{opacity:1;pointer-events:auto}
 #release{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:.64rem;letter-spacing:.24em;
   text-transform:uppercase;color:#2a1a08;background:linear-gradient(135deg,#ffd896,#e2a85a);box-shadow:0 0 28px rgba(255,180,90,.45);transition:opacity .5s,transform .5s}
 #release.hide{opacity:0;transform:scale(.9);pointer-events:none;position:absolute}
+#release{display:none!important}
+#catchHint{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#ffe2a8;text-shadow:0 0 12px rgba(255,200,120,.7);display:flex;align-items:center;gap:8px;min-height:20px;transition:opacity .5s}
+#catchHint.off{opacity:0}
+#catchHint b{display:inline-block;animation:twk 1.6s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.2);opacity:1}}
 #release svg{width:15px;height:15px}
 #nav{display:flex;align-items:center;gap:14px}
 #nav .nb{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,189,120,.45);display:flex;align-items:center;justify-content:center;color:var(--gold-l)}
@@ -129,7 +134,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 
 <!-- Welcome -->
 <div id="welcome">
-  <div class="top">Together with their families</div>
+  <div class="top">Join us as we say I do</div>
   <h1 class="glow">Nancy <span style="font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold)">&amp;</span> Ajay</h1>
   <div class="date glow">01 · 02 · 2027</div>
   <button id="enter">Step into our story</button>
@@ -142,8 +147,8 @@ body.inside .hud{opacity:1;pointer-events:auto}
     <p class="it" style="--i:0;font-size:1rem">In the name of the Father,<br>and of the Son, and of the Holy Spirit</p>
     <div class="sep" style="--i:0;margin:10px auto"></div>
     <p class="it" style="--i:1;font-size:1rem">With the blessings of Almighty God<br>and the love of our families</p>
-    <div class="name nm glow" style="--i:2;margin-top:12px">C. Nancy Priyadharshini</div>
-    <div class="par" style="--i:2"><i>daughter of</i> Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</div>
+    <div class="name nm glow" style="--i:2;margin-top:12px">Nancy Priyadharshini</div>
+    <div class="par" style="--i:2"><i>daughter of</i> Mr. Christopher Franklin &amp; Mrs. Lalitha</div>
     <div class="amp" style="--i:3;margin:2px 0">&amp;</div>
     <div class="name nm glow" style="--i:4">Ajay Raj</div>
     <div class="par" style="--i:4"><i>son of</i> Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</div>
@@ -193,6 +198,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 <div id="dock" class="hud">
   <div id="actions"></div>
   <button id="release"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h8l1 2H7zM6.5 6h11c.8 3 .8 8 0 11h-11c-.8-3-.8-8 0-11zM9 18h6l-1 3h-4z"/></svg><span>Release the lantern</span></button>
+  <div id="catchHint" class="off"><b>✦</b><span>Tap the falling star</span><b>✦</b></div>
   <div id="nav">
     <button class="nb" id="prev" aria-label="Previous"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div id="dots"></div>
@@ -219,7 +225,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 
 <div id="fallback">
   <h2 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem">Nancy &amp; Ajay</h2>
-  <p>With the blessings of Almighty God and the love of our families,<br><b>C. Nancy Priyadharshini</b> &amp; <b>Ajay Raj</b><br>joyfully invite you to celebrate their Holy Matrimony.</p><br>
+  <p>With the blessings of Almighty God and the love of our families,<br><b>Nancy Priyadharshini</b> &amp; <b>Ajay Raj</b><br>joyfully invite you to celebrate their Holy Matrimony.</p><br>
   <p><b>Holy Matrimony</b> · 01 February 2027 · 3:30 PM · St. Jude Shrine, Vanuvampet, Chennai – 91</p><br>
   <p><b>Wedding Reception</b> · 6:00 PM onwards · Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai</p>
 </div>
@@ -239,7 +245,7 @@ const WHATSAPP_NUMBER = "919361103244";
 const WEDDING = new Date("2027-02-01T15:30:00+05:30").getTime();
 const EVENTS = [
   {key:"ceremony",title:"Holy Matrimony — Nancy & Ajay",start:"20270201T100000Z",end:"20270201T113000Z",
-   location:"St. Jude Shrine, Vanuvampet, Chennai - 91",details:"Holy Matrimony of C. Nancy Priyadharshini & Ajay Raj, 3:30 PM."},
+   location:"St. Jude Shrine, Vanuvampet, Chennai - 91",details:"Holy Matrimony of Nancy Priyadharshini & Ajay Raj, 3:30 PM."},
   {key:"reception",title:"Wedding Reception — Nancy & Ajay",start:"20270201T123000Z",end:"20270201T163000Z",
    location:"Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai",details:"Wedding Reception of Nancy & Ajay, 6:00 PM onwards."}
 ];
@@ -478,6 +484,7 @@ bulbs.material.uniforms.uA.value=.95; world.add(bulbs);
 const lanternGeo=new THREE.LatheGeometry([[0,0],[.15,0],[.2,.06],[.235,.22],[.245,.4],[.22,.5],[.14,.56],[0,.565]].map(([x,y])=>new THREE.Vector2(x,y)),28);
 const paperMat=new THREE.MeshStandardMaterial({color:0xffcf9a,emissive:0xff8a32,emissiveIntensity:1.9,roughness:.9,side:THREE.DoubleSide,transparent:true,opacity:.96});
 const rimMat=new THREE.MeshBasicMaterial({color:0x3a2410});
+const paperDim=new THREE.MeshStandardMaterial({color:0xe8d2b0,emissive:0x3a2210,emissiveIntensity:.6,roughness:.9,side:THREE.DoubleSide,transparent:true,opacity:.96});
 function makeLantern(scale=1){
   const g=new THREE.Group();
   const paper=new THREE.Mesh(lanternGeo,paperMat); g.add(paper);
@@ -527,7 +534,8 @@ gl.addEventListener('pointerup',e=>{ dragging=false; if(moved<8) tap(e); });
 addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); next(); } if(e.key==='ArrowLeft') prev(); });
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
 function tap(e){ if(!inside) return; ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
-  if(held.visible && ray.intersectObject(held,true).length) next(); }
+  if(star.state==='fall'){ const v=star.s.position.clone().project(camera); const sx=(v.x+1)/2*innerWidth, sy=(1-v.y)/2*innerHeight;
+    if(Math.hypot(sx-e.clientX,sy-e.clientY)<Math.max(70,innerWidth*.16)) catchStar(); } }
 
 /* =================== STORY FLOW =================== */
 let inside=false, cur=-1, unlocked=0, busy=false, wished=false;
@@ -547,15 +555,17 @@ function setCur(i){
 function updateDock(){
   const r=$('#release'), atFrontier=cur>=unlocked-1 && unlocked<N;
   r.classList.toggle('hide',!atFrontier||busy);
+  $('#catchHint').classList.toggle('off',!atFrontier||busy||!inside);
+  $('#catchHint span').textContent = unlocked===0?'Catch the falling star':(cur===4&&!wished?'Or tap the star to continue':'Tap the falling star');
   r.querySelector('span').textContent = unlocked===0?'Release the first lantern':(cur===4&&!wished?'Continue':'Release the next lantern');
   const A=$('#actions'); A.classList.add('swap');
-  setTimeout(()=>{ A.innerHTML=cur>=0?ACTIONS[cur]():'<span class="hint">Tap the lantern or the button to let it fly</span>'; A.classList.remove('swap'); },300);
+  setTimeout(()=>{ A.innerHTML=cur>=0?ACTIONS[cur]():''; A.classList.remove('swap'); },300);
 }
 function next(){
   if(busy||!inside) return;
   if(cur<unlocked-1){ setCur(cur+1); lookT=.5; return; }
   if(unlocked>=N) return;
-  releaseHeld(()=>{ unlocked++; setCur(unlocked-1); });
+  if(star.state==='fall') catchStar(); else spawnStar(0);
 }
 function prev(){ if(busy||cur<=0) return; setCur(cur-1); lookT=.5; }
 $('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
@@ -563,9 +573,9 @@ $('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
 function fwdFlat(){ const y=camera.rotation.y; return new THREE.Vector3(-Math.sin(y),0,-Math.cos(y)); }
 function releaseHeld(after){
   busy=true; updateDock(); showText(-1);
-  if(held.visible){                          // first lantern: it is in your hands
+  if(held.visible){                          // the star has lit the lantern in your hands
     heldGlow=1; chime();
-    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75}); held.visible=false; lookT=.5; },380);
+    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75}); held.visible=false; heldGlow=0; lookT=.5; },650);
     setTimeout(()=>{ busy=false; after&&after(); },1300);
   } else {                                   // later lanterns rise up into view from below
     chime(); const f=fwdFlat();
@@ -575,6 +585,38 @@ function releaseHeld(after){
   }
 }
 function prepHeld(){ held.visible=false; }
+
+/* =================== THE FALLING STAR =================== */
+const STARTEX=(()=>{ const z=256,c=document.createElement('canvas'); c.width=c.height=z; const x=c.getContext('2d'); const C=z/2;
+  let g=x.createRadialGradient(C,C,0,C,C,C); g.addColorStop(0,'rgba(255,255,250,1)'); g.addColorStop(.08,'rgba(255,246,215,.95)'); g.addColorStop(.25,'rgba(255,214,140,.35)'); g.addColorStop(1,'rgba(255,190,110,0)');
+  x.fillStyle=g; x.fillRect(0,0,z,z); x.globalCompositeOperation='lighter';
+  [[0,1],[Math.PI/2,1],[Math.PI/4,.55],[-Math.PI/4,.55]].forEach(([a,l])=>{ x.save(); x.translate(C,C); x.rotate(a); const lg=x.createLinearGradient(-C*l,0,C*l,0);
+    lg.addColorStop(0,'rgba(255,240,210,0)'); lg.addColorStop(.5,'rgba(255,252,240,.95)'); lg.addColorStop(1,'rgba(255,240,210,0)'); x.fillStyle=lg; x.fillRect(-C*l,-2.2*l,2*C*l,4.4*l); x.restore(); });
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const star={s:new THREE.Sprite(new THREE.SpriteMaterial({map:STARTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),trail:[],hist:[],state:'idle',t:0,wait:0,a:new THREE.Vector3(),b:new THREE.Vector3(),from:new THREE.Vector3(),ph:0};
+star.s.visible=false; star.s.renderOrder=20; scene.add(star.s);
+for(let i=0;i<14;i++){ const tr=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe6b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})); tr.visible=false; tr.renderOrder=19; scene.add(tr); star.trail.push(tr); }
+function camPoint(x,y,z,out){ return out.set(x,y,z).applyQuaternion(camera.quaternion).add(camera.position); }
+function spawnStar(delay=1.4){ if(star.state==='fall'||star.state==='fly') return; star.state='wait'; star.wait=delay; }
+function startFall(){ const side=Math.random()<.5?-1:1; camPoint(side*rnd(.6,1.4),2.9,-7,star.a); camPoint(-side*rnd(.1,.6),-.9,-6,star.b);
+  star.state='fall'; star.t=0; star.ph=Math.random()*6; star.hist.length=0; star.s.visible=true; if(AC&&playing){ const t=AC.currentTime+.02; bell(96,t,.05); bell(100,t+.12,.04); } }
+function catchStar(){ if(star.state!=='fall'||busy) return; star.state='fly'; star.t=0; star.from.copy(star.s.position);
+  busy=true; updateDock(); showText(-1); lookT=-.05; held.visible=true; heldGlow=.15;
+  if(AC&&playing){ const t=AC.currentTime+.02; [91,96,100,103].forEach((n,i)=>bell(n,t+i*.07,.08)); } }
+function starLanded(){ star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false); busy=false;
+  releaseHeld(()=>{ unlocked++; setCur(unlocked-1); spawnStar(2.4); }); }
+function updateStar(dt,t){
+  if(star.state==='wait'){ if(inside&&!busy&&cur>=unlocked-1&&unlocked<N&&!$('#sheetBg').classList.contains('show')){ star.wait-=dt; if(star.wait<=0) startFall(); } return; }
+  if(star.state==='fall'){ star.t+=dt/7.5; const q=star.t; if(q>=1){ star.state='idle'; star.s.visible=false; star.trail.forEach(s=>s.visible=false); spawnStar(.6); return; }
+    star.s.position.lerpVectors(star.a,star.b,q); star.s.position.x+=Math.sin(q*6+star.ph)*.35; const tw=1+Math.sin(t*9)*.12;
+    star.s.scale.setScalar(.95*tw); star.s.material.opacity=Math.min(1,q*6)*(q>.85?(1-q)/.15:1); star.s.material.rotation=t*.6; }
+  else if(star.state==='fly'){ star.t+=dt/.8; const q=Math.min(star.t,1), e=q*q*(3-2*q); const target=held.position.clone(); target.y+=.15;
+    const mid=star.from.clone().lerp(target,.5); mid.y+=.6; star.s.position.set((1-e)*(1-e)*star.from.x+2*(1-e)*e*mid.x+e*e*target.x,(1-e)*(1-e)*star.from.y+2*(1-e)*e*mid.y+e*e*target.y,(1-e)*(1-e)*star.from.z+2*(1-e)*e*mid.z+e*e*target.z);
+    star.s.scale.setScalar(.95*(1-e*.7)); star.s.material.rotation=t*3; if(q>=1){ heldGlow=1; starLanded(); } }
+  else return;
+  star.hist.unshift(star.s.position.clone()); if(star.hist.length>28) star.hist.pop();
+  star.trail.forEach((tr,i)=>{ const h=star.hist[i*2]; if(!h){ tr.visible=false; return; } tr.visible=true; tr.position.copy(h); tr.scale.setScalar(.35*(1-i/14)); tr.material.opacity=.55*(1-i/14)*star.s.material.opacity; });
+}
 
 /* =================== ACTIONS =================== */
 const ICON={
@@ -617,7 +659,8 @@ $('#wform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#wname
   }
   closeSheets(); wished=true;
   $('#wishLead').innerHTML=(n?n.replace(/[<>&]/g,'')+', y':'Y')+'our wish is on its way<br>to the stars';
-  releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); });
+  held.visible=true; heldGlow=1; lookT=-.05; busy=true; updateDock(); showText(-1); star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false);
+  setTimeout(()=>{ busy=false; releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); spawnStar(2.4); }); },900);
 });
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
 function share(){ const d={title:"Nancy & Ajay — Wedding Invitation",text:"You're invited to the wedding of Nancy & Ajay · 01 February 2027 · Chennai",url:location.href};
@@ -661,7 +704,7 @@ document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.h
 /* =================== ENTER =================== */
 $('#enter').onclick=()=>{
   enableGyro(); startMusic(); $('#welcome').classList.add('gone'); document.body.classList.add('inside');
-  inside=true; lookT=-.05; held.visible=true; heldGlow=.35; updateDock();
+  inside=true; lookT=.18; updateDock(); spawnStar(1.8);
 };
 
 /* =================== LOOP =================== */
@@ -679,7 +722,8 @@ function loop(){
   camera.position.y=1.6+Math.sin(t*.5)*.012;
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.0+Math.sin(t*1.6)*.025;
-    held.rotation.y=t*.3; const fl=.3+heldGlow*.15+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=.35+heldGlow*.35; }
+    held.rotation.y=t*.3; held.children[0].material=heldGlow>.5?paperMat:paperDim; const fl=(heldGlow>.5?.3+heldGlow*.15:.06)+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=heldGlow>.5?.35+heldGlow*.35:.05; }
+  updateStar(dt,t);
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
     const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=.35+1.35*ease; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
