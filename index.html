@@ -42,10 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #story::before{content:"";position:absolute;inset:-10% -10%;background:radial-gradient(ellipse at 50% 50%,rgba(4,6,14,.45),transparent 62%);opacity:0;transition:opacity 1.2s}
 #story.has::before{opacity:1}
 .chap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;visibility:hidden}
-.chap > *{opacity:0;transform:translateY(12px);filter:blur(6px);transition:opacity .6s ease,transform .7s ease,filter .7s ease}
+.chap > *{opacity:0;transform:translateY(12px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1);will-change:opacity,transform}
 .chap.on{visibility:visible}
-.chap.on > *{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0) * .12s)}
-.chap.out > *{opacity:0;transform:translateY(-14px);filter:blur(6px);transition:all .35s ease}
+  .chap.on > *{opacity:1;transform:none;transition-delay:calc(var(--i,0) * .1s)}
+.chap.out > *{opacity:0;transform:translateY(-10px);transition:opacity .45s ease,transform .45s ease}
 .eb{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
 .it{font-style:italic;font-size:1.12rem;color:rgba(255,240,215,.82);line-height:1.55}
 .scr{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold-l)}
@@ -138,29 +138,16 @@ body.inside .hud{opacity:1;pointer-events:auto}
 
 <!-- Words written in the sky -->
 <div id="story">
-  <div class="chap" data-c="0">
-    <p class="it" style="--i:0">In the name of the Father,<br>and of the Son, and of the Holy Spirit</p>
-    <div class="sep" style="--i:0"></div>
-    <div class="name big glow" style="--i:1">Nancy</div>
-    <div class="amp" style="--i:2">&amp;</div>
-    <div class="name big glow" style="--i:3">Ajay</div>
-    <p class="caps glow" style="--i:4;margin-top:16px">are getting married</p>
-  </div>
-  <div class="chap" data-c="1">
-    <p class="eb" style="--i:0">The Word</p>
-    <div class="sep" style="--i:0"></div>
-    <p class="verse glow" style="--i:1">“What therefore God has joined together, let no one separate.”</p>
-    <p class="eb" style="--i:3;margin-top:18px">Matthew 19 : 6</p>
-  </div>
-  <div class="chap fam" data-c="2">
-    <p class="eb" style="--i:0">Two families · One blessing</p>
-    <p class="it" style="--i:0;margin-top:8px">With the blessings of Almighty God<br>and the love of our families</p>
-    <div class="name nm glow" style="--i:1;margin-top:16px">C. Nancy Priyadharshini</div>
-    <div class="par" style="--i:1"><i>daughter of</i> Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</div>
-    <div class="amp" style="--i:2;margin:4px 0">&amp;</div>
-    <div class="name nm glow" style="--i:3">Ajay Raj</div>
-    <div class="par" style="--i:3"><i>son of</i> Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</div>
-    <p class="lead glow" style="--i:4;margin-top:14px;font-size:1.2rem">joyfully invite you to celebrate their <i>Holy Matrimony</i></p>
+  <div class="chap fam" data-c="0">
+    <p class="it" style="--i:0;font-size:1rem">In the name of the Father,<br>and of the Son, and of the Holy Spirit</p>
+    <div class="sep" style="--i:0;margin:10px auto"></div>
+    <p class="it" style="--i:1;font-size:1rem">With the blessings of Almighty God<br>and the love of our families</p>
+    <div class="name nm glow" style="--i:2;margin-top:12px">C. Nancy Priyadharshini</div>
+    <div class="par" style="--i:2"><i>daughter of</i> Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</div>
+    <div class="amp" style="--i:3;margin:2px 0">&amp;</div>
+    <div class="name nm glow" style="--i:4">Ajay Raj</div>
+    <div class="par" style="--i:4"><i>son of</i> Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</div>
+    <p class="lead glow" style="--i:5;margin-top:12px;font-size:1.15rem">joyfully invite you to celebrate<br>their <i>Holy Matrimony</i></p>
   </div>
   <div class="chap" data-c="4">
     <p class="eb" style="--i:0">Holy Matrimony</p>
@@ -192,11 +179,14 @@ body.inside .hud{opacity:1;pointer-events:auto}
     <p class="lead glow" style="--i:1;margin-top:14px" id="wishLead">Send a lantern of your own<br>with a wish for Nancy &amp; Ajay</p>
   </div>
   <div class="chap" data-c="7">
-    <p class="lead glow" style="--i:0">Your gracious presence and blessings<br>will make our celebration complete.</p>
-    <div class="scr glow" style="--i:1;font-size:2.8rem;margin-top:16px">With Love &amp; Prayers</div>
-    <p class="addr" style="--i:2;margin-top:10px;color:var(--ivory)">Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</p>
-    <div class="amp" style="--i:2;font-size:1.8rem">&amp;</div>
-    <p class="addr" style="--i:3;color:var(--ivory)">Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</p>
+    <p class="verse glow" style="--i:0;font-size:clamp(1.5rem,6.4vw,2.1rem)">“What therefore God has joined together, let no one separate.”</p>
+    <p class="eb" style="--i:0;margin-top:8px">Matthew 19 : 6</p>
+    <div class="sep" style="--i:1;margin:14px auto"></div>
+    <p class="lead glow" style="--i:1;font-size:1.2rem">Your gracious presence and blessings<br>will make our celebration complete.</p>
+    <div class="scr glow" style="--i:2;font-size:2.4rem;margin-top:10px">With Love &amp; Prayers</div>
+    <p class="addr" style="--i:3;margin-top:6px;color:var(--ivory);font-size:1.05rem">Mr. S. Christopher Franklin &amp; Mrs. V. Lalitha</p>
+    <div class="amp" style="--i:3;font-size:1.6rem">&amp;</div>
+    <p class="addr" style="--i:4;color:var(--ivory);font-size:1.05rem">Mr. Rajasubramaniam &amp; Mrs. Karthiyayini</p>
   </div>
 </div>
 
@@ -240,8 +230,13 @@ body.inside .hud{opacity:1;pointer-events:auto}
 import * as THREE from 'three';
 
 /* =================== CONFIG ===================
-   WHATSAPP_NUMBER: your number with country code, no "+" (e.g. "919876543210")
-   so guests' wishes come straight to you. Leave "" to let guests choose a contact. */
+   WISH_FORM: guests' wishes are saved into your Google Form → Google Sheet.
+   Paste the form's "pre-filled link" values here:
+     url  : the form address ending in /viewform
+     name : the entry.XXXXXXX id of the "Name" question
+     wish : the entry.XXXXXXX id of the "Wish" question
+   Until these are filled in, wishes fall back to WhatsApp (WHATSAPP_NUMBER). */
+const WISH_FORM = { url:"https://docs.google.com/forms/d/e/1FAIpQLSdg7CVKUGMbWvK4EShM_a65plw00jtF463fmTIMFLjZ755m5g/viewform", name:"entry.1167779463", wish:"entry.1460547125" };
 const WHATSAPP_NUMBER = "919361103244";
 const WEDDING = new Date("2027-02-01T15:30:00+05:30").getTime();
 const EVENTS = [
@@ -252,7 +247,7 @@ const EVENTS = [
 ];
 const MAPS = { ceremony:{title:"St. Jude Shrine",q:"St. Jude Shrine, Vanuvampet, Chennai"},
                reception:{title:"Vani Palace",q:"Vani Palace, Thiruvin Nagar, Keelkattalai, Chennai"} };
-const N = 8;
+const N = 6;
 const $ = s=>document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -290,21 +285,42 @@ const MOON=(()=>{ const s=256,c=document.createElement('canvas'); c.width=c.heig
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
 
 /* =================== SKY =================== */
-const sky=new THREE.Mesh(new THREE.SphereGeometry(900,48,24),new THREE.ShaderMaterial({
+const GLSL_NOISE=`float hash(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float noise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float v=0.,a=.5; for(int i=0;i<6;i++){ v+=a*noise(p); p*=2.02; a*=.5; } return v; }`;
+const sky=new THREE.Mesh(new THREE.SphereGeometry(900,64,32),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,
-  uniforms:{},
   vertexShader:`varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader:`varying vec3 vP;
-    void main(){ float h=vP.y;
-      vec3 top=vec3(.012,.018,.06), mid=vec3(.045,.05,.14), hor=vec3(.16,.11,.2), warm=vec3(.32,.17,.16), below=vec3(.03,.035,.05);
-      vec3 c=mix(hor,mid,smoothstep(.0,.25,h)); c=mix(c,top,smoothstep(.25,.9,h));
-      float w=pow(max(0.,1.-abs(h)*6.),2.)*(.55+.45*vP.z*-1.);  c=mix(c,warm,w*.45);
-      // milky way band
-      float band=exp(-pow(dot(vP,normalize(vec3(.55,.35,.75)))*5.,2.)); c+=vec3(.05,.05,.09)*band*smoothstep(0.,.3,h);
-      if(h<0.) c=mix(hor,below,smoothstep(0.,-.1,h));
+  fragmentShader:`varying vec3 vP; ${GLSL_NOISE}
+    void main(){ vec3 d=normalize(vP); float h=d.y;
+      vec3 top=vec3(.008,.012,.04), mid=vec3(.03,.038,.1), hor=vec3(.13,.1,.17), warm=vec3(.26,.15,.15);
+      vec3 c=mix(hor,mid,smoothstep(.0,.28,h)); c=mix(c,top,smoothstep(.28,.95,h));
+      c=mix(c,warm,pow(max(0.,1.-h*5.),3.)*.35);
+      // moon glow
+      vec3 md=normalize(vec3(-.55,.42,-.72)); c+=vec3(.05,.06,.09)*pow(max(dot(d,md),0.),18.)+vec3(.02,.025,.04)*pow(max(dot(d,md),0.),3.);
+      // milky way: soft core with dark dust lanes
+      vec3 ax=normalize(vec3(.55,.35,.75)); float bd=dot(d,ax);
+      float band=exp(-bd*bd*28.); float dust=fbm(d*7.); float clump=fbm(d*18.+3.);
+      float mw=band*(.55+.9*clump)*smoothstep(.35,.75,1.-abs(bd)*2.5+ (dust-.5)*1.4);
+      c+=vec3(.07,.07,.1)*mw*smoothstep(0.,.25,h) + vec3(.05,.035,.03)*exp(-bd*bd*120.)*clump*smoothstep(0.,.25,h);
       gl_FragColor=vec4(c,1.); }`
 }));
 sky.renderOrder=-10; world.add(sky);
+const clouds=new THREE.Mesh(new THREE.SphereGeometry(860,64,32),new THREE.ShaderMaterial({
+  side:THREE.BackSide,transparent:true,depthWrite:false,fog:false,uniforms:{uT:{value:0}},
+  vertexShader:`varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform float uT; varying vec3 vP; ${GLSL_NOISE}
+    void main(){ vec3 d=normalize(vP); float h=d.y; if(h<.005) discard;
+      vec2 q=d.xz/(h+.12); vec3 p=vec3(q*.9+vec2(uT*.004,uT*.0015),uT*.002);
+      float n=fbm(p*1.3); float wisp=fbm(p*4.+n*1.5);
+      float a=smoothstep(.5,.78,n*.75+wisp*.4)*smoothstep(.0,.06,h)*(1.-smoothstep(.3,.55,h));
+      vec3 md=normalize(vec3(-.55,.42,-.72)); float lit=pow(max(dot(d,md),0.),6.);
+      vec3 col=mix(vec3(.09,.085,.13),vec3(.3,.3,.36),lit)+vec3(.08,.04,.03)*smoothstep(.15,0.,h);
+      gl_FragColor=vec4(col,a*.75); }`
+}));
+clouds.renderOrder=3; world.add(clouds);
 
 /* twinkling points shader (stars, fireflies, constellation) */
 function twinkleMat(speed=1){
@@ -334,18 +350,6 @@ const stars=new THREE.Points(pointsGeo(4200,i=>{
 }),twinkleMat(1.2));
 world.add(stars);
 
-/* constellation: two interlocking rings */
-const conGroup=new THREE.Group(); world.add(conGroup);
-const cdir=new THREE.Vector3(0,.95,-1).normalize().multiplyScalar(620);
-const cR=new THREE.Vector3(1,0,0), cU=new THREE.Vector3().crossVectors(cR,cdir.clone().normalize()).normalize();
-const ringPts=[];
-[-1,1].forEach(side=>{ const arr=[]; for(let k=0;k<13;k++){ const a=k/13*Math.PI*2+side*.3;
-  const p=cdir.clone().addScaledVector(cR,side*34+Math.cos(a)*52+rnd(-2,2)).addScaledVector(cU,Math.sin(a)*52+rnd(-2,2)); arr.push(p);} ringPts.push(arr); });
-const conStars=new THREE.Points(pointsGeo(26,i=>{ const p=ringPts[i<13?0:1][i%13]; return {p:[p.x,p.y,p.z],s:i%3===0?5.5:3.8,c:[1,.92,.75]}; }),twinkleMat(1.8));
-conGroup.add(conStars);
-const conLines=ringPts.map(arr=>{ const g=new THREE.BufferGeometry().setFromPoints([...arr,arr[0]]); g.setDrawRange(0,0);
-  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffd590,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,fog:false,depthWrite:false})); conGroup.add(l); return l; });
-let conT=0;
 
 /* moon */
 const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:MOON,fog:false,depthWrite:false,transparent:true}));
@@ -356,7 +360,7 @@ const shoot=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMater
 world.add(shoot); let shootT=-1, shootNext=4, shootA=new THREE.Vector3(), shootB=new THREE.Vector3();
 
 /* =================== GROUND, GRASS, TREES, CHAPEL =================== */
-const ground=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x0b1510,roughness:1}));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(141,96),new THREE.MeshBasicMaterial({color:0x050607,fog:false}));
 ground.rotation.x=-Math.PI/2; world.add(ground);
 
 const GRASS=reduced?6000:14000;
@@ -369,37 +373,92 @@ const grassMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uT:{val
   fragmentShader:`uniform vec3 uFog; varying float vH; varying float vD;
     void main(){ vec3 c=mix(vec3(.012,.03,.02),vec3(.07,.13,.08),vH);
       float warm=smoothstep(11.,1.5,vD); c+=vec3(.42,.26,.1)*warm*vH*.55;
-      c=mix(c,uFog*.55,smoothstep(8.,34.,vD)); gl_FragColor=vec4(c,1.); }`
+      c=mix(c,vec3(.02,.022,.03),smoothstep(14.,48.,vD)); gl_FragColor=vec4(c,1.); }`
 });
 const grass=new THREE.InstancedMesh(bladeGeo,grassMat,GRASS);
 const dm=new THREE.Object3D();
-for(let i=0;i<GRASS;i++){ const r=Math.pow(Math.random(),.6)*32+.6, a=Math.random()*Math.PI*2;
+for(let i=0;i<GRASS;i++){ const r=Math.pow(Math.random(),.75)*48+.6, a=Math.random()*Math.PI*2;
   dm.position.set(Math.cos(a)*r,0,Math.sin(a)*r); dm.rotation.set(rnd(-.15,.15),Math.random()*3.14,rnd(-.15,.15));
   const h=rnd(.18,.5)*(r<9?1:1.2); dm.scale.set(rnd(.8,1.6),h,1); dm.updateMatrix(); grass.setMatrixAt(i,dm.matrix); }
 grass.frustumCulled=false; world.add(grass);
 
-const treeMat=new THREE.MeshBasicMaterial({color:0x04060b});
-const coneG=new THREE.ConeGeometry(1,1,7), ballG=new THREE.IcosahedronGeometry(1,1);
-for(let i=0;i<70;i++){ const a=Math.random()*Math.PI*2, r=rnd(55,120);
-  const t=Math.random()<.6?new THREE.Mesh(coneG,treeMat):new THREE.Mesh(ballG,treeMat);
-  const h=rnd(9,22); if(t.geometry===coneG){ t.scale.set(h*.3,h,h*.3); t.position.y=h/2; } else { t.scale.set(h*.38,h*.45,h*.38); t.position.y=h*.55; }
-  t.position.x=Math.cos(a)*r; t.position.z=Math.sin(a)*r; if(Math.abs(Math.atan2(t.position.x+25,-t.position.z))<.18 && r<100) continue; world.add(t); }
-
-/* distant chapel with warm windows */
-const chapel=new THREE.Group(); world.add(chapel);
-const dark=new THREE.MeshBasicMaterial({color:0x05070d}), win=new THREE.MeshBasicMaterial({color:0xffb766,fog:false});
-const body=new THREE.Mesh(new THREE.BoxGeometry(7,6,12),dark); body.position.y=3; chapel.add(body);
-const roof=new THREE.Mesh(new THREE.CylinderGeometry(.01,5.2,3.2,4,1),dark); roof.rotation.y=Math.PI/4; roof.scale.z=1.7; roof.position.y=7.6; chapel.add(roof);
-const tower=new THREE.Mesh(new THREE.BoxGeometry(2.6,11,2.6),dark); tower.position.set(0,5.5,6.6); chapel.add(tower);
-const spire=new THREE.Mesh(new THREE.ConeGeometry(1.9,5,4),dark); spire.rotation.y=Math.PI/4; spire.position.set(0,13.5,6.6); chapel.add(spire);
-const cv=new THREE.Mesh(new THREE.BoxGeometry(.25,2,.25),win), ch=new THREE.Mesh(new THREE.BoxGeometry(1.1,.25,.25),win);
-cv.position.set(0,17,6.6); ch.position.set(0,17.3,6.6); chapel.add(cv,ch);
-[[-1.6,2.6],[1.6,2.6]].forEach(([x,y])=>{ const w=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.8),win); w.position.set(x,y,6.01+.0); chapel.add(w); });
-const door=new THREE.Mesh(new THREE.PlaneGeometry(1.2,2.4),win); door.position.set(0,1.2,7.91); chapel.add(door);
-const rose=new THREE.Mesh(new THREE.CircleGeometry(.6,20),win); rose.position.set(0,8,7.91); chapel.add(rose);
-const chGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffa050,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
-chGlow.scale.setScalar(26); chGlow.position.set(0,4,9); chapel.add(chGlow);
-chapel.position.set(-22,0,-82); chapel.rotation.y=-.25;
+/* ---------- the horizon: hills, village lights, trees, palms and the chapel, painted all the way round ---------- */
+function paintHorizon(){
+  const W=4096, H=640, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const TAU=Math.PI*2;
+  const ridge=(f0,n,decay=.6)=>{ const cs=[...Array(n)].map((_,i)=>({f:f0+i*(1+Math.floor(Math.random()*2)),a:Math.pow(decay,i)*rnd(.6,1),p:Math.random()*TAU}));
+    const tot=cs.reduce((s,q)=>s+q.a,0); return u=>cs.reduce((s,q)=>s+q.a*Math.sin(q.f*u*TAU+q.p),0)/tot; };
+  const wrap=(px,fn)=>{ fn(px); if(px<220) fn(px+W); if(px>W-220) fn(px-W); };
+  // far hills (two hazy layers)
+  [[ridge(2,9),H-84,26,'#201b30','#191626'],[ridge(4,10),H-66,16,'#141220','#100f19']].forEach(([r,base,amp,c1,c2])=>{
+    const g=x.createLinearGradient(0,base-amp,0,H); g.addColorStop(0,c1); g.addColorStop(1,c2); x.fillStyle=g;
+    x.beginPath(); x.moveTo(0,H); for(let px=0;px<=W;px+=4) x.lineTo(px,base-amp*r(px/W)-amp*.3); x.lineTo(W,H); x.fill(); });
+  // faint village lights along the hills
+  for(let k=0;k<26;k++){ const cx=Math.random()*W, n=Math.floor(rnd(2,9));
+    for(let m=0;m<n;m++){ const px=cx+rnd(-30,30), py=H-rnd(62,76); const g=x.createRadialGradient(px,py,0,px,py,3);
+      const warm=Math.random()<.8; g.addColorStop(0,warm?'rgba(255,200,130,.75)':'rgba(220,230,255,.6)'); g.addColorStop(1,'rgba(255,190,120,0)');
+      x.fillStyle=g; x.fillRect(px-3,py-3,6,6); } }
+  // dark land in front of the hills
+  { const g=x.createLinearGradient(0,H-44,0,H); g.addColorStop(0,'#0d0c16'); g.addColorStop(1,'#060609'); x.fillStyle=g; x.fillRect(0,H-44,W,44); }
+  // tree painters
+  const leafy=(cx,base,h,col)=>{ x.fillStyle=col;
+    x.fillRect(cx-h*.025,base-h*.45,h*.05,h*.45);
+    const blobs=Math.floor(rnd(12,20)); for(let k=0;k<blobs;k++){ const r=h*rnd(.12,.25);
+      x.beginPath(); x.arc(cx+rnd(-.4,.4)*h*.85,base-h*rnd(.28,.88),r,0,TAU); x.fill(); }
+    for(let k=0;k<60;k++){ const a=Math.random()*TAU, rr=h*rnd(.3,.46); x.beginPath();
+      x.arc(cx+Math.cos(a)*rr*.95,base-h*.68+Math.sin(a)*rr*.75,h*rnd(.02,.05),0,TAU); x.fill(); } };
+  const palm=(cx,base,h,col)=>{ x.strokeStyle=col; x.fillStyle=col; x.lineCap='round';
+    const lean=rnd(-.28,.28)*h, tx=cx+lean, ty=base-h;
+    for(let k=0;k<12;k++){ const t0=k/12, t1=(k+1)/12, w=h*(.034-.016*t0);
+      const P=t=>[ (1-t)*(1-t)*cx+2*(1-t)*t*(cx+lean*.15)+t*t*tx, (1-t)*(1-t)*base+2*(1-t)*t*(base-h*.55)+t*t*ty ];
+      const [a1,b1]=P(t0),[a2,b2]=P(t1); x.lineWidth=w; x.beginPath(); x.moveTo(a1,b1); x.lineTo(a2,b2); x.stroke(); }
+    const fr=Math.floor(rnd(8,11));
+    for(let k=0;k<fr;k++){ const ang=-Math.PI/2+(k/(fr-1)-.5)*Math.PI*1.7+rnd(-.12,.12), L=h*rnd(.32,.46), droop=L*rnd(.35,.6);
+      const ex=tx+Math.cos(ang)*L, ey=ty+Math.sin(ang)*L*.6+droop, mx=tx+Math.cos(ang)*L*.5, my=ty+Math.sin(ang)*L*.6-L*.12;
+      x.lineWidth=Math.max(1.2,h*.012); x.beginPath(); x.moveTo(tx,ty); x.quadraticCurveTo(mx,my,ex,ey); x.stroke();
+      for(let q=1;q<14;q++){ const t=q/14, px=(1-t)*(1-t)*tx+2*(1-t)*t*mx+t*t*ex, py=(1-t)*(1-t)*ty+2*(1-t)*t*my+t*t*ey;
+        const dx=2*(1-t)*(mx-tx)+2*t*(ex-mx), dy=2*(1-t)*(my-ty)+2*t*(ey-my), dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl, ll=h*.07*(1-t*.6);
+        x.lineWidth=Math.max(.8,h*.006); [1,-1].forEach(sg=>{ x.beginPath(); x.moveTo(px,py); x.lineTo(px+nx*ll*sg+dx/dl*ll*.3,py+Math.abs(ny*ll)+ll*.5); x.stroke(); }); } }
+    x.beginPath(); x.arc(tx,ty+h*.02,h*.03,0,TAU); x.fill(); };
+  const bush=(cx,base,w,col)=>{ x.fillStyle=col; for(let k=0;k<14;k++){ x.beginPath(); x.arc(cx+rnd(-.5,.5)*w,base-rnd(0,.5)*w*.4,w*rnd(.12,.3),0,TAU); x.fill(); } };
+  // chapel (slightly left of straight ahead)
+  const chapelX=W*.45, CB=H-46, CC='#0a0a13';
+  // mid trees
+  const MID='#0b0c17';
+  for(let px=0;px<W;px+=rnd(12,34)){ if(Math.abs(px-chapelX)<120) continue; const r=Math.random();
+    if(r<.52) wrap(px,q=>leafy(q,H-36,rnd(30,58),MID)); else if(r<.84) wrap(px,q=>palm(q,H-36,rnd(50,85),MID)); }
+  // the chapel
+  (()=>{ x.save(); x.translate(chapelX,CB); x.scale(.6,.6); x.translate(-chapelX,-CB); const X=chapelX; x.fillStyle=CC;
+    x.fillRect(X-70,CB-46,100,46); x.beginPath(); x.moveTo(X-74,CB-46); x.lineTo(X-20,CB-74); x.lineTo(X+34,CB-46); x.fill();
+    x.fillRect(X+26,CB-92,26,92); x.fillRect(X+22,CB-96,34,6);
+    x.beginPath(); x.moveTo(X+24,CB-96); x.lineTo(X+39,CB-150); x.lineTo(X+54,CB-96); x.fill();
+    x.fillRect(X+38,CB-166,2.4,18); x.fillRect(X+33,CB-161,12,2.4);
+    for(let k=0;k<5;k++) x.fillRect(X-66+k*22,CB-50,4,50);
+    const win=(wx,wy,ww,wh)=>{ x.save(); x.shadowColor='rgba(255,170,80,.95)'; x.shadowBlur=10; x.fillStyle='#ffbd6e';
+      x.beginPath(); x.moveTo(wx,wy+wh); x.lineTo(wx,wy+ww/2); x.arc(wx+ww/2,wy+ww/2,ww/2,Math.PI,0); x.lineTo(wx+ww,wy+wh); x.fill(); x.restore(); };
+    for(let k=0;k<4;k++) win(X-60+k*22,CB-36,7,18);
+    win(X+34,CB-70,10,22); win(X+35,CB-24,8,24);
+    x.save(); x.shadowColor='rgba(255,170,80,.95)'; x.shadowBlur=12; x.fillStyle='#ffc47c'; x.beginPath(); x.arc(X-20,CB-56,6,0,TAU); x.fill(); x.restore();
+    const g=x.createRadialGradient(X,CB-40,0,X,CB-40,170); g.addColorStop(0,'rgba(255,170,90,.16)'); g.addColorStop(1,'rgba(255,170,90,0)'); x.fillStyle=g; x.fillRect(X-170,CB-210,340,250);
+    x.restore(); })();
+  // near trees and palms (kept low straight ahead so the chapel stays visible)
+  const NEAR='#04050a';
+  for(let px=0;px<W;px+=rnd(26,80)){ const ahead=Math.abs(px-W*.47)<W*.11, r=Math.random();
+    if(ahead){ if(r<.5) wrap(px,q=>bush(q,H,rnd(26,44),NEAR)); continue; }
+    if(r<.5) wrap(px,q=>leafy(q,H-6,rnd(55,105),NEAR)); else if(r<.85) wrap(px,q=>palm(q,H-6,rnd(80,140),NEAR)); else wrap(px,q=>bush(q,H,rnd(36,64),NEAR)); }
+  for(let px=0;px<W;px+=rnd(14,30)) wrap(px,q=>bush(q,H+6,rnd(18,34),NEAR));
+  x.fillStyle=NEAR; x.fillRect(0,H-10,W,10);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.repeat.x=-1;
+  t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return {tex:t,W,H};
+}
+const HZ=paintHorizon(), HR=140, HH=2*Math.PI*HR*HZ.H/HZ.W;
+const horizon=new THREE.Mesh(new THREE.CylinderGeometry(HR,HR,HH,160,1,true),
+  new THREE.MeshBasicMaterial({map:HZ.tex,side:THREE.BackSide,transparent:true,depthWrite:true,fog:false,toneMapped:false}));
+horizon.position.y=HH/2-.6; horizon.renderOrder=1; world.add(horizon);
+// warm glow over the chapel
+const chA=2*Math.PI*(1-.45);
+const chGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffa050,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+chGlow.position.set(Math.sin(chA)*(HR-3),5,Math.cos(chA)*(HR-3)); chGlow.scale.setScalar(20); world.add(chGlow);
 
 /* =================== STRING-LIGHT CANOPY =================== */
 scene.add(new THREE.HemisphereLight(0x4a5a9a,0x0a0f0a,.5));
@@ -445,7 +504,7 @@ for(let i=0;i<SKYL;i++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:
 const flying=[];
 function launch(pos,dir,{delay=0,scale=1}={}){
   const l=makeLantern(scale); l.position.copy(pos); scene.add(l);
-  flying.push({l,v:.7,t:-delay,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0)),spin:rnd(-.3,.3)});
+  flying.push({l,v:.35,t:-delay,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0)),spin:rnd(-.3,.3)});
 }
 
 /* the lantern in your hands */
@@ -458,7 +517,7 @@ const ffGeo=pointsGeo(FF,i=>{ const a=Math.random()*6.28, r=rnd(1.5,16); const d
 const fireflies=new THREE.Points(ffGeo,twinkleMat(3)); scene.add(fireflies);
 
 /* =================== LOOK: drag + gyro =================== */
-let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.62, lookT=.62, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
+let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.22, lookV=0, lookT=.22, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
 const nrm=a=>((a+540)%360)-180;
 function onOri(e){ if(e.alpha==null) return; if(!g0) g0={a:e.alpha,b:e.beta}; gY=THREE.MathUtils.degToRad(nrm(e.alpha-g0.a)); gP=THREE.MathUtils.degToRad(e.beta-g0.b); gyroOn=true; }
 async function enableGyro(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ if(await DeviceOrientationEvent.requestPermission()!=='granted') return; } addEventListener('deviceorientation',onOri); }catch(e){} }
@@ -490,7 +549,7 @@ function setCur(i){
 function updateDock(){
   const r=$('#release'), atFrontier=cur>=unlocked-1 && unlocked<N;
   r.classList.toggle('hide',!atFrontier||busy);
-  r.querySelector('span').textContent = unlocked===0?'Release the first lantern':(cur===6&&!wished?'Continue':'Release the next lantern');
+  r.querySelector('span').textContent = unlocked===0?'Release the first lantern':(cur===4&&!wished?'Continue':'Release the next lantern');
   const A=$('#actions'); A.classList.add('swap');
   setTimeout(()=>{ A.innerHTML=cur>=0?ACTIONS[cur]():'<span class="hint">Tap the lantern or the button to let it fly</span>'; A.classList.remove('swap'); },300);
 }
@@ -506,14 +565,16 @@ $('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
 function fwdFlat(){ const y=camera.rotation.y; return new THREE.Vector3(-Math.sin(y),0,-Math.cos(y)); }
 function releaseHeld(after){
   busy=true; updateDock(); showText(-1);
-  lookT=-.05; pitchB*=.2;                    // look down at the lantern in your hands
-  held.visible=true; heldGlow=0;
-  setTimeout(()=>{ heldGlow=1; chime(); },250);
-  setTimeout(()=>{
-    const f=fwdFlat(); launch(held.position.clone(),f,{scale:.75}); held.visible=false;
-    lookT=.5;                                // follow it up into the sky
-    setTimeout(()=>{ busy=false; after&&after(); if(unlocked<N) prepHeld(); },500);
-  },550);
+  if(held.visible){                          // first lantern: it is in your hands
+    heldGlow=1; chime();
+    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75}); held.visible=false; lookT=.5; },380);
+    setTimeout(()=>{ busy=false; after&&after(); },1300);
+  } else {                                   // later lanterns rise up into view from below
+    chime(); const f=fwdFlat();
+    launch(camera.position.clone().addScaledVector(f,2.6).setY(.2),f,{scale:.75});
+    lookT=.5;
+    setTimeout(()=>{ busy=false; after&&after(); },700);
+  }
 }
 function prepHeld(){ held.visible=false; }
 
@@ -532,11 +593,11 @@ const gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+e
   "&location="+encodeURIComponent(EVENTS[0].location)+"&details="+encodeURIComponent("Holy Matrimony 3:30 PM — St. Jude Shrine, Vanuvampet\nReception 6:00 PM onwards — Vani Palace, Keelkattalai\n\n"+location.href);
 let wishText="";
 const ACTIONS=[
-  ()=>'', ()=>'', ()=>'',
+  ()=>'',
   ()=>`<a class="act" href="${gmaps(MAPS.ceremony.q)}" target="_blank" rel="noopener">${ICON.pin}Directions</a><button class="act" data-a="map-ceremony">${ICON.map}View map</button>`,
   ()=>`<a class="act" href="${gmaps(MAPS.reception.q)}" target="_blank" rel="noopener">${ICON.pin}Directions</a><button class="act" data-a="map-reception">${ICON.map}View map</button>`,
   ()=>`<a class="act" href="${gcal}" target="_blank" rel="noopener">${ICON.cal}Google Calendar</a><button class="act" data-a="ics">${ICON.dl}Apple / Outlook</button>`,
-  ()=> wished ? `<button class="act" data-a="send">${ICON.wa}Send your wish to the couple</button>` : `<button class="act" data-a="wish" style="background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent">${ICON.wish}Make a wish</button>`,
+  ()=> wished ? (WISH_FORM.url ? '<span class="hint">Your wish has been saved for the couple ✦</span>' : `<button class="act" data-a="send">${ICON.wa}Send your wish to the couple</button>`) : `<button class="act" data-a="wish" style="background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent">${ICON.wish}Make a wish</button>`,
   ()=>`<button class="act" data-a="share">${ICON.share}Share invite</button><button class="act" data-a="all">✦ Light up the sky</button>`
 ];
 $('#actions').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
@@ -552,9 +613,13 @@ function openMap(k){ const m=MAPS[k]; $('#mapTitle').textContent=m.title; const 
 $('#wform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#wname').value.trim(), m=$('#wmsg').value.trim();
   if(!m){ toast('Write your wish first'); return; }
   wishText="🏮 A wish for Nancy & Ajay\n\n"+m+(n?"\n\n— "+n:"");
+  if(WISH_FORM.url && WISH_FORM.wish){
+    const body=new URLSearchParams(); body.append(WISH_FORM.wish,m); if(WISH_FORM.name) body.append(WISH_FORM.name,n||'—');
+    fetch(WISH_FORM.url.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body}).catch(()=>{});
+  }
   closeSheets(); wished=true;
   $('#wishLead').innerHTML=(n?n.replace(/[<>&]/g,'')+', y':'Y')+'our wish is on its way<br>to the stars';
-  releaseHeld(()=>{ setCur(6); toast('Your lantern is flying ✦'); });
+  releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); });
 });
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
 function share(){ const d={title:"Nancy & Ajay — Wedding Invitation",text:"You're invited to the wedding of Nancy & Ajay · 01 February 2027 · Chennai",url:location.href};
@@ -608,7 +673,7 @@ function loop(){
   // look
   if(!dragging){ yawB+=vY; pitchB+=vP; vY*=.92; vP*=.92; }
   const pLim=1.1; pitchB=THREE.MathUtils.clamp(pitchB,-.8,1);
-  lookUp+=(lookT-lookUp)*(1-Math.exp(-dt*3.2));
+  { const k=2.6; lookV+=((lookT-lookUp)*k*k-2*k*lookV)*dt; lookUp+=lookV*dt; }   // smooth spring, no jolts
   const gyaw=gyroOn?gY:0, gpit=gyroOn?THREE.MathUtils.clamp(gP,-1.2,1.2):0;
   const yaw=yawB+gyaw+(inside?0:Math.sin(t*.08)*.12);
   const pitch=THREE.MathUtils.clamp(pitchB+lookUp+gpit,-.6,pLim);
@@ -619,7 +684,7 @@ function loop(){
     held.rotation.y=t*.3; const fl=.3+heldGlow*.15+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=.35+heldGlow*.35; }
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
-    F.v=Math.min(F.v+dt*1.4,2.4); F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt);
+    const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=.35+1.35*ease; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
     F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt; F.l.rotation.y+=F.spin*dt;
     F.l.userData.flame.scale.setScalar(.32+Math.sin(t*11+F.ph)*.03);
     if(F.l.position.y>260){ scene.remove(F.l); flying.splice(i,1); } }
@@ -629,15 +694,13 @@ function loop(){
   // fireflies
   const fp=ffGeo.attributes.position;
   ffData.forEach((d,i)=>{ fp.setXYZ(i,d.x+Math.sin(t*d.sp+d.ph)*.8,d.y+Math.sin(t*d.sp*1.7+d.ph)*.3,d.z+Math.cos(t*d.sp*1.3+d.ph)*.8); }); fp.needsUpdate=true;
-  // constellation drawing
-  if(conT<1){ conT=Math.min(conT+dt*.22,1); conLines.forEach(l=>l.geometry.setDrawRange(0,Math.floor(conT*14))); }
   // shooting star
   shootNext-=dt; if(shootNext<0&&shootT<0){ shootT=0; const a=Math.random()*6.28; shootA.set(Math.cos(a)*500,rnd(250,450),Math.sin(a)*500); shootB.copy(shootA).add(new THREE.Vector3(rnd(-1,1)*260,-rnd(80,160),rnd(-1,1)*260)); }
   if(shootT>=0){ shootT+=dt*.9; const k=Math.min(shootT,1); shoot.position.lerpVectors(shootA,shootB,k); shoot.lookAt(camera.position);
     const dir=tv.subVectors(shootB,shootA); shoot.scale.set(70,2,1); shoot.rotation.z=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))*.6;
     shoot.material.opacity=Math.sin(k*Math.PI)*.9; if(shootT>1){ shootT=-1; shootNext=rnd(6,14); shoot.material.opacity=0; } }
   // uniforms
-  [stars,conStars,bulbs,fireflies].forEach(o=>o.material.uniforms.uT.value=t); grassMat.uniforms.uT.value=t;
+  [stars,bulbs,fireflies,clouds].forEach(o=>o.material.uniforms.uT.value=t); grassMat.uniforms.uT.value=t;
   warmLight.intensity=10+Math.sin(t*2.3)*.6;
   renderer.render(scene,camera); requestAnimationFrame(loop);
 }
