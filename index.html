@@ -585,13 +585,13 @@ for(let i=0;i<SKYL;i++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:
 /* released lanterns */
 const flying=[];
 function launch(pos,dir,{delay=0,scale=1,custom=null,rotY=0}={}){
-  const l=makeLantern(scale); l.position.copy(pos); scene.add(l);
+  const l=makeLantern(scale); l.position.copy(pos); scene.add(l); l.userData.halo.renderOrder=2;
   if(custom){ l.userData.paper.material=custom.lit; l.userData.paper.rotation.y=0; l.rotation.y=rotY; }
   flying.push({l,v:.35,t:-delay,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0)),spin:custom?rnd(-.05,.05):rnd(-.3,.3)});
 }
 
 /* the lantern in your hands */
-const held=makeLantern(.75); held.visible=false; scene.add(held);
+const held=makeLantern(.75); held.visible=false; scene.add(held); held.userData.halo.renderOrder=2;
 let heldGlow=0;
 
 /* fireflies */
@@ -848,13 +848,14 @@ function loop(){
   camera.position.y=1.6+Math.sin(t*.5)*.012;
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.0+Math.sin(t*1.6)*.025;
-    const cm=held.userData.custom; if(cm){ held.rotation.y=camera.rotation.y+Math.PI; held.userData.paper.rotation.y=0; } else held.rotation.y=t*.3; held.userData.paper.material=heldGlow>.5?(cm?cm.lit:paperMat):(cm?cm.dim:paperDim); held.userData.fuel.visible=heldGlow>.5; const fl=(heldGlow>.5?.3+heldGlow*.15:.06)+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=heldGlow>.5?.35+heldGlow*.35:.05; }
+    const cm=held.userData.custom; if(cm){ held.rotation.y=camera.rotation.y+Math.PI; held.userData.paper.rotation.y=0; } else held.rotation.y=t*.3; held.userData.paper.material=heldGlow>.5?(cm?cm.lit:paperMat):(cm?cm.dim:paperDim); held.userData.fuel.visible=heldGlow>.5; const fl=(heldGlow>.5?.3+heldGlow*.15:.06)+Math.sin(t*12)*.02; held.userData.flame.scale.setScalar(fl); held.userData.halo.material.opacity=heldGlow>.5?.14+heldGlow*.08:.04; }
   updateStar(dt,t);
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
     const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=.35+1.35*ease; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
     F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt; F.l.rotation.y+=F.spin*dt;
     F.l.userData.flame.scale.setScalar(.3+Math.sin(t*11+F.ph)*.03+Math.sin(t*23+F.ph)*.02);
+     { const d=F.l.position.distanceTo(camera.position), k=Math.min(Math.max((d-2)/6,0),1); F.l.userData.halo.material.opacity=.12+.38*k*k; }
     if(F.l.position.y>260){ scene.remove(F.l); flying.splice(i,1); } }
   groundLanterns.forEach(l=>{ const u=l.userData; u.flame.scale.setScalar(.28+Math.sin(t*11+u.ph)*.03+Math.sin(t*23+u.ph)*.02); u.halo.material.opacity=.34+Math.sin(t*7+u.ph)*.04; });
   // sky lanterns
