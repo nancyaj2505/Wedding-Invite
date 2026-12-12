@@ -189,18 +189,18 @@ body.inside .hud{opacity:1;pointer-events:auto}
   </div>
   <div class="chap" data-c="4">
     <p class="eb" style="--i:0">Holy Matrimony</p>
-    <div class="time glow" style="--i:1;margin-top:14px">3:30<small>PM</small></div>
+    <div class="time glow" style="--i:1;margin-top:14px">3:00<small>PM</small></div>
     <div class="sep" style="--i:1"></div>
     <div class="venue glow" style="--i:2">Our Lady of Lourdes Church</div>
-    <p class="addr" style="--i:3;margin-top:6px">3, 3rd Cross Street, Ganesh Nagar,<br>Madipakkam, Chennai – 91</p>
+    <p class="addr" style="--i:3;margin-top:6px">47, Raja Rajeshwari Nagar, 3rd Cross Street,<br>Ganesh Nagar, Madipakkam, Chennai – 600 091</p>
     <p class="eb" style="--i:4;margin-top:16px;color:rgba(246,227,184,.7)">Monday · 01 February 2027</p>
   </div>
   <div class="chap" data-c="5">
     <p class="eb" style="--i:0">Wedding Reception</p>
-    <div class="time glow" style="--i:1;margin-top:14px">6:00<small>PM ONWARDS</small></div>
+    <div class="time glow" style="--i:1;margin-top:14px">6:30<small>PM ONWARDS</small></div>
     <div class="sep" style="--i:1"></div>
-    <div class="venue glow" style="--i:2">Vani Palace</div>
-    <p class="addr" style="--i:3;margin-top:6px">No. 19, Thiruvin Nagar, Echankadu Junction,<br>Keelkattalai, Chennai</p>
+    <div class="venue glow" style="--i:2">Vani Palace Wedding Hall</div>
+    <p class="addr" style="--i:3;margin-top:6px">No. 19, Thiruvin Nagar, Echankadu Junction,<br>Keelkattalai, Chennai – 600 117</p>
     <p class="eb" style="--i:4;margin-top:16px;color:rgba(246,227,184,.7)">Monday · 01 February 2027</p>
   </div>
   <div class="chap" data-c="3">
@@ -259,8 +259,8 @@ body.inside .hud{opacity:1;pointer-events:auto}
 <div id="fallback">
   <h2 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem">Nancy &amp; Ajay</h2>
   <p>With the blessings of Almighty God and the love of our families,<br><b>Nancy Priyadharshini</b> &amp; <b>Ajay Raj</b><br>joyfully invite you to celebrate their Holy Matrimony.</p><br>
-  <p><b>Holy Matrimony</b> · 01 February 2027 · 3:30 PM · Our Lady of Lourdes Church, 3, 3rd Cross Street, Ganesh Nagar, Madipakkam, Chennai – 91</p><br>
-  <p><b>Wedding Reception</b> · 6:00 PM onwards · Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai</p>
+  <p><b>Holy Matrimony</b> · 01 February 2027 · 3:00 PM · Our Lady of Lourdes Church, 47, Raja Rajeshwari Nagar, 3rd Cross Street, Ganesh Nagar, Madipakkam, Chennai – 600 091</p><br>
+  <p><b>Wedding Reception</b> · 6:30 PM onwards · Vani Palace Wedding Hall, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai – 600 117</p>
 </div>
 
 <script type="module">
@@ -275,15 +275,15 @@ import * as THREE from 'three';
    Until these are filled in, wishes fall back to WhatsApp (WHATSAPP_NUMBER). */
 const WISH_FORM = { url:"https://docs.google.com/forms/d/e/1FAIpQLSdg7CVKUGMbWvK4EShM_a65plw00jtF463fmTIMFLjZ755m5g/viewform", name:"entry.1167779463", wish:"entry.1460547125" };
 const WHATSAPP_NUMBER = "919361103244";
-const WEDDING = new Date("2027-02-01T15:30:00+05:30").getTime();
+const WEDDING = new Date("2027-02-01T15:00:00+05:30").getTime();
 const EVENTS = [
-  {key:"ceremony",title:"Holy Matrimony — Nancy & Ajay",start:"20270201T100000Z",end:"20270201T113000Z",
-   location:"Our Lady of Lourdes Church, 3, 3rd Cross Street, Ganesh Nagar, Madipakkam, Chennai - 600091",details:"Holy Matrimony of Nancy Priyadharshini & Ajay Raj, 3:30 PM."},
-  {key:"reception",title:"Wedding Reception — Nancy & Ajay",start:"20270201T123000Z",end:"20270201T163000Z",
-   location:"Vani Palace, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai",details:"Wedding Reception of Nancy & Ajay, 6:00 PM onwards."}
+  {key:"ceremony",title:"Holy Matrimony — Nancy & Ajay",start:"20270201T093000Z",end:"20270201T110000Z",
+   location:"Our Lady of Lourdes Church, 47, Raja Rajeshwari Nagar, 3rd Cross Street, Ganesh Nagar, Madipakkam, Chennai - 600091",details:"Holy Matrimony of Nancy Priyadharshini & Ajay Raj, 3:00 PM."},
+  {key:"reception",title:"Wedding Reception — Nancy & Ajay",start:"20270201T130000Z",end:"20270201T170000Z",
+   location:"Vani Palace Wedding Hall, No. 19, Thiruvin Nagar, Echankadu Junction, Keelkattalai, Chennai - 600117",details:"Wedding Reception of Nancy & Ajay, 6:30 PM onwards."}
 ];
 const MAPS = { ceremony:{title:"Our Lady of Lourdes Church",q:"Our Lady of Lourdes Church, Madipakkam, Chennai"},
-               reception:{title:"Vani Palace",q:"Vani Palace, Thiruvin Nagar, Keelkattalai, Chennai"} };
+               reception:{title:"Vani Palace Wedding Hall",q:"Vani Palace Wedding Hall, Thiruvin Nagar, Keelkattalai, Chennai"} };
 const N = 6;
 const $ = s=>document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -751,7 +751,7 @@ const ICON={
 };
 const gmaps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Wedding of Nancy & Ajay")+"&dates="+EVENTS[0].start+"/"+EVENTS[1].end+
-  "&location="+encodeURIComponent(EVENTS[0].location)+"&details="+encodeURIComponent("Holy Matrimony 3:30 PM — Our Lady of Lourdes Church, Madipakkam\nReception 6:00 PM onwards — Vani Palace, Keelkattalai\n\n"+location.href);
+  "&location="+encodeURIComponent(EVENTS[0].location)+"&details="+encodeURIComponent("Holy Matrimony 3:00 PM — Our Lady of Lourdes Church, Madipakkam\nReception 6:30 PM onwards — Vani Palace Wedding Hall, Keelkattalai\n\n"+location.href);
 let wishText="";
 const ACTIONS=[
   ()=>'',
