@@ -300,25 +300,22 @@ function radial(stops,size=128){
 }
 const GLOW=radial([[0,'rgba(255,240,210,1)'],[.22,'rgba(255,190,100,.5)'],[1,'rgba(255,150,60,0)']]);
 
-/* =================== THE GARDEN BY THE SEA: a 360 painting all around =================== */
-const PANO_FRONT=.202;                         // the part of the painting guests face first: the chapel, with the lit tree and sea beside it
-// The painting is drawn with its own wide, gently curved lens so guests see the whole chapel and it stays crisp.
+/* =================== THE GARDEN BY THE SEA: one long painting that wraps all the way round =================== */
+/* It keeps the framing of the front page and only slides left and right. */
+const GARDEN={ratio:3072/2758,u:.16712,cross:.5559,door:.7881};      // width/height, and where the chapel stands in it
 const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,
-  uniforms:{map:{value:null},uK:{value:new THREE.Vector2(1,1)},uR:{value:new THREE.Matrix3()},uDim:{value:0},uF:{value:PANO_FRONT},uS:{value:1},uA:{value:0},uC:{value:new THREE.Vector2()},uG:{value:new THREE.Vector2()}},
-  vertexShader:`varying vec2 vQ; void main(){ vQ=position.xy; gl_Position=vec4(position.xy,1.,1.); }`,
-  fragmentShader:`uniform sampler2D map; uniform vec2 uK; uniform mat3 uR; uniform float uDim,uF,uS,uA; uniform vec2 uC,uG; varying vec2 vQ;
-    void main(){ vec2 q=uG*uK+mat2(cos(uA),sin(uA),-sin(uA),cos(uA))*((vQ-uC)*uK)/uS; float r2=dot(q,q); vec3 d=uR*(vec3(2.*q,r2-1.)/(1.+r2));
-      float u=atan(d.x,-d.z)/6.2831853+uF, v=.5+asin(clamp(d.y,-1.,1.))/3.14159265;
-      vec3 c=textureLod(map,vec2(fract(u),v),0.).rgb;
+  uniforms:{map:{value:null},uW:{value:new THREE.Vector2(1,1)},uB:{value:new THREE.Vector4(0,0,1,1)},uDim:{value:0}},
+  vertexShader:`varying vec2 vQ; void main(){ vQ=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }`,
+  fragmentShader:`precision highp float; uniform sampler2D map; uniform vec2 uW; uniform vec4 uB; uniform float uDim; varying vec2 vQ;
+    void main(){ vec2 p=vec2(vQ.x,1.-vQ.y)*uW; vec2 t=(p-uB.xy)/uB.zw;
+      vec3 c=textureLod(map,vec2(fract(t.x),1.-clamp(t.y,.001,.999)),0.).rgb;
       gl_FragColor=vec4(c*vec3(uDim,uDim,uDim+(1.-uDim)*.12*step(.01,uDim)),1.);
       #include <colorspace_fragment>
     }`}));
 dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
-let lensV=128;
-function fitLens(){ const a=innerWidth/innerHeight, v=lensV=a<1?128:Math.max(78,128-(a-1)*58), k=Math.tan(v*Math.PI/720); dome.material.uniforms.uK.value.set(k*a,k); }   // how much of the garden fits on screen
-fitLens(); addEventListener('resize',fitLens);
-const PANO_FILE=renderer.capabilities.maxTextureSize>=6144&&(navigator.deviceMemory||4)>=4?'garden-360.webp?v=3':'garden-360-small.webp?v=3';
-new THREE.TextureLoader().load(PANO_FILE,t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); },undefined,()=>{});
+new THREE.TextureLoader().load('garden.webp',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); },undefined,()=>{});
+// where the garden sits on this screen when the guest faces the chapel
+function gardenBox(){ const W=innerWidth, H=innerHeight, h=Math.max(cardBox.h,1.6*W/GARDEN.ratio), w=h*GARDEN.ratio, y=h===cardBox.h?cardBox.y:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)); return {x:W*.24-w*GARDEN.u,y,w,h}; }
 
 /* twinkling points shader (stars, fireflies, constellation) */
 function twinkleMat(speed=1){
@@ -362,8 +359,7 @@ function makeLantern(scale=1){
 }
 /* small lanterns drifting far away over the sea and garden */
 const skyLan=[], farMat=artMat(artTex);
-for(let i=0;i<(reduced?6:16);i++){ const s=new THREE.Sprite(farMat), a=Math.random()*Math.PI*2, r=rnd(28,75), sc=rnd(.9,1.5); s.scale.set(sc,sc*LH/LW,1); s.renderOrder=3;
-  s.position.set(Math.cos(a)*r,rnd(6,60),Math.sin(a)*r); s.userData={vy:rnd(.2,.5),ph:Math.random()*9}; scene.add(s); skyLan.push(s); }
+for(let i=0;i<(reduced?6:14);i++){ const s=new THREE.Sprite(farMat); s.renderOrder=3; s.userData={a:Math.random()*Math.PI*2,r:rnd(34,75),sc:rnd(.8,1.4),el:rnd(-.04,.62),vy:rnd(.006,.014),ph:Math.random()*9}; scene.add(s); skyLan.push(s); }
 
 /* released lanterns */
 const flying=[];
@@ -384,15 +380,12 @@ const FF=reduced?20:60, ffData=[];
 const ffGeo=pointsGeo(FF,i=>{ const a=Math.random()*6.28, r=rnd(3,14); const d={x:Math.cos(a)*r,y:rnd(.15,1.8),z:Math.sin(a)*r,ph:Math.random()*9,sp:rnd(.2,.5)}; ffData.push(d); return {p:[d.x,d.y,d.z],s:rnd(2.5,4),c:[1,.85,.45]}; });
 const fireflies=new THREE.Points(ffGeo,twinkleMat(3)); scene.add(fireflies);
 
-/* =================== LOOK: drag + gyro =================== */
-let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.5, lookV=0, lookT=.5, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
-const nrm=a=>((a+540)%360)-180;
-function onOri(e){ if(e.alpha==null) return; if(!g0) g0={a:e.alpha,b:e.beta}; gY=THREE.MathUtils.degToRad(nrm(e.alpha-g0.a)); gP=THREE.MathUtils.degToRad(e.beta-g0.b); gyroOn=true; }
-async function enableGyro(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ if(await DeviceOrientationEvent.requestPermission()!=='granted') return; } addEventListener('deviceorientation',onOri); }catch(e){} }
+/* =================== LOOK: drag left and right =================== */
+let yawB=0, vY=0, dragging=false;   // sideways only: the view never tips up or down
 const gl=$('#gl'); let last=null, moved=0;
-gl.addEventListener('pointerdown',e=>{ if(!inside) return; dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=vP=0; gl.setPointerCapture(e.pointerId); });
+gl.addEventListener('pointerdown',e=>{ if(!inside) return; dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=0; gl.setPointerCapture(e.pointerId); });
 gl.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-last.x, dy=e.clientY-last.y; last={x:e.clientX,y:e.clientY}; moved+=Math.abs(dx)+Math.abs(dy);
-  const k=1.6/innerWidth*camera.fov/60*1.6; yawB+=dx*k; pitchB+=dy*k; vY=dx*k; vP=dy*k; });
+  const k=2*Math.PI/gardenBox().w; yawB+=dx*k; vY=Math.max(-.07,Math.min(.07,dx*k)); });
 gl.addEventListener('pointerup',e=>{ dragging=false; if(moved<8) tap(e); });
 addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); next(); } if(e.key==='ArrowLeft') prev(); });
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
@@ -429,11 +422,11 @@ function updateDock(){
 }
 function next(){
   if(busy||!inside) return;
-  if(cur<unlocked-1){ setCur(cur+1); lookT=.5; return; }
+  if(cur<unlocked-1){ setCur(cur+1); return; }
   if(unlocked>=N) return;
   if(star.state==='fall') catchStar(); else spawnStar(0);
 }
-function prev(){ if(busy||cur<=0) return; setCur(cur-1); lookT=.5; }
+function prev(){ if(busy||cur<=0) return; setCur(cur-1); }
 $('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
 
 function fwdFlat(){ const y=camera.rotation.y; return new THREE.Vector3(-Math.sin(y),0,-Math.cos(y)); }
@@ -441,12 +434,11 @@ function releaseHeld(after){
   busy=true; updateDock(); showText(-1);
   if(held.visible){                          // the star has lit the lantern in your hands
     heldGlow=1; chime();
-    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75,custom:held.userData.custom}); held.visible=false; heldGlow=0; lookT=.5; },held.userData.custom?1400:650);
+    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75,custom:held.userData.custom}); held.visible=false; heldGlow=0; },held.userData.custom?1400:650);
     setTimeout(()=>{ busy=false; after&&after(); },1300);
   } else {                                   // later lanterns rise up into view from below
     chime(); const f=fwdFlat();
-    launch(camera.position.clone().addScaledVector(f,2.6).setY(.2),f,{scale:.75});
-    lookT=.5;
+    launch(camera.position.clone().addScaledVector(f,2.6).setY(-.4),f,{scale:.75});
     setTimeout(()=>{ busy=false; after&&after(); },700);
   }
 }
@@ -467,7 +459,7 @@ function spawnStar(delay=1.4){ if(star.state==='fall'||star.state==='fly') retur
 function startFall(){ const side=Math.random()<.5?-1:1; camPoint(side*rnd(.6,1.4),2.9,-7,star.a); camPoint(-side*rnd(.1,.6),-.9,-6,star.b);
   star.state='fall'; star.t=0; star.ph=Math.random()*6; star.hist.length=0; star.s.visible=true; if(AC&&playing){ const t=AC.currentTime+.02; bell(96,t,.05); bell(100,t+.12,.04); } }
 function catchStar(){ if(star.state!=='fall'||busy) return; star.state='fly'; star.t=0; star.from.copy(star.s.position);
-  busy=true; updateDock(); showText(-1); lookT=-.05; showHeld(.15);
+  busy=true; updateDock(); showText(-1); showHeld(.15);
   if(AC&&playing){ const t=AC.currentTime+.02; [91,96,100,103].forEach((n,i)=>bell(n,t+i*.07,.08)); } }
 function starLanded(){ star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false); busy=false;
   releaseHeld(()=>{ unlocked++; setCur(unlocked-1); spawnStar(2.4); }); }
@@ -568,7 +560,7 @@ $('#wform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#wname
   }
   closeSheets(); wished=true;
   $('#wishLead').innerHTML=(n?n.replace(/[<>&]/g,'')+', y':'Y')+'our wish is on its way<br>to the stars';
-  showHeld(1,nameTexture(n||'With love')); lookT=-.05; busy=true; updateDock(); showText(-1); star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false);
+  showHeld(1,nameTexture(n||'With love')); busy=true; updateDock(); showText(-1); star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false);
   setTimeout(()=>{ busy=false; releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); spawnStar(2.4); }); },900);
 });
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
@@ -579,10 +571,10 @@ function downloadIcs(){ const esc=t=>t.replace(/([,;\\])/g,'\\$1'); const L=["BE
     "LOCATION:"+esc(ev.location),"DESCRIPTION:"+esc(ev.details),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Reminder","END:VALARM","END:VEVENT"));
   L.push("END:VCALENDAR"); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:'text/calendar'})); a.download='Nancy-Ajay-Wedding.ics';
   document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file downloaded'); }
-function lightSky(){ chime(); lookT=.55; const f=fwdFlat(), n=reduced?24:42;
-  while(flying.length>24){ const F=flying.shift(); scene.remove(F.l); F.l.userData.halo.material.dispose(); }   // keep older phones smooth
+function lightSky(){ chime(); const f=fwdFlat(), n=reduced?26:48;
+  while(flying.length>110){ const F=flying.shift(); scene.remove(F.l); F.l.userData.halo.material.dispose(); }   // keep older phones smooth
   for(let i=0;i<n;i++){ const ahead=i<n*.8, a=Math.atan2(f.x,f.z)+(ahead?rnd(-.55,.55):rnd(.55,Math.PI*2-.55)), r=ahead?rnd(4,20):rnd(3,10), d=new THREE.Vector3(Math.sin(a),0,Math.cos(a));   // most rise right where the guest is looking
-    launch(d.clone().multiplyScalar(r).setY(rnd(.1,.6)),d,{delay:i<n*.45?rnd(0,.7):rnd(.7,4.5),scale:rnd(.85,1.3),rise:ahead?rnd(1,1.25)*(.8+r/14):1}); } }
+    launch(d.clone().multiplyScalar(r).setY(1.6-r*.56-rnd(.9,1.2)),d,{delay:i<n*.45?rnd(0,.7):rnd(.7,4.5),scale:rnd(.85,1.3),rise:.95+r*.14}); } }   // from just below the screen, whatever the distance
 
 /* countdown */
 setInterval(()=>{ const d=WEDDING-Date.now(); if(d<=0){ $('#cd').innerHTML='<div class="scr" style="font-size:2.4rem">Today is the day!</div>'; return; }
@@ -626,23 +618,20 @@ fitCard(); addEventListener('resize',fitCard);
 { const a=$('#frontArt'), ok=()=>$('#card').classList.add('ready'); a.complete&&a.naturalWidth?ok():(a.onload=a.onerror=ok); }
 const tipTimer=setTimeout(()=>$('#openTip').classList.add('show'),2500);   // a gentle nudge for guests who wait on the first page
 $('#openTip').onclick=()=>$('#enter').click();
-/* STEP INSIDE: glide forward to the chapel while the front picture melts into the garden.
-   Both pictures hold the same chapel, so one shared move keeps it lined up on screen from start to finish. */
+/* STEP INSIDE: the front picture melts into the garden, at the same size and framing.
+   Both pictures hold the same chapel, so one shared gentle slide keeps it lined up on screen from start to finish. */
 let entering=null;
-const uvDir=(u,v)=>{ const a=2*Math.PI*(u-PANO_FRONT), e=(.5-v)*Math.PI; return new THREE.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e)); };
-function gardenPoint(u,v){ const d=uvDir(u,v).applyMatrix4(camMat.clone().transpose()), k=dome.material.uniforms.uK.value; return {x:(d.x/(1-d.z)/k.x+1)/2*innerWidth,y:(1-d.y/(1-d.z)/k.y)/2*innerHeight}; }
 function updateEntrance(dt){
   if(!dome.material.uniforms.map.value&&entering.wait<4){ entering.wait+=dt; if(entering.t>-.05) return; }   // slow connection: wait for the garden
-  entering.t+=dt/(reduced?1.2:3.4); if(entering.t<0) return;
+  entering.t+=dt/(reduced?1:2.8); if(entering.t<0) return;
   const p=Math.min(entering.t,1), e=.5-.5*Math.cos(Math.PI*p), B=cardBox, W=innerWidth, H=innerHeight;
-  const a0={x:B.x+B.w*.1608,y:B.y+B.h*.55}, a1={x:B.x+B.w*.1774,y:B.y+B.h*.787};          // cross and door on the front picture
-  const g0=gardenPoint(.163,.1537), g1=gardenPoint(.1712,.563);                            // cross and door in the garden
-  const ax=(a0.x+a1.x)/2, ay=(a0.y+a1.y)/2, gx=(g0.x+g1.x)/2, gy=(g0.y+g1.y)/2, S=Math.hypot(g1.x-g0.x,g1.y-g0.y)/Math.hypot(a1.x-a0.x,a1.y-a0.y), th=Math.atan2(g1.y-g0.y,g1.x-g0.x)-Math.atan2(a1.y-a0.y,a1.x-a0.x);
-  const sc=Math.pow(S,e), q=S===1?e:(sc-1)/(S-1), cx=ax+(gx-ax)*q, cy=ay+(gy-ay)*q;                // steady zoom towards the chapel
-  $('#card').style.transform=`translate(${cx-B.x}px,${cy-B.y}px) rotate(${th*e}rad) scale(${sc}) translate(${B.x-ax}px,${B.y-ay}px)`;
-  view.s=sc/S; view.r=-th*(1-e); view.cx=cx/W*2-1; view.cy=1-cy/H*2; view.gx=gx/W*2-1; view.gy=1-gy/H*2; view.a=THREE.MathUtils.smoothstep(e,.7,.98);   // the same move for the garden
-  $('#welcome').style.opacity=1-THREE.MathUtils.smoothstep(e,.42,.9);
-  if(p>=1){ entering=null; view.s=1; view.r=view.cx=view.cy=view.gx=view.gy=0; view.a=1; $('#welcome').classList.add('gone'); document.body.classList.add('inside'); inside=true; updateDock(); spawnStar(.9); }
+  const G=gardenBox(), ax=B.x+B.w*.1691, ay=B.y+B.h*.7878, gx=G.x+G.w*GARDEN.u, gy=G.y+G.h*GARDEN.door;       // the chapel door in each picture
+  const S=(GARDEN.door-GARDEN.cross)*G.h/((.7878-.55)*B.h), same=Math.abs(S-1)<.04, sc=same?1:Math.pow(S,e), z=same?1:sc/S;     // phones: no zoom at all
+  const cx=ax+(gx-ax)*e, cy=ay+(gy-ay)*e;
+  $('#card').style.transform=`translate(${cx-(ax-B.x)*sc-B.x}px,${cy-(ay-B.y)*sc-B.y}px) scale(${sc})`;
+  view.box={x:cx-G.w*z*GARDEN.u,y:cy-G.h*z*GARDEN.door,w:G.w*z,h:G.h*z}; view.a=THREE.MathUtils.smoothstep(e,.6,.98);
+  $('#welcome').style.opacity=1-THREE.MathUtils.smoothstep(e,.12,.88);
+  if(p>=1){ entering=null; view.box=null; view.a=1; $('#welcome').classList.add('gone'); document.body.classList.add('inside'); inside=true; updateDock(); spawnStar(.9); }
 }
 $('#enter').onclick=()=>{
   if(inside) return; clearTimeout(tipTimer); $('#openTip').classList.remove('show');
@@ -651,26 +640,20 @@ $('#enter').onclick=()=>{
 };
 
 /* =================== LOOP =================== */
-const camMat=new THREE.Matrix4(), lensRot=new THREE.Euler(); const view={s:1,r:0,cx:0,cy:0,gx:0,gy:0,a:0}; let dim=1, frames=0;                                   // rest while the front page covers the scene
-const clock=new THREE.Clock(), tv=new THREE.Vector3();
+const view={box:null,a:0}; let dim=1, frames=0;                                   // rest while the front page covers the scene
+const PITCH=.12, clock=new THREE.Clock(), tv=new THREE.Vector3();
 function loop(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
   // look
-  if(!dragging){ yawB+=vY; pitchB+=vP; vY*=.92; vP*=.92; }
-  const pLim=1.1; pitchB=THREE.MathUtils.clamp(pitchB,-.8,1);
-  { const k=2.6; lookV+=((lookT-lookUp)*k*k-2*k*lookV)*dt; lookUp+=lookV*dt; }   // smooth spring, no jolts
-  const gyaw=gyroOn?gY:0, gpit=gyroOn?THREE.MathUtils.clamp(gP,-1.2,1.2):0;
-  const yaw=yawB+gyaw;
-  const pitch=THREE.MathUtils.clamp(pitchB+lookUp+gpit,-.6,pLim);
-  camera.rotation.set(pitch,yaw,0);
+  if(!dragging){ yawB+=vY; vY*=.9; } else vY*=.8;     // a short, soft glide after letting go
+  camera.rotation.set(PITCH,yawB*.26,0);               // the floating lanterns slide along with the garden
   camera.position.y=1.6+Math.sin(t*.5)*.012;
-  camMat.makeRotationFromEuler(lensRot.set(Math.max(camera.rotation.x*.7,(lensV/2-70)*Math.PI/180),camera.rotation.y,0,'YXZ'));
   if(entering) updateEntrance(dt);
-  { const U=dome.material.uniforms; U.uR.value.setFromMatrix4(camMat); U.uS.value=view.s; U.uA.value=view.r; U.uC.value.set(view.cx,view.cy); U.uG.value.set(view.gx,view.gy); }
+  { const U=dome.material.uniforms, G=view.box||gardenBox(); U.uW.value.set(innerWidth,innerHeight); U.uB.value.set(G.x+yawB/(2*Math.PI)*G.w,G.y,G.w,G.h); }
   skyLan.forEach(s=>s.material.opacity=view.a); fireflies.material.uniforms.uA.value=view.a;
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); heldIn=Math.min(heldIn+dt/.85,1); const up=1-Math.pow(1-heldIn,3);
-    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=.92+Math.sin(t*1.6)*.025-(1-up)*1.1;
+    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.02+Math.sin(t*1.6)*.025-(1-up)*1.35;
     heldLit+=((heldGlow>.5?1:0)-heldLit)*Math.min(1,dt*7); const m=held.userData.art.material, c=.34+.66*heldLit; m.color.setRGB(c,c,c+.08*(1-heldLit)); m.opacity=Math.min(1,heldIn*2.5); m.rotation=Math.sin(t*1.1)*.025;
     heldFlame.scale.setScalar(.05+.2*heldLit+Math.sin(t*12)*.015*heldLit); heldFlame.material.opacity=.15+.6*heldLit; held.userData.halo.material.opacity=(.04+.2*heldLit)*up; }
   updateStar(dt,t);
@@ -678,10 +661,11 @@ function loop(){
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
     const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=(.35+1.35*ease)*F.rise; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
     F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt;
-     { const d=F.l.position.distanceTo(camera.position), k=Math.min(Math.max((d-2)/6,0),1); F.l.userData.halo.material.opacity=.16+.4*k*k+Math.sin(t*11+F.ph)*.02; }
-    if(F.l.position.y>260){ scene.remove(F.l); F.l.userData.halo.material.dispose(); if(F.l.userData.custom){ F.l.userData.custom.dispose(); F.l.userData.art.material.dispose(); } flying.splice(i,1); } }
+     { const d=F.l.position.distanceTo(camera.position), k=Math.min(Math.max((d-2)/6,0),1); F.l.userData.halo.material.opacity=.14+.3*k*k+Math.sin(t*11+F.ph)*.02; }
+    if(F.l.position.y-1.6>2.5+1.7*Math.hypot(F.l.position.x,F.l.position.z)){ scene.remove(F.l); F.l.userData.halo.material.dispose(); if(F.l.userData.custom){ F.l.userData.custom.dispose(); F.l.userData.art.material.dispose(); } flying.splice(i,1); } }
   // distant lanterns
-  skyLan.forEach(s=>{ const u=s.userData; s.position.y+=u.vy*dt; s.position.x+=Math.sin(t*.2+u.ph)*.3*dt; if(s.position.y>75) s.position.y=4; });
+  skyLan.forEach(s=>{ const u=s.userData; u.el+=u.vy*dt; if(u.el>.68) u.el=-.04; const a=u.a+Math.sin(t*.1+u.ph)*.03, k=u.sc*THREE.MathUtils.smoothstep(u.el,-.04,.12);
+    s.position.set(Math.sin(a)*u.r,1.6+u.el*u.r,-Math.cos(a)*u.r); s.scale.set(k,k*LH/LW,1); });
   // fireflies
   const fp=ffGeo.attributes.position;
   ffData.forEach((d,i)=>{ fp.setXYZ(i,d.x+Math.sin(t*d.sp+d.ph)*.8,d.y+Math.sin(t*d.sp*1.7+d.ph)*.3,d.z+Math.cos(t*d.sp*1.3+d.ph)*.8); }); fp.needsUpdate=true;
