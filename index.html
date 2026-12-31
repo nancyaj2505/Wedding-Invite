@@ -307,7 +307,8 @@ const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
       #include <colorspace_fragment>
     }`}));
 dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
-function fitLens(){ const a=innerWidth/innerHeight, v=a<1?104:Math.max(62,104-(a-1)*46), k=Math.tan(v*Math.PI/720); dome.material.uniforms.uK.value.set(k*a,k); }   // how much of the garden fits on screen
+let lensV=128;
+function fitLens(){ const a=innerWidth/innerHeight, v=lensV=a<1?128:Math.max(78,128-(a-1)*58), k=Math.tan(v*Math.PI/720); dome.material.uniforms.uK.value.set(k*a,k); }   // how much of the garden fits on screen
 fitLens(); addEventListener('resize',fitLens);
 const PANO_FILE=renderer.capabilities.maxTextureSize>=6144&&(navigator.deviceMemory||4)>=4?'garden-360.webp?v=2':'garden-360-small.webp?v=2';
 new THREE.TextureLoader().load(PANO_FILE,t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); },undefined,()=>{});
@@ -624,7 +625,7 @@ $('#enter').onclick=()=>{
 };
 
 /* =================== LOOP =================== */
-const camMat=new THREE.Matrix4(); let dim=1, frames=0;                                   // rest while the front page covers the scene
+const camMat=new THREE.Matrix4(), lensRot=new THREE.Euler(); let dim=1, frames=0;                                   // rest while the front page covers the scene
 const clock=new THREE.Clock(), tv=new THREE.Vector3();
 function loop(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
@@ -657,7 +658,7 @@ function loop(){
   // the garden dims softly while there are words to read
   if(dome.material.uniforms.map.value){ const to=story.classList.contains('has')?.66:1; dim+=(to-dim)*Math.min(1,dt*1.6); dome.material.uniforms.uDim.value=dim; }
   // uniforms
-  fireflies.material.uniforms.uT.value=t; dome.material.uniforms.uR.value.setFromMatrix4(camMat.makeRotationFromEuler(camera.rotation));
+  fireflies.material.uniforms.uT.value=t; dome.material.uniforms.uR.value.setFromMatrix4(camMat.makeRotationFromEuler(lensRot.set(Math.max(camera.rotation.x*.7,(lensV/2-70)*Math.PI/180),camera.rotation.y,0,'YXZ')));
   if(inside||frames<3){ frames++; renderer.render(scene,camera); } requestAnimationFrame(loop);
 }
 loop();
