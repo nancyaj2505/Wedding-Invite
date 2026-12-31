@@ -14,7 +14,7 @@
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
-<link rel="preload" as="image" href="front.webp">
+<link rel="preload" as="image" href="front-scene.webp?v=3">
 <style>
 :root{--gold:#e2bd78;--gold-l:#f6e3b8;--ivory:#fff6e2;--sky:#070a18}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -26,18 +26,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chap{text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8)}
 .glow{text-shadow:0 1px 3px rgba(2,4,14,.9),0 0 18px rgba(255,200,120,.55),0 0 2px rgba(255,230,180,.6)}
 
-/* ---------- Welcome: the painted front page ---------- */
-#welcome{position:fixed;inset:0;z-index:20;overflow:hidden;background:#060a1c;transition:opacity 1.8s ease,visibility 0s 1.8s}
-#welcome.gone{opacity:0;visibility:hidden}
-#welcome .side{position:absolute;inset:-40px;background:url(front.webp) 50% 60%/cover;filter:blur(26px) brightness(.55);display:none}
+/* ---------- Welcome: the front scene, with the words as their own layer ---------- */
+#welcome{position:fixed;inset:0;z-index:20;overflow:hidden;background:#060a1c}
+#welcome.gone{visibility:hidden;pointer-events:none}
+#welcome .side{position:absolute;inset:-40px;background:url(front-scene.webp?v=3) 50% 60%/cover;filter:blur(26px) brightness(.55);display:none}
 #welcome.wide .side{display:block}
-#card{position:absolute;aspect-ratio:1344/2783;opacity:0;transition:opacity 1.2s ease}
+#card{position:absolute;aspect-ratio:1512/2523;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity 1.2s ease}
 #card.ready{opacity:1}
 #welcome.wide #card{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 #card img{display:block;width:100%;height:100%;pointer-events:none}
 #card h1,#card p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#enter{position:absolute;left:15.774%;top:83.543%;width:68.601%;height:6.037%;border-radius:999px;font-size:0;animation:ring 2.6s ease-out 2s infinite}
-#openTip{position:absolute;left:16.369%;top:76.500%;width:67.336%;height:6.683%;opacity:0;visibility:hidden;transform:translateY(8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
+#words{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity 1.6s ease .5s,transform 1.8s cubic-bezier(.2,.7,.2,1) .5s}
+#card.ready #words{opacity:1;transform:none}
+#card.ready #words.leave{opacity:0;transform:translateY(-14px);transition:opacity .75s ease,transform .9s ease;pointer-events:none}
+#card #wordsArt{position:absolute;left:0;top:35.989%;width:100%;height:58.819%}
+#enter{position:absolute;left:21.394%;top:84.041%;width:57.281%;height:5.873%;border-radius:999px;font-size:0;animation:ring 2.6s ease-out 2.4s infinite}
+#openTip{position:absolute;left:28.241%;top:79.152%;width:43.651%;height:4.637%;opacity:0;visibility:hidden;transform:translateY(8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
 #openTip.show{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);animation:nudge 1.9s ease-in-out .9s infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -147,10 +151,13 @@ body.inside .hud{opacity:1;pointer-events:auto}
 <div id="welcome">
   <div class="side"></div>
   <div id="card">
-    <img id="frontArt" src="front.webp" alt="">
+    <img id="frontArt" src="front-scene.webp?v=3" alt="">
     <h1>Nancy &amp; Ajay</h1><p>Join us as we say I do. Two paths beginning apart, united in one. 01 · 02 · 2027. Sound on, swipe to look around.</p>
-    <button id="openTip" type="button" tabindex="-1" aria-label="Click here to open your invitation"><img src="front-popup.webp" alt=""></button>
-    <button id="enter" aria-label="Step into our story"></button>
+    <div id="words">
+      <img id="wordsArt" src="front-words.webp?v=3" alt="">
+      <button id="openTip" type="button" tabindex="-1" aria-label="Click here to open your invitation"><img src="front-popup.webp?v=3" alt=""></button>
+      <button id="enter" aria-label="Step into our story"></button>
+    </div>
   </div>
 </div>
 
@@ -294,13 +301,13 @@ function radial(stops,size=128){
 const GLOW=radial([[0,'rgba(255,240,210,1)'],[.22,'rgba(255,190,100,.5)'],[1,'rgba(255,150,60,0)']]);
 
 /* =================== THE GARDEN BY THE SEA: a 360 painting all around =================== */
-const PANO_FRONT=.43;                         // the part of the painting guests face first: chapel on the left, sea on the right
+const PANO_FRONT=.202;                         // the part of the painting guests face first: the chapel, with the lit tree and sea beside it
 // The painting is drawn with its own wide, gently curved lens so guests see the whole chapel and it stays crisp.
 const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,
-  uniforms:{map:{value:null},uK:{value:new THREE.Vector2(1,1)},uR:{value:new THREE.Matrix3()},uDim:{value:0},uF:{value:PANO_FRONT}},
+  uniforms:{map:{value:null},uK:{value:new THREE.Vector2(1,1)},uR:{value:new THREE.Matrix3()},uDim:{value:0},uF:{value:PANO_FRONT},uS:{value:1},uA:{value:0},uC:{value:new THREE.Vector2()},uG:{value:new THREE.Vector2()}},
   vertexShader:`varying vec2 vQ; void main(){ vQ=position.xy; gl_Position=vec4(position.xy,1.,1.); }`,
-  fragmentShader:`uniform sampler2D map; uniform vec2 uK; uniform mat3 uR; uniform float uDim,uF; varying vec2 vQ;
-    void main(){ vec2 q=vQ*uK; float r2=dot(q,q); vec3 d=uR*(vec3(2.*q,r2-1.)/(1.+r2));
+  fragmentShader:`uniform sampler2D map; uniform vec2 uK; uniform mat3 uR; uniform float uDim,uF,uS,uA; uniform vec2 uC,uG; varying vec2 vQ;
+    void main(){ vec2 q=uG*uK+mat2(cos(uA),sin(uA),-sin(uA),cos(uA))*((vQ-uC)*uK)/uS; float r2=dot(q,q); vec3 d=uR*(vec3(2.*q,r2-1.)/(1.+r2));
       float u=atan(d.x,-d.z)/6.2831853+uF, v=.5+asin(clamp(d.y,-1.,1.))/3.14159265;
       vec3 c=textureLod(map,vec2(fract(u),v),0.).rgb;
       gl_FragColor=vec4(c*vec3(uDim,uDim,uDim+(1.-uDim)*.12*step(.01,uDim)),1.);
@@ -310,7 +317,7 @@ dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
 let lensV=128;
 function fitLens(){ const a=innerWidth/innerHeight, v=lensV=a<1?128:Math.max(78,128-(a-1)*58), k=Math.tan(v*Math.PI/720); dome.material.uniforms.uK.value.set(k*a,k); }   // how much of the garden fits on screen
 fitLens(); addEventListener('resize',fitLens);
-const PANO_FILE=renderer.capabilities.maxTextureSize>=6144&&(navigator.deviceMemory||4)>=4?'garden-360.webp?v=2':'garden-360-small.webp?v=2';
+const PANO_FILE=renderer.capabilities.maxTextureSize>=6144&&(navigator.deviceMemory||4)>=4?'garden-360.webp?v=3':'garden-360-small.webp?v=3';
 new THREE.TextureLoader().load(PANO_FILE,t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); },undefined,()=>{});
 
 /* twinkling points shader (stars, fireflies, constellation) */
@@ -354,8 +361,8 @@ function makeLantern(scale=1){
   g.scale.setScalar(scale); g.userData={halo,art,ph}; return g;
 }
 /* small lanterns drifting far away over the sea and garden */
-const skyLan=[];
-for(let i=0;i<(reduced?6:16);i++){ const s=new THREE.Sprite(lanternMat), a=Math.random()*Math.PI*2, r=rnd(28,75), sc=rnd(.9,1.5); s.scale.set(sc,sc*LH/LW,1); s.renderOrder=3;
+const skyLan=[], farMat=artMat(artTex);
+for(let i=0;i<(reduced?6:16);i++){ const s=new THREE.Sprite(farMat), a=Math.random()*Math.PI*2, r=rnd(28,75), sc=rnd(.9,1.5); s.scale.set(sc,sc*LH/LW,1); s.renderOrder=3;
   s.position.set(Math.cos(a)*r,rnd(6,60),Math.sin(a)*r); s.userData={vy:rnd(.2,.5),ph:Math.random()*9}; scene.add(s); skyLan.push(s); }
 
 /* released lanterns */
@@ -378,12 +385,12 @@ const ffGeo=pointsGeo(FF,i=>{ const a=Math.random()*6.28, r=rnd(3,14); const d={
 const fireflies=new THREE.Points(ffGeo,twinkleMat(3)); scene.add(fireflies);
 
 /* =================== LOOK: drag + gyro =================== */
-let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.12, lookV=0, lookT=.12, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
+let yawB=0, pitchB=0, vY=0, vP=0, lookUp=.5, lookV=0, lookT=.5, gyroOn=false, g0=null, gY=0, gP=0, dragging=false;
 const nrm=a=>((a+540)%360)-180;
 function onOri(e){ if(e.alpha==null) return; if(!g0) g0={a:e.alpha,b:e.beta}; gY=THREE.MathUtils.degToRad(nrm(e.alpha-g0.a)); gP=THREE.MathUtils.degToRad(e.beta-g0.b); gyroOn=true; }
 async function enableGyro(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ if(await DeviceOrientationEvent.requestPermission()!=='granted') return; } addEventListener('deviceorientation',onOri); }catch(e){} }
 const gl=$('#gl'); let last=null, moved=0;
-gl.addEventListener('pointerdown',e=>{ dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=vP=0; gl.setPointerCapture(e.pointerId); });
+gl.addEventListener('pointerdown',e=>{ if(!inside) return; dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=vP=0; gl.setPointerCapture(e.pointerId); });
 gl.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-last.x, dy=e.clientY-last.y; last={x:e.clientX,y:e.clientY}; moved+=Math.abs(dx)+Math.abs(dy);
   const k=1.6/innerWidth*camera.fov/60*1.6; yawB+=dx*k; pitchB+=dy*k; vY=dx*k; vP=dy*k; });
 gl.addEventListener('pointerup',e=>{ dragging=false; if(moved<8) tap(e); });
@@ -612,20 +619,39 @@ initAudio();   // decode early so the song is ready the moment guests step in
 
 /* =================== ENTER =================== */
 /* fit the painted front page to any screen, always keeping the names and the button in view */
-function fitCard(){ const W=innerWidth, H=innerHeight, AR=1344/2783, wide=W/H>.82; $('#welcome').classList.toggle('wide',wide);
-  const h=wide?H*1.42:Math.max(H,W/AR), w=h*AR, top=Math.min(0,Math.max(H-h,H/2-h*(wide?.655:.63))), c=$('#card').style; c.width=w+'px'; c.left=(W-w)/2+'px'; c.top=top+'px'; }
+let cardBox=null;
+function fitCard(){ const W=innerWidth, H=innerHeight, AR=1512/2523, wide=W/H>.82; $('#welcome').classList.toggle('wide',wide);
+  const h=wide?H*1.42:Math.max(H,W/AR), w=h*AR, top=Math.min(0,Math.max(H-h,H/2-h*(wide?.66:.65))), c=$('#card').style; c.width=w+'px'; c.left=(W-w)/2+'px'; c.top=top+'px'; cardBox={x:(W-w)/2,y:top,w,h}; }
 fitCard(); addEventListener('resize',fitCard);
-{ const a=$('#frontArt'), ok=()=>$('#card').classList.add('ready'); a.complete?ok():(a.onload=a.onerror=ok); }
+{ const a=$('#frontArt'), ok=()=>$('#card').classList.add('ready'); a.complete&&a.naturalWidth?ok():(a.onload=a.onerror=ok); }
 const tipTimer=setTimeout(()=>$('#openTip').classList.add('show'),2500);   // a gentle nudge for guests who wait on the first page
 $('#openTip').onclick=()=>$('#enter').click();
+/* STEP INSIDE: glide forward to the chapel while the front picture melts into the garden.
+   Both pictures hold the same chapel, so one shared move keeps it lined up on screen from start to finish. */
+let entering=null;
+const uvDir=(u,v)=>{ const a=2*Math.PI*(u-PANO_FRONT), e=(.5-v)*Math.PI; return new THREE.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e)); };
+function gardenPoint(u,v){ const d=uvDir(u,v).applyMatrix4(camMat.clone().transpose()), k=dome.material.uniforms.uK.value; return {x:(d.x/(1-d.z)/k.x+1)/2*innerWidth,y:(1-d.y/(1-d.z)/k.y)/2*innerHeight}; }
+function updateEntrance(dt){
+  if(!dome.material.uniforms.map.value&&entering.wait<4){ entering.wait+=dt; if(entering.t>-.05) return; }   // slow connection: wait for the garden
+  entering.t+=dt/(reduced?1.2:3.4); if(entering.t<0) return;
+  const p=Math.min(entering.t,1), e=.5-.5*Math.cos(Math.PI*p), B=cardBox, W=innerWidth, H=innerHeight;
+  const a0={x:B.x+B.w*.1608,y:B.y+B.h*.55}, a1={x:B.x+B.w*.1774,y:B.y+B.h*.787};          // cross and door on the front picture
+  const g0=gardenPoint(.163,.1537), g1=gardenPoint(.1712,.563);                            // cross and door in the garden
+  const ax=(a0.x+a1.x)/2, ay=(a0.y+a1.y)/2, gx=(g0.x+g1.x)/2, gy=(g0.y+g1.y)/2, S=Math.hypot(g1.x-g0.x,g1.y-g0.y)/Math.hypot(a1.x-a0.x,a1.y-a0.y), th=Math.atan2(g1.y-g0.y,g1.x-g0.x)-Math.atan2(a1.y-a0.y,a1.x-a0.x);
+  const sc=Math.pow(S,e), q=S===1?e:(sc-1)/(S-1), cx=ax+(gx-ax)*q, cy=ay+(gy-ay)*q;                // steady zoom towards the chapel
+  $('#card').style.transform=`translate(${cx-B.x}px,${cy-B.y}px) rotate(${th*e}rad) scale(${sc}) translate(${B.x-ax}px,${B.y-ay}px)`;
+  view.s=sc/S; view.r=-th*(1-e); view.cx=cx/W*2-1; view.cy=1-cy/H*2; view.gx=gx/W*2-1; view.gy=1-gy/H*2; view.a=THREE.MathUtils.smoothstep(e,.7,.98);   // the same move for the garden
+  $('#welcome').style.opacity=1-THREE.MathUtils.smoothstep(e,.42,.9);
+  if(p>=1){ entering=null; view.s=1; view.r=view.cx=view.cy=view.gx=view.gy=0; view.a=1; $('#welcome').classList.add('gone'); document.body.classList.add('inside'); inside=true; updateDock(); spawnStar(.9); }
+}
 $('#enter').onclick=()=>{
   if(inside) return; clearTimeout(tipTimer); $('#openTip').classList.remove('show');
-  startMusic(); $('#welcome').classList.add('gone'); document.body.classList.add('inside');
-  inside=true; lookT=.5; updateDock(); spawnStar(1.8);
+  if(entering) return; startMusic(); $('#words').classList.add('leave');   // the words drift away first
+  entering={t:-.55,wait:0};
 };
 
 /* =================== LOOP =================== */
-const camMat=new THREE.Matrix4(), lensRot=new THREE.Euler(); let dim=1, frames=0;                                   // rest while the front page covers the scene
+const camMat=new THREE.Matrix4(), lensRot=new THREE.Euler(); const view={s:1,r:0,cx:0,cy:0,gx:0,gy:0,a:0}; let dim=1, frames=0;                                   // rest while the front page covers the scene
 const clock=new THREE.Clock(), tv=new THREE.Vector3();
 function loop(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
@@ -634,10 +660,14 @@ function loop(){
   const pLim=1.1; pitchB=THREE.MathUtils.clamp(pitchB,-.8,1);
   { const k=2.6; lookV+=((lookT-lookUp)*k*k-2*k*lookV)*dt; lookUp+=lookV*dt; }   // smooth spring, no jolts
   const gyaw=gyroOn?gY:0, gpit=gyroOn?THREE.MathUtils.clamp(gP,-1.2,1.2):0;
-  const yaw=yawB+gyaw+(inside?0:Math.sin(t*.08)*.12);
+  const yaw=yawB+gyaw;
   const pitch=THREE.MathUtils.clamp(pitchB+lookUp+gpit,-.6,pLim);
   camera.rotation.set(pitch,yaw,0);
   camera.position.y=1.6+Math.sin(t*.5)*.012;
+  camMat.makeRotationFromEuler(lensRot.set(Math.max(camera.rotation.x*.7,(lensV/2-70)*Math.PI/180),camera.rotation.y,0,'YXZ'));
+  if(entering) updateEntrance(dt);
+  { const U=dome.material.uniforms; U.uR.value.setFromMatrix4(camMat); U.uS.value=view.s; U.uA.value=view.r; U.uC.value.set(view.cx,view.cy); U.uG.value.set(view.gx,view.gy); }
+  skyLan.forEach(s=>s.material.opacity=view.a); fireflies.material.uniforms.uA.value=view.a;
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); heldIn=Math.min(heldIn+dt/.85,1); const up=1-Math.pow(1-heldIn,3);
     held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=.92+Math.sin(t*1.6)*.025-(1-up)*1.1;
@@ -656,10 +686,10 @@ function loop(){
   const fp=ffGeo.attributes.position;
   ffData.forEach((d,i)=>{ fp.setXYZ(i,d.x+Math.sin(t*d.sp+d.ph)*.8,d.y+Math.sin(t*d.sp*1.7+d.ph)*.3,d.z+Math.cos(t*d.sp*1.3+d.ph)*.8); }); fp.needsUpdate=true;
   // the garden dims softly while there are words to read
-  if(dome.material.uniforms.map.value){ const to=story.classList.contains('has')?.66:1; dim+=(to-dim)*Math.min(1,dt*1.6); dome.material.uniforms.uDim.value=dim; }
+  if(dome.material.uniforms.map.value){ const to=story.classList.contains('has')?.8:1; dim+=(to-dim)*Math.min(1,dt*1.6); dome.material.uniforms.uDim.value=dim; }
   // uniforms
-  fireflies.material.uniforms.uT.value=t; dome.material.uniforms.uR.value.setFromMatrix4(camMat.makeRotationFromEuler(lensRot.set(Math.max(camera.rotation.x*.7,(lensV/2-70)*Math.PI/180),camera.rotation.y,0,'YXZ')));
-  if(inside||frames<3){ frames++; renderer.render(scene,camera); } requestAnimationFrame(loop);
+  fireflies.material.uniforms.uT.value=t;
+  if(inside||entering||frames<3){ frames++; renderer.render(scene,camera); } requestAnimationFrame(loop);
 }
 loop();
 </script>
