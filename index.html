@@ -14,7 +14,7 @@
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
-<link rel="preload" as="image" href="garden.webp?v=2" crossorigin="anonymous">
+<link rel="preload" as="image" href="garden.webp?v=3" crossorigin="anonymous">
 <style>
 :root{--gold:#e2bd78;--gold-l:#f6e3b8;--ivory:#fff6e2;--sky:#070a18}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -29,13 +29,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- Welcome: words floating over the garden itself ---------- */
 #gl{opacity:0;transition:opacity 1.6s ease}
 #gl.ready{opacity:1}
-#welcome{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(11vh,64px) 20px max(5vh,26px);
-  background:linear-gradient(rgba(3,6,20,.12),rgba(3,6,20,.3) 30%,transparent 56%,transparent 70%,rgba(5,7,16,.5));transition:opacity 1.3s ease,visibility 0s 1.3s}
+#welcome{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(9.5vh,46px) 20px max(5vh,26px);
+  background:linear-gradient(rgba(3,6,20,.12),rgba(3,6,20,.3) 30%,transparent 56%,transparent 72%,rgba(5,7,16,.72) 94%);transition:opacity 1.3s ease,visibility 0s 1.3s}
 #welcome.gone{opacity:0;visibility:hidden}
 #welcome .in{opacity:0;animation:up 1.6s ease forwards}
 #welcome .top{font-family:'Montserrat',sans-serif;font-size:clamp(.58rem,2.6vw,.8rem);letter-spacing:.36em;margin-right:-.36em;text-transform:uppercase;color:#ecd3a0;text-shadow:0 1px 6px rgba(2,4,14,.9);animation-delay:.5s}
 #welcome h1{margin:min(2.6vh,22px) 0 min(1.6vh,14px);line-height:0}
-#welcome h1 img{width:min(72vw,46vh,440px);height:auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,200,120,.2));opacity:0;animation:up 2s ease .8s forwards}
+#welcome h1 img{width:min(72vw,37vh,440px);height:auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,200,120,.2));opacity:0;animation:up 2s ease .8s forwards}
 #welcome .tag{font-style:italic;font-size:clamp(1.12rem,5vw,1.55rem);color:#f6e3b8;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.3s}
 #welcome .date{font-size:clamp(1.15rem,5.2vw,1.5rem);font-weight:500;letter-spacing:.3em;margin:min(1.2vh,10px) -.3em 0 0;color:#fff0cc;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.6s}
 #welcome .open{position:relative;animation-delay:1.8s}
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
 #openTip::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#141829;border:solid rgba(233,200,136,.85);border-width:0 1px 1px 0;transform:rotate(45deg)}
 #openTip.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);animation:nudge 1.9s ease-in-out .9s infinite}
-#welcome .note{margin-top:14px;font-family:'Montserrat',sans-serif;font-size:clamp(.6rem,2.7vw,.74rem);letter-spacing:.12em;color:rgba(246,227,184,.82);text-shadow:0 1px 4px rgba(2,4,14,.95);animation-delay:2.1s}
+#welcome .note{margin-top:14px;font-family:'Montserrat',sans-serif;font-size:clamp(.6rem,2.7vw,.74rem);letter-spacing:.12em;color:#f3dfb4;text-shadow:0 1px 3px #02040e,0 0 10px #02040e,0 0 18px rgba(2,4,14,.9);animation-delay:2.1s}
 @keyframes nudge{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,189,120,.45)}100%{box-shadow:0 0 0 22px rgba(226,189,120,0)}}
@@ -307,9 +307,9 @@ function radial(stops,size=128){
 }
 const GLOW=radial([[0,'rgba(255,240,210,1)'],[.22,'rgba(255,190,100,.5)'],[1,'rgba(255,150,60,0)']]);
 
-/* =================== THE GARDEN BY THE SEA: one long painting that wraps all the way round =================== */
+/* =================== THE CHURCH BY THE LAKE: one long painting that wraps all the way round =================== */
 /* It keeps the framing of the front page and only slides left and right. */
-const GARDEN={ratio:3072/2758,u:.16712,cross:.5559,door:.7881};      // width/height, and where the chapel stands in it
+const GARDEN={ratio:4096/1932,u:.2985,door:.7692};      // width/height, and where the church stands in it
 const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,depthTest:false,
   uniforms:{map:{value:null},uW:{value:new THREE.Vector2(1,1)},uB:{value:new THREE.Vector4(0,0,1,1)},uDim:{value:0}},
   vertexShader:`varying vec2 vQ; void main(){ vQ=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }`,
@@ -320,9 +320,9 @@ const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
       #include <colorspace_fragment>
     }`}));
 dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
-new THREE.TextureLoader().load('garden.webp?v=2',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); $('#gl').classList.add('ready'); },undefined,()=>{});
+new THREE.TextureLoader().load('garden.webp?v=3',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); $('#gl').classList.add('ready'); },undefined,()=>{});
 // where the garden sits on this screen: the very same place on the front page and inside
-function gardenBox(){ const W=innerWidth, H=innerHeight, h=Math.max(H,W*1.67,1.6*W/GARDEN.ratio), w=h*GARDEN.ratio; return {x:W*.24-w*GARDEN.u,y:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)),w,h}; }
+function gardenBox(){ const W=innerWidth, H=innerHeight, h=Math.max(H,W>H?H*1.3:0,1.4*W/GARDEN.ratio), w=h*GARDEN.ratio; return {x:W*(W>H?.3:.5)-w*GARDEN.u,y:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)),w,h}; }
 
 /* twinkling points shader (stars, fireflies, constellation) */
 function twinkleMat(speed=1){
@@ -632,7 +632,7 @@ function loop(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
   // look
   if(!dragging){ yawB+=vY; vY*=.9; } else vY*=.8;     // a short, soft glide after letting go
-  camera.rotation.set(PITCH,yawB*.26,0);               // the floating lanterns slide along with the garden
+  camera.rotation.set(PITCH,yawB*.42,0);               // the floating lanterns slide along with the garden
   camera.position.y=1.6+Math.sin(t*.5)*.012;
   { const U=dome.material.uniforms, G=gardenBox(); U.uW.value.set(innerWidth,innerHeight); U.uB.value.set(G.x+yawB/(2*Math.PI)*G.w,G.y,G.w,G.h); }
   camera.updateMatrixWorld();
