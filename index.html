@@ -94,22 +94,24 @@ body.memory #catchHint.first{opacity:0}
 .mem .glint{position:absolute;left:-17px;top:-17px;width:34px;height:34px;background:radial-gradient(circle,rgba(255,244,214,.95) 0 6%,rgba(255,206,120,.5) 18%,rgba(255,180,90,0) 62%);animation:twk 2.2s ease-in-out infinite;transition:opacity .5s}
 .mem .glint::before,.mem .glint::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:1.5px;margin:-.75px 0 0 -17px;background:linear-gradient(90deg,transparent,#fff2cf,transparent)}
 .mem .glint::after{transform:rotate(90deg)}
-.mem .card{position:absolute;left:-104px;bottom:14px;width:208px;padding:30px 14px 15px;text-align:center;border-radius:16px;border:1px solid rgba(233,200,136,.85);background:linear-gradient(rgba(20,25,46,.94),rgba(10,13,28,.94));box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 30px rgba(255,196,110,.22);
+.mem .card{position:absolute;left:-108px;bottom:34px;width:216px;padding:32px 12px 15px;text-align:center;border-radius:18px;border:1px solid rgba(240,208,144,.6);background:linear-gradient(160deg,rgba(255,236,196,.1),rgba(12,17,40,.16) 45%,rgba(12,17,40,.24));backdrop-filter:blur(2px) brightness(.74);-webkit-backdrop-filter:blur(2px) brightness(.74);box-shadow:inset 0 0 22px rgba(255,214,140,.1),0 0 26px rgba(255,196,110,.14);
   opacity:0;transform:translateY(46px) scale(.3);transform-origin:50% 100%;transition:opacity .35s ease,transform .5s cubic-bezier(.4,0,.8,.4)}
-.mem .card::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#0b0e1e;border:solid rgba(233,200,136,.85);border-width:0 1px 1px 0;transform:rotate(45deg)}
-.mem .seal{position:absolute;left:50%;top:-25px;width:48px;height:48px;margin-left:-24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#3a2408;background:radial-gradient(circle at 35% 30%,#ffeec4,#e2ad5c 70%,#b98236);box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 18px rgba(255,200,120,.5);transform:scale(0) rotate(-50deg);transition:transform .3s}
+.mem .card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(240,208,144,.2)}
+.mem .card::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:32px;background:linear-gradient(rgba(240,208,144,.75),rgba(255,236,190,.15))}
+.mem .seal{position:absolute;left:50%;top:-24px;width:46px;height:46px;margin-left:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffe2a4;border:1px solid rgba(240,208,144,.75);background:rgba(16,21,46,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 0 18px rgba(255,200,120,.35);filter:drop-shadow(0 0 5px rgba(255,205,125,.4));transform:scale(0) rotate(-50deg);transition:transform .3s}
 .mem .seal svg{width:27px;height:27px}
-.mem .card b{display:block;font-weight:500;font-style:italic;font-size:1.32rem;color:var(--gold-l);line-height:1.15}
-.mem .card span{display:block;margin-top:6px;font-size:1.28rem;letter-spacing:.16em;margin-right:-.16em;color:#fff6e2;white-space:nowrap}
-.mem.open .glint{opacity:0}
+.mem .card b{display:block;font-weight:500;font-style:italic;font-size:1.34rem;color:#ffe9bd;line-height:1.15;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem .card span{display:block;margin-top:6px;font-size:1.28rem;letter-spacing:.16em;margin-right:-.16em;color:#fff6e2;white-space:nowrap;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem .card em{display:block;margin-top:4px;font-size:1.12rem;letter-spacing:.06em;color:#ffe9bd;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem.open .glint{opacity:.75}
 .mem.open .card{opacity:1;transform:none;transition:opacity .4s ease,transform .75s cubic-bezier(.2,1.5,.4,1)}
 .mem.open .seal{transform:none;transition:transform .7s cubic-bezier(.2,1.7,.4,1) .22s}
 
 .mem .found{display:flex;gap:7px;justify-content:center;margin-top:11px}
-.mem .found svg{width:10px;height:10px;color:rgba(246,227,184,.22);transition:color .5s ease .5s}
+.mem .found svg{width:10px;height:10px;color:rgba(246,227,184,.4);transition:color .5s ease .5s}
 .mem .found svg.got{color:#ff9d8f}
 .mem.bell .card{padding-top:46px}
-.mem.bell .seal{top:-42px;width:78px;height:78px;margin-left:-39px;transform-origin:50% 0;background:none;box-shadow:none;color:#f0c46f;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,200,120,.45))}
+.mem.bell .seal{top:-42px;width:78px;height:78px;margin-left:-39px;transform-origin:50% 0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#f0c46f;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,200,120,.45))}
 .mem.bell .seal svg{width:78px;height:78px;transform-origin:50% 6%}
 .mem.bell.ring .seal svg{animation:swing 3s ease-in-out}
 .mem.bell.ring .clap{transform-box:view-box;transform-origin:12px 8px;animation:clap 3s ease-in-out}
@@ -587,12 +589,12 @@ const MEM_ICON={
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500s-8-4.900-8-10.700A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8 3.100c0 5.800-8 10.700-8 10.700z"/></svg>'
 };
 const MEMORIES=[
-  {u:.2245,v:.700,icon:'bell',cls:'bell',title:'Ringing for us at',date:'3:00 PM'},          // the bell tower beside the church
+  {u:.2245,v:.700,icon:'bell',cls:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM'},          // the bell tower beside the church
   {u:.4998,v:.782,icon:'ring', title:'From “together”<br>to “I do”',date:'982 days'},        // the fountain (25 May 2024 to 01 Feb 2027)
   {u:.6325,v:.748,icon:'meet', title:'We first met',  date:'19 · 02 · 2024'},     // the stone bridge
   {u:.7215,v:.792,icon:'heart',title:'Together since',date:'25 · 05 · 2024'}      // the boat at the dock
 ];
-MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span><div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div></div>`; $('#memories').appendChild(e); m.el=e; });
+MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span>${m.more?`<em>${m.more}</em>`:''}<div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div></div>`; $('#memories').appendChild(e); m.el=e; });
 let memOpen=null, memAt=0, looked=false, rewarded=false, rewardAt=0;
 function ringBell(m){ m.el.classList.remove('ring'); void m.el.offsetWidth; m.el.classList.add('ring'); }
 function foundMemory(m){ m.found=true; const n=MEMORIES.filter(k=>k.found).length; MEMORIES.forEach(k=>k.el.querySelectorAll('.found svg').forEach((h,i)=>h.classList.toggle('got',i<n)));
