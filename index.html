@@ -213,7 +213,7 @@ body.ta .eb,body.ta .act,body.ta .hint,body.ta .pill,body.ta .toast,body.ta #ent
 body.ta .eb,body.ta .hint{font-size:.88rem}body.ta .act{font-size:.76rem;padding:9px 12px}body.ta .pill{font-size:.8rem}body.ta .toast{font-size:.84rem}
 body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(.94rem,4vw,1.12rem);padding:16px 30px}body.ta #welcome .note{font-size:clamp(.76rem,3.3vw,.9rem)}body.ta #openTip{font-size:1rem}
 body.ta .name,body.ta .venue,body.ta .date-big{font-family:'Cormorant Garamond','Tiro Tamil',serif;letter-spacing:0}
-body.ta .fam .nm{font-size:clamp(1.3rem,5.8vw,1.9rem);line-height:1.3;margin-top:6px!important}body.ta .fam .amp{font-size:1.6rem;line-height:1;margin:4px 0 0!important}body.ta .fam .it{font-size:min(.88rem,3.7vw)!important;line-height:1.55}body.ta .fam .sep{margin:6px auto!important}body.ta .fam .lead{font-size:min(.98rem,4.1vw)!important;margin-top:9px!important;line-height:1.6}body.ta .venue{font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.35}body.ta .date-big{font-size:clamp(1.8rem,8vw,2.6rem)}body.ta .fam .par{font-size:min(.86rem,3.55vw);line-height:1.5;margin-top:1px;white-space:nowrap}body.ta .chap{padding:0 12px}
+body.ta .fam .nm{font-size:clamp(1.3rem,5.8vw,1.9rem);line-height:1.3;margin-top:6px!important}body.ta .fam .amp{font-size:1.6rem;line-height:1;margin:4px 0 0!important}body.ta .fam .it{font-size:min(.88rem,3.7vw)!important;line-height:1.55}body.ta .fam .sep{margin:6px auto!important}body.ta .fam .lead{font-size:min(.94rem,3.8vw)!important;margin-top:9px!important;line-height:1.6}body.ta .venue{font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.35}body.ta .date-big{font-size:clamp(1.8rem,8vw,2.6rem)}body.ta .fam .par{font-size:min(.84rem,3.3vw);line-height:1.5;margin-top:1px;white-space:nowrap}body.ta .chap{padding:0 12px}
 body.ta .addr{font-size:min(.92rem,3.8vw);line-height:1.65}body.ta .lead{font-size:min(1.06rem,4.35vw)!important;line-height:1.65}body.ta .it{line-height:1.7}body.ta .verse{font-size:clamp(1.2rem,5.2vw,1.7rem)!important;line-height:1.6}
 body.ta .time small{font-size:1.02rem;margin:0 7px}body.ta .cd small{font-size:.76rem}body.ta .cd{gap:12px}
 body.ta #catchHint{font-size:min(.72rem,2.95vw);padding:0 11px;gap:6px}body.ta #catchHint.first{font-family:'Tiro Tamil',serif;font-size:clamp(1rem,4.6vw,1.6rem);padding:24px 14px;gap:9px}
@@ -364,7 +364,7 @@ body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height
   <p class="sub" data-t="day">Monday · 01 February 2027</p>
   <form id="rform">
     <input id="rname" type="text" placeholder="Your name" data-tp="yn" autocomplete="name">
-    <div class="pick"><button type="button" data-v="Yes" data-t="ryes">Yes, with joy</button><button type="button" data-v="No" data-t="rno">Sorry, I can’t</button></div>
+    <div class="pick"><button type="button" data-v="Yes" data-t="ryes">Yes</button><button type="button" data-v="No" data-t="rno">No</button><button type="button" data-v="Maybe" data-t="rmay">Maybe</button></div>
     <div class="count" id="rcount"><span data-t="rhow">How many of you?</span><div><button type="button" data-d="-1" aria-label="Fewer">−</button><output id="rnum">2</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
     <div class="row"><button class="act solid" type="submit" data-t="rsend">Send reply</button><button class="act" type="button" data-close data-t="close">Close</button></div>
   </form>
@@ -404,18 +404,18 @@ const $ = s=>document.querySelector(s);
 const TA={
   top:'எங்கள் திருமண அழைப்பிதழ்', tag:'இரு பாதைகள், இனி ஒரே பயணம்', tip:'அழைப்பிதழைத் திறக்க இங்கே தொடவும்', enter:'எங்கள் கதைக்குள் வாருங்கள்', note:'இசையுடன் · சுற்றிப் பார்க்க நகர்த்துங்கள்',
   c0a:'தந்தை, மகன், தூய ஆவியாரின்<br>பெயராலே', c0b:'எல்லாம் வல்ல இறைவனின் ஆசியுடனும்<br>எங்கள் குடும்பத்தினரின் அன்புடனும்',
-  bride:'நான்சி பிரியதர்ஷினி', brideP:'திரு. கிறிஸ்டோபர் பிராங்க்ளின் – திருமதி. லலிதா<br><i>ஆகியோரின் மகள்</i>', groom:'அஜய் ராஜ்', groomP:'திரு. ராஜசுப்ரமணியன் – திருமதி. கார்த்தியாயினி<br><i>ஆகியோரின் மகன்</i>',
-  c0c:'ஆகியோரின் <i>புனிதத் திருமணத்தைக்</i><br>கொண்டாட உங்களை<br>மகிழ்வுடன் அழைக்கிறோம்',
-  hm:'புனிதத் திருமணம்', t1:'<small>பிற்பகல்</small>3:00<small>மணி</small>', t1s:'பிற்பகல் 3:00 மணி', v1:'புனித லூர்து அன்னை ஆலயம்', a1:'47, ராஜ ராஜேஸ்வரி நகர், 3வது குறுக்குத் தெரு,<br>கணேஷ் நகர், மடிப்பாக்கம்,<br>சென்னை – 600 091',
-  wr:'திருமண வரவேற்பு', t2:'<small>மாலை</small>6:30<small>மணி முதல்</small>', t2s:'மாலை 6:30 மணி முதல்', v2:'வாணி பேலஸ் திருமண மண்டபம்', a2:'எண் 19, திருவின் நகர், ஈச்சங்காடு சந்திப்பு,<br>கீழ்கட்டளை, சென்னை – 600 117',
+  bride:'நான்சி பிரியதர்ஷினி', brideP:'திரு. கிறிஸ்டோபர் ஃபிராங்கிளின் – திருமதி. லலிதா<br><i>தம்பதியரின் அன்புப் புதல்வி</i>', groom:'அஜய் ராஜ்', groomP:'திரு. ராஜசுப்பிரமணியன் – திருமதி. கார்த்தியாயினி<br><i>தம்பதியரின் அன்புப் புதல்வன்</i>',
+  c0c:'இவர்களது <i>திருமணத் திருப்பலியில்</i><br>குடும்பத்துடன் வருகைதந்து வாழ்த்தியருள<br>அன்புடன் அழைக்கின்றோம்',
+  hm:'திருமணத் திருப்பலி', t1:'<small>மாலை</small>3:00<small>மணி</small>', t1s:'மாலை 3:00 மணி', v1:'புனித லூர்து அன்னை ஆலயம்', a1:'எண். 47, ராஜ ராஜேஸ்வரி நகர்,<br>3வது குறுக்குத் தெரு, கணேஷ் நகர்,<br>மடிப்பாக்கம், சென்னை – 600 091',
+  wr:'திருமண வரவேற்பு', t2:'<small>மாலை</small>6:30<small>மணி முதல்</small>', t2s:'மாலை 6:30 மணி முதல்', v2:'வாணி பேலஸ் திருமண மண்டபம்', a2:'எண். 19, திருவின் நகர், ஈச்சங்காடு சந்திப்பு,<br>கீழ்க்கட்டளை, சென்னை – 600 117',
   day:'திங்கட்கிழமை · 01 பிப்ரவரி 2027', std:'நாளைக் குறித்துக்கொள்ளுங்கள்', date:'01 பிப்ரவரி 2027', dayC:'திங்கட்கிழமை · சென்னை', cd1:'நாட்கள்', cd2:'மணி', cd3:'நிமிடம்', cd4:'விநாடி',
   yl:'உங்கள் விளக்கு', verse:'“கடவுள் இணைத்ததை மனிதர் பிரிக்காதிருக்கட்டும்.”', ref:'மத்தேயு 19 : 6', end:'நாங்கள் இணைந்து வாழ்வைத்<br>தொடங்கும் இந்த இனிய நாளில்,<br>உங்கள் வருகையும் ஆசீர்வாதமும்<br>எங்கள் மகிழ்ச்சியை நிறைவாக்கும்.', lp:'அன்புடனும் ஜெபத்துடனும்,', nancy:'நான்சி', ajay:'அஜய்',
   rw1:'எங்கள் கதையோடு<br>பயணித்தீர்கள்', rw2:'அன்புடன், நான்சி &amp; அஜய்', ogm:'Google Maps-இல் திறக்க', close:'மூடு', mw:'வாழ்த்து அனுப்புங்கள்', forNA:'நான்சி &amp; அஜய்க்கு', yn:'உங்கள் பெயர்', yb:'உங்கள் ஆசீர்வாதம் அல்லது வாழ்த்து…', rml:'விளக்கைப் பறக்கவிடு',
-  det:'விவரங்கள்', dt:'திருமண விவரங்கள்', dir:'வழி காட்டு', atc:'நாட்காட்டியில் சேர்க்க', rsvp:'எங்களுடன் இணைவீர்களா?', ryes:'ஆம், மகிழ்வுடன்', rno:'வர இயலவில்லை', rhow:'எத்தனை பேர் வருவீர்கள்?', rsend:'பதிலை அனுப்பு',
+  det:'விவரங்கள்', dt:'திருமண விவரங்கள்', dir:'வழி காட்டு', atc:'நாட்காட்டியில் சேர்க்க', rsvp:'எங்களுடன் இணைவீர்களா?', ryes:'ஆம்', rno:'இல்லை', rmay:'உறுதியில்லை', rhow:'எத்தனை பேர் வருவீர்கள்?', rsend:'பதிலை அனுப்பு',
   'Catch the falling star':'விழும் நட்சத்திரத்தைப் பிடியுங்கள்', 'Or tap the star':'நட்சத்திரத்தைத் தொடுங்கள்', 'Tap the falling star':'நட்சத்திரத்தைத் தொடுங்கள்',
   'Directions':'வழி காட்டு', 'View map':'வரைபடம்', 'Make a wish':'வாழ்த்து அனுப்புங்கள்', 'Your wish has been saved for the couple ✦':'உங்கள் வாழ்த்து சேமிக்கப்பட்டது ✦', 'Share invite':'பகிருங்கள்', 'Light up the sky':'வானை ஒளிரச் செய்', 'rsvpBtn':'வருகிறீர்களா?',
   'Write your wish first':'முதலில் உங்கள் வாழ்த்தை எழுதுங்கள்', 'Your wish has reached Nancy & Ajay ✦':'உங்கள் வாழ்த்து அனுப்பப்பட்டது ✦', 'Invite link copied':'இணைப்பு நகலெடுக்கப்பட்டது', 'Calendar file downloaded':'நாட்காட்டிக் கோப்பு பதிவிறக்கப்பட்டது', 'With love':'அன்புடன்', 'Today is the day!':'இன்றே அந்த இனிய நாள்!',
-  'Please add your name':'உங்கள் பெயரை எழுதுங்கள்', 'Please choose yes or no':'வருவீர்களா என்பதைத் தேர்ந்தெடுங்கள்', 'Thank you! Your reply has been sent ✦':'நன்றி! உங்கள் பதில் அனுப்பப்பட்டது ✦',
+  'Please add your name':'உங்கள் பெயரை எழுதுங்கள்', 'Please choose an answer':'வருவீர்களா என்பதைத் தேர்ந்தெடுங்கள்', 'Thank you! Your reply has been sent ✦':'நன்றி! உங்கள் பதில் அனுப்பப்பட்டது ✦',
   'Send a lantern of your own<br>with a wish for Nancy &amp; Ajay':'நான்சி &amp; அஜய்க்கு உங்கள் வாழ்த்துடன்<br>ஒரு விளக்கை வானில் பறக்கவிடுங்கள்',
   'Our Lady of Lourdes Church':'புனித லூர்து அன்னை ஆலயம்', 'Vani Palace Wedding Hall':'வாணி பேலஸ் திருமண மண்டபம்'
 };
@@ -686,7 +686,7 @@ const STORY=[
   {icon:'ring',   title:'From “together”<br>to “I do”',date:'982 days', ta:{title:'காதல் முதல்<br>கல்யாணம் வரை',date:'982 நாட்கள்'}}                        // 25 May 2024 to 01 Feb 2027
 ];
 const MEMORIES=[
-  {u:.2245,v:.700,cls:'bell',card:{icon:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM',ta:{title:'எங்களுக்காக மணி ஒலிக்கும்',more:'பிற்பகல் 3:00 மணிக்கு'}}},   // the bell tower
+  {u:.2245,v:.700,cls:'bell',card:{icon:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM',ta:{title:'எங்களுக்காக மணி ஒலிக்கும்',more:'மாலை 3:00 மணிக்கு'}}},   // the bell tower
   {u:.4998,v:.782},          // the fountain
   {u:.7215,v:.792},          // the boat
   {u:.9345,v:.735}           // the pavilion by the jetty
@@ -771,8 +771,8 @@ const RSVP=!!(WISH_FORM.attend&&WISH_FORM.guests); let rAns='', rNum=2;
 $('#rsvpOpen').hidden=!RSVP; const openRsvp=()=>{ closeSheets(); if(!$('#rname').value) $('#rname').value=$('#wname').value; openSheet('#rsvpSheet'); }; $('#rsvpOpen').onclick=openRsvp;
 document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{ rAns=b.dataset.v; document.querySelectorAll('.pick button').forEach(k=>k.classList.toggle('on',k===b)); $('#rcount').style.display=rAns==='No'?'none':''; });
 document.querySelectorAll('#rcount button').forEach(b=>b.onclick=()=>{ rNum=Math.min(15,Math.max(1,rNum+ +b.dataset.d)); $('#rnum').textContent=rNum; });
-$('#rform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#rname').value.trim(); if(!n) return toast(tr('Please add your name')); if(!rAns) return toast(tr('Please choose yes or no'));
-  const body=new URLSearchParams(); body.append(WISH_FORM.name,n); body.append(WISH_FORM.wish,'(Reply)'); body.append(WISH_FORM.attend,rAns); body.append(WISH_FORM.guests,rAns==='Yes'?String(rNum):'0');
+$('#rform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#rname').value.trim(); if(!n) return toast(tr('Please add your name')); if(!rAns) return toast(tr('Please choose an answer'));
+  const body=new URLSearchParams(); body.append(WISH_FORM.name,n); body.append(WISH_FORM.wish,'(Reply)'); body.append(WISH_FORM.attend,rAns); body.append(WISH_FORM.guests,rAns==='No'?'0':String(rNum));
   fetch(WISH_FORM.url.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body}).then(()=>{ closeSheets(); toast(tr('Thank you! Your reply has been sent ✦')); }).catch(()=>toast('Please check your internet and try again')); });
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
 function share(){ const d={title:"Nancy & Ajay — Wedding Invitation",text:lang==='ta'?"நான்சி & அஜய் திருமணத்திற்கு உங்களை அன்புடன் அழைக்கிறோம் · 01 பிப்ரவரி 2027 · சென்னை":"You're invited to the wedding of Nancy & Ajay · 01 February 2027 · Chennai",url:location.origin+location.pathname+(lang==='ta'?'?lang=ta':'')};
