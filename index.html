@@ -14,7 +14,7 @@
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
-<link rel="preload" as="image" href="front-scene.webp?v=3">
+<link rel="preload" as="image" href="garden.webp?v=2" crossorigin="anonymous">
 <style>
 :root{--gold:#e2bd78;--gold-l:#f6e3b8;--ivory:#fff6e2;--sky:#070a18}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -26,24 +26,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chap{text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8)}
 .glow{text-shadow:0 1px 3px rgba(2,4,14,.9),0 0 18px rgba(255,200,120,.55),0 0 2px rgba(255,230,180,.6)}
 
-/* ---------- Welcome: the front scene, with the words as their own layer ---------- */
-#welcome{position:fixed;inset:0;z-index:20;overflow:hidden;background:#060a1c}
-#welcome.gone{visibility:hidden;pointer-events:none}
-#welcome .side{position:absolute;inset:-40px;background:url(front-scene.webp?v=3) 50% 60%/cover;filter:blur(26px) brightness(.55);display:none}
-#welcome.wide .side{display:block}
-#card{position:absolute;aspect-ratio:1512/2523;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity 1.2s ease}
-#card.ready{opacity:1}
-#welcome.wide #card{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-#card img{display:block;width:100%;height:100%;pointer-events:none}
-#card h1,#card p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#words{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease .5s}
-#card.ready #words{opacity:1}
-#card.ready #words.leave{opacity:0;transition:opacity .85s ease;pointer-events:none}
-#card #wordsArt{position:absolute;left:0;top:35.989%;width:100%;height:58.819%}
-#enter{position:absolute;left:21.394%;top:84.041%;width:57.281%;height:5.873%;border-radius:999px;font-size:0;animation:ring 2.6s ease-out 2.4s infinite}
-#openTip{position:absolute;left:28.241%;top:79.152%;width:43.651%;height:4.637%;opacity:0;visibility:hidden;transform:translateY(8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
-#openTip.show{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);animation:nudge 1.9s ease-in-out .9s infinite}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+/* ---------- Welcome: words floating over the garden itself ---------- */
+#gl{opacity:0;transition:opacity 1.6s ease}
+#gl.ready{opacity:1}
+#welcome{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(11vh,64px) 20px max(5vh,26px);
+  background:linear-gradient(rgba(3,6,20,.12),rgba(3,6,20,.3) 30%,transparent 56%,transparent 70%,rgba(5,7,16,.5));transition:opacity 1.3s ease,visibility 0s 1.3s}
+#welcome.gone{opacity:0;visibility:hidden}
+#welcome .in{opacity:0;animation:up 1.6s ease forwards}
+#welcome .top{font-family:'Montserrat',sans-serif;font-size:clamp(.58rem,2.6vw,.8rem);letter-spacing:.36em;margin-right:-.36em;text-transform:uppercase;color:#ecd3a0;text-shadow:0 1px 6px rgba(2,4,14,.9);animation-delay:.5s}
+#welcome h1{margin:min(2.6vh,22px) 0 min(1.6vh,14px);line-height:0}
+#welcome h1 img{width:min(72vw,46vh,440px);height:auto;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,200,120,.2));opacity:0;animation:up 2s ease .8s forwards}
+#welcome .tag{font-style:italic;font-size:clamp(1.12rem,5vw,1.55rem);color:#f6e3b8;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.3s}
+#welcome .date{font-size:clamp(1.15rem,5.2vw,1.5rem);font-weight:500;letter-spacing:.3em;margin:min(1.2vh,10px) -.3em 0 0;color:#fff0cc;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.6s}
+#welcome .open{position:relative;animation-delay:1.8s}
+#enter,#openTip{pointer-events:auto;border:1px solid rgba(233,200,136,.85);background:rgba(16,20,34,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#welcome.gone #enter,#welcome.gone #openTip{pointer-events:none}
+#enter{padding:19px 34px;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(.72rem,3.2vw,.9rem);letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#f3dcab;white-space:nowrap;animation:ring 2.6s ease-out 3.4s infinite}
+#openTip{position:absolute;left:50%;bottom:calc(100% + 15px);white-space:nowrap;padding:10px 18px;border-radius:12px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.14rem;line-height:1.1;color:#f8e6bd;
+  opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
+#openTip::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#141829;border:solid rgba(233,200,136,.85);border-width:0 1px 1px 0;transform:rotate(45deg)}
+#openTip.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);animation:nudge 1.9s ease-in-out .9s infinite}
+#welcome .note{margin-top:14px;font-family:'Montserrat',sans-serif;font-size:clamp(.6rem,2.7vw,.74rem);letter-spacing:.12em;color:rgba(246,227,184,.82);text-shadow:0 1px 4px rgba(2,4,14,.95);animation-delay:2.1s}
+@keyframes nudge{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,189,120,.45)}100%{box-shadow:0 0 0 22px rgba(226,189,120,0)}}
 
@@ -149,15 +153,18 @@ body.inside .hud{opacity:1;pointer-events:auto}
 
 <!-- Welcome -->
 <div id="welcome">
-  <div class="side"></div>
-  <div id="card">
-    <img id="frontArt" src="front-scene.webp?v=3" alt="">
-    <h1>Nancy &amp; Ajay</h1><p>Join us as we say I do. Two paths beginning apart, united in one. 01 · 02 · 2027. Sound on, swipe to look around.</p>
-    <div id="words">
-      <img id="wordsArt" src="front-words.webp?v=3" alt="">
-      <button id="openTip" type="button" tabindex="-1" aria-label="Click here to open your invitation"><img src="front-popup.webp?v=3" alt=""></button>
-      <button id="enter" aria-label="Step into our story"></button>
+  <div>
+    <div class="top in">Join us as we say I do</div>
+    <h1 aria-label="Nancy &amp; Ajay"><img src="names.webp" alt="Nancy &amp; Ajay" width="1064" height="745"></h1>
+    <div class="tag in">Two paths beginning apart, united in one</div>
+    <div class="date in">01 · 02 · 2027</div>
+  </div>
+  <div>
+    <div class="open in">
+      <button id="openTip" type="button" tabindex="-1">Click here to open your invitation</button>
+      <button id="enter">Step into our story</button>
     </div>
+    <div class="note in">Sound on · Swipe to look around</div>
   </div>
 </div>
 
@@ -313,9 +320,9 @@ const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
       #include <colorspace_fragment>
     }`}));
 dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
-new THREE.TextureLoader().load('garden.webp',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); },undefined,()=>{});
-// where the garden sits on this screen when the guest faces the chapel
-function gardenBox(){ const W=innerWidth, H=innerHeight, h=Math.max(cardBox.h,1.6*W/GARDEN.ratio), w=h*GARDEN.ratio, y=h===cardBox.h?cardBox.y:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)); return {x:W*.24-w*GARDEN.u,y,w,h}; }
+new THREE.TextureLoader().load('garden.webp?v=2',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); $('#gl').classList.add('ready'); },undefined,()=>{});
+// where the garden sits on this screen: the very same place on the front page and inside
+function gardenBox(){ const W=innerWidth, H=innerHeight, h=Math.max(H,W*1.67,1.6*W/GARDEN.ratio), w=h*GARDEN.ratio; return {x:W*.24-w*GARDEN.u,y:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)),w,h}; }
 
 /* twinkling points shader (stars, fireflies, constellation) */
 function twinkleMat(speed=1){
@@ -357,16 +364,13 @@ function makeLantern(scale=1){
   const art=new THREE.Sprite(lanternMat); art.scale.set(LW,LH,1); art.position.y=LH/2; art.renderOrder=4; g.add(art);
   g.scale.setScalar(scale); g.userData={halo,art,ph}; return g;
 }
-/* small lanterns drifting far away over the sea and garden */
-const skyLan=[], farMat=artMat(artTex);
-for(let i=0;i<(reduced?6:14);i++){ const s=new THREE.Sprite(farMat); s.renderOrder=3; s.userData={a:Math.random()*Math.PI*2,r:rnd(34,75),sc:rnd(.8,1.4),el:rnd(-.04,.62),vy:rnd(.006,.014),ph:Math.random()*9}; scene.add(s); skyLan.push(s); }
-
 /* released lanterns */
 const flying=[];
-function launch(pos,dir,{delay=0,scale=1,custom=null,rise=1}={}){
+function launch(pos,dir,{delay=0,scale=1,custom=null,rise=1,soft=false}={}){
   const l=makeLantern(scale); l.position.copy(pos); l.visible=false; scene.add(l);
   if(custom){ l.userData.art.material=artMat(custom); l.userData.custom=custom; }
-  flying.push({l,v:.35,t:-delay,rise,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0))});
+  if(soft){ const f=heldFlame.clone(); f.material=heldFlame.material.clone(); l.add(f); l.userData.flame=f; }
+  flying.push({l,soft,v:.35,t:-delay,rise,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0))});
 }
 
 /* the lantern in your hands */
@@ -383,7 +387,7 @@ const fireflies=new THREE.Points(ffGeo,twinkleMat(3)); scene.add(fireflies);
 /* =================== LOOK: drag left and right =================== */
 let yawB=0, vY=0, dragging=false;   // sideways only: the view never tips up or down
 const gl=$('#gl'); let last=null, moved=0;
-gl.addEventListener('pointerdown',e=>{ if(!inside) return; dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=0; gl.setPointerCapture(e.pointerId); });
+gl.addEventListener('pointerdown',e=>{ dragging=true; last={x:e.clientX,y:e.clientY}; moved=0; vY=0; gl.setPointerCapture(e.pointerId); });
 gl.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-last.x, dy=e.clientY-last.y; last={x:e.clientX,y:e.clientY}; moved+=Math.abs(dx)+Math.abs(dy);
   const k=2*Math.PI/gardenBox().w; yawB+=dx*k; vY=Math.max(-.07,Math.min(.07,dx*k)); });
 gl.addEventListener('pointerup',e=>{ dragging=false; if(moved<8) tap(e); });
@@ -434,8 +438,8 @@ function releaseHeld(after){
   busy=true; updateDock(); showText(-1);
   if(held.visible){                          // the star has lit the lantern in your hands
     heldGlow=1; chime();
-    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75,custom:held.userData.custom}); held.visible=false; heldGlow=0; },held.userData.custom?1400:650);
-    setTimeout(()=>{ busy=false; after&&after(); },1300);
+    setTimeout(()=>{ launch(held.position.clone(),fwdFlat(),{scale:.75,custom:held.userData.custom,soft:true}); held.visible=false; heldGlow=0; },900);
+    setTimeout(()=>{ busy=false; after&&after(); },1900);
   } else {                                   // later lanterns rise up into view from below
     chime(); const f=fwdFlat();
     launch(camera.position.clone().addScaledVector(f,2.6).setY(-.4),f,{scale:.75});
@@ -451,14 +455,15 @@ const STARTEX=(()=>{ const z=256,c=document.createElement('canvas'); c.width=c.h
   [[0,1],[Math.PI/2,1],[Math.PI/4,.55],[-Math.PI/4,.55]].forEach(([a,l])=>{ x.save(); x.translate(C,C); x.rotate(a); const lg=x.createLinearGradient(-C*l,0,C*l,0);
     lg.addColorStop(0,'rgba(255,240,210,0)'); lg.addColorStop(.5,'rgba(255,252,240,.95)'); lg.addColorStop(1,'rgba(255,240,210,0)'); x.fillStyle=lg; x.fillRect(-C*l,-2.2*l,2*C*l,4.4*l); x.restore(); });
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
-const star={s:new THREE.Sprite(new THREE.SpriteMaterial({map:STARTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),trail:[],hist:[],state:'idle',t:0,wait:0,a:new THREE.Vector3(),b:new THREE.Vector3(),from:new THREE.Vector3(),ph:0};
+const star={s:new THREE.Sprite(new THREE.SpriteMaterial({map:STARTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),trail:[],hist:[],loc:new THREE.Vector3(),state:'idle',t:0,wait:0,a:new THREE.Vector3(),b:new THREE.Vector3(),from:new THREE.Vector3(),ph:0};
 star.s.visible=false; star.s.renderOrder=20; scene.add(star.s);
 for(let i=0;i<14;i++){ const tr=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe6b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})); tr.visible=false; tr.renderOrder=19; scene.add(tr); star.trail.push(tr); }
+const onScreen=v=>v.clone().applyQuaternion(camera.quaternion).add(camera.position), offScreen=v=>v.clone().sub(camera.position).applyQuaternion(camera.quaternion.clone().invert());
 function camPoint(x,y,z,out){ return out.set(x,y,z).applyQuaternion(camera.quaternion).add(camera.position); }
 function spawnStar(delay=1.4){ if(star.state==='fall'||star.state==='fly') return; star.state='wait'; star.wait=delay; }
-function startFall(){ const side=Math.random()<.5?-1:1; camPoint(side*rnd(.6,1.4),2.9,-7,star.a); camPoint(-side*rnd(.1,.6),-.9,-6,star.b);
+function startFall(){ const side=Math.random()<.5?-1:1; star.a.set(side*rnd(.6,1.4),2.9,-7); star.b.set(-side*rnd(.1,.6),-.9,-6);
   star.state='fall'; star.t=0; star.ph=Math.random()*6; star.hist.length=0; star.s.visible=true; if(AC&&playing){ const t=AC.currentTime+.02; bell(96,t,.05); bell(100,t+.12,.04); } }
-function catchStar(){ if(star.state!=='fall'||busy) return; star.state='fly'; star.t=0; star.from.copy(star.s.position);
+function catchStar(){ if(star.state!=='fall'||busy) return; star.state='fly'; star.t=0; star.from.copy(offScreen(star.s.position));
   busy=true; updateDock(); showText(-1); showHeld(.15);
   if(AC&&playing){ const t=AC.currentTime+.02; [91,96,100,103].forEach((n,i)=>bell(n,t+i*.07,.08)); } }
 function starLanded(){ star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false); busy=false;
@@ -466,14 +471,14 @@ function starLanded(){ star.state='idle'; star.s.visible=false; star.trail.forEa
 function updateStar(dt,t){
   if(star.state==='wait'){ if(inside&&!busy&&cur>=unlocked-1&&unlocked<N&&!$('#sheetBg').classList.contains('show')){ star.wait-=dt; if(star.wait<=0) startFall(); } return; }
   if(star.state==='fall'){ star.t+=dt/7.5; const q=star.t; if(q>=1){ star.state='idle'; star.s.visible=false; star.trail.forEach(s=>s.visible=false); spawnStar(.6); return; }
-    star.s.position.lerpVectors(star.a,star.b,q); star.s.position.x+=Math.sin(q*6+star.ph)*.35; const tw=1+Math.sin(t*9)*.12;
+    star.loc.lerpVectors(star.a,star.b,q); star.loc.x+=Math.sin(q*6+star.ph)*.35; star.s.position.copy(onScreen(star.loc)); const tw=1+Math.sin(t*9)*.12;
     star.s.scale.setScalar(.95*tw); star.s.material.opacity=Math.min(1,q*6)*(q>.85?(1-q)/.15:1); star.s.material.rotation=t*.6; }
-  else if(star.state==='fly'){ star.t+=dt/.8; const q=Math.min(star.t,1), e=q*q*(3-2*q); const target=held.position.clone(); target.y+=.15;
-    const mid=star.from.clone().lerp(target,.5); mid.y+=.6; star.s.position.set((1-e)*(1-e)*star.from.x+2*(1-e)*e*mid.x+e*e*target.x,(1-e)*(1-e)*star.from.y+2*(1-e)*e*mid.y+e*e*target.y,(1-e)*(1-e)*star.from.z+2*(1-e)*e*mid.z+e*e*target.z);
-    star.s.scale.setScalar(.95*(1-e*.7)); star.s.material.rotation=t*3; if(q>=1){ heldGlow=1; starLanded(); } }
+  else if(star.state==='fly'){ star.t+=dt/2.1; const q=Math.min(star.t,1), e=q*q*(3-2*q); const target=held.position.clone(); target.y+=.12; target.copy(offScreen(target));
+    const mid=star.from.clone().lerp(target,.5); mid.y+=.6; star.loc.set((1-e)*(1-e)*star.from.x+2*(1-e)*e*mid.x+e*e*target.x,(1-e)*(1-e)*star.from.y+2*(1-e)*e*mid.y+e*e*target.y,(1-e)*(1-e)*star.from.z+2*(1-e)*e*mid.z+e*e*target.z); star.s.position.copy(onScreen(star.loc));
+    star.s.scale.setScalar(.95*(1-e*.7)); star.s.material.rotation=t*3; if(q>.8) heldGlow=1; star.s.material.opacity=1-THREE.MathUtils.smoothstep(q,.86,1); if(q>=1){ starLanded(); return; } }   // the star melts into the flame
   else return;
-  star.hist.unshift(star.s.position.clone()); if(star.hist.length>28) star.hist.pop();
-  star.trail.forEach((tr,i)=>{ const h=star.hist[i*2]; if(!h){ tr.visible=false; return; } tr.visible=true; tr.position.copy(h); tr.scale.setScalar(.35*(1-i/14)); tr.material.opacity=.55*(1-i/14)*star.s.material.opacity; });
+  star.hist.unshift(star.loc.clone()); if(star.hist.length>28) star.hist.pop();
+  star.trail.forEach((tr,i)=>{ const h=star.hist[i*2]; if(!h){ tr.visible=false; return; } tr.visible=true; tr.position.copy(onScreen(h)); tr.scale.setScalar(.35*(1-i/14)); tr.material.opacity=.55*(1-i/14)*star.s.material.opacity; });
 }
 
 /* =================== TAP OUR NAMES: two lights become a heart =================== */
@@ -561,7 +566,7 @@ $('#wform').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#wname
   closeSheets(); wished=true;
   $('#wishLead').innerHTML=(n?n.replace(/[<>&]/g,'')+', y':'Y')+'our wish is on its way<br>to the stars';
   showHeld(1,nameTexture(n||'With love')); busy=true; updateDock(); showText(-1); star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false);
-  setTimeout(()=>{ busy=false; releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); spawnStar(2.4); }); },900);
+  setTimeout(()=>{ busy=false; releaseHeld(()=>{ setCur(4); toast(WISH_FORM.url?'Your wish has reached Nancy & Ajay ✦':'Your lantern is flying ✦'); spawnStar(2.4); }); },1500);
 });
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2400); }
 function share(){ const d={title:"Nancy & Ajay — Wedding Invitation",text:"You're invited to the wedding of Nancy & Ajay · 01 February 2027 · Chennai",url:location.href};
@@ -610,37 +615,18 @@ document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.h
 initAudio();   // decode early so the song is ready the moment guests step in
 
 /* =================== ENTER =================== */
-/* fit the painted front page to any screen, always keeping the names and the button in view */
-let cardBox=null;
-function fitCard(){ const W=innerWidth, H=innerHeight, AR=1512/2523, wide=W/H>.82; $('#welcome').classList.toggle('wide',wide);
-  const h=wide?H*1.42:Math.max(H,W/AR), w=h*AR, top=Math.min(0,Math.max(H-h,H/2-h*(wide?.66:.65))), c=$('#card').style; c.width=w+'px'; c.left=(W-w)/2+'px'; c.top=top+'px'; cardBox={x:(W-w)/2,y:top,w,h}; }
-fitCard(); addEventListener('resize',fitCard);
-{ const a=$('#frontArt'), ok=()=>$('#card').classList.add('ready'); a.complete&&a.naturalWidth?ok():(a.onload=a.onerror=ok); }
 const tipTimer=setTimeout(()=>$('#openTip').classList.add('show'),2500);   // a gentle nudge for guests who wait on the first page
 $('#openTip').onclick=()=>$('#enter').click();
-/* STEP INSIDE: the front picture melts into the garden, at the same size and framing.
-   Both pictures hold the same chapel, so one shared gentle slide keeps it lined up on screen from start to finish. */
-let entering=null;
-function updateEntrance(dt){
-  if(!dome.material.uniforms.map.value&&entering.wait<4){ entering.wait+=dt; if(entering.t>-.05) return; }   // slow connection: wait for the garden
-  entering.t+=dt/(reduced?1:2.8); if(entering.t<0) return;
-  const p=Math.min(entering.t,1), e=.5-.5*Math.cos(Math.PI*p), B=cardBox, W=innerWidth, H=innerHeight;
-  const G=gardenBox(), ax=B.x+B.w*.1691, ay=B.y+B.h*.7878, gx=G.x+G.w*GARDEN.u, gy=G.y+G.h*GARDEN.door;       // the chapel door in each picture
-  const S=(GARDEN.door-GARDEN.cross)*G.h/((.7878-.55)*B.h), same=Math.abs(S-1)<.04, sc=same?1:Math.pow(S,e), z=same?1:sc/S;     // phones: no zoom at all
-  const cx=ax+(gx-ax)*e, cy=ay+(gy-ay)*e;
-  $('#card').style.transform=`translate(${cx-(ax-B.x)*sc-B.x}px,${cy-(ay-B.y)*sc-B.y}px) scale(${sc})`;
-  view.box={x:cx-G.w*z*GARDEN.u,y:cy-G.h*z*GARDEN.door,w:G.w*z,h:G.h*z}; view.a=THREE.MathUtils.smoothstep(e,.6,.98);
-  $('#welcome').style.opacity=1-THREE.MathUtils.smoothstep(e,.12,.88);
-  if(p>=1){ entering=null; view.box=null; view.a=1; $('#welcome').classList.add('gone'); document.body.classList.add('inside'); inside=true; updateDock(); spawnStar(.9); }
-}
+/* the words drift away; the guest is already standing in the garden */
+let opening=false;
 $('#enter').onclick=()=>{
-  if(inside) return; clearTimeout(tipTimer); $('#openTip').classList.remove('show');
-  if(entering) return; startMusic(); $('#words').classList.add('leave');   // the words drift away first
-  entering={t:-.55,wait:0};
+  if(opening) return; opening=true; clearTimeout(tipTimer); $('#openTip').classList.remove('show'); startMusic();
+  $('#welcome').classList.add('gone');
+  setTimeout(()=>{ inside=true; document.body.classList.add('inside'); updateDock(); spawnStar(.5); },1000);
 };
 
 /* =================== LOOP =================== */
-const view={box:null,a:0}; let dim=1, frames=0;                                   // rest while the front page covers the scene
+ let dim=1;                                   // rest while the front page covers the scene
 const PITCH=.12, clock=new THREE.Clock(), tv=new THREE.Vector3();
 function loop(){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
@@ -648,32 +634,28 @@ function loop(){
   if(!dragging){ yawB+=vY; vY*=.9; } else vY*=.8;     // a short, soft glide after letting go
   camera.rotation.set(PITCH,yawB*.26,0);               // the floating lanterns slide along with the garden
   camera.position.y=1.6+Math.sin(t*.5)*.012;
-  if(entering) updateEntrance(dt);
-  { const U=dome.material.uniforms, G=view.box||gardenBox(); U.uW.value.set(innerWidth,innerHeight); U.uB.value.set(G.x+yawB/(2*Math.PI)*G.w,G.y,G.w,G.h); }
-  skyLan.forEach(s=>s.material.opacity=view.a); fireflies.material.uniforms.uA.value=view.a;
+  { const U=dome.material.uniforms, G=gardenBox(); U.uW.value.set(innerWidth,innerHeight); U.uB.value.set(G.x+yawB/(2*Math.PI)*G.w,G.y,G.w,G.h); }
+  camera.updateMatrixWorld();
   // lantern in your hands
-  if(held.visible){ const f=fwdFlat(); heldIn=Math.min(heldIn+dt/.85,1); const up=1-Math.pow(1-heldIn,3);
-    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=1.02+Math.sin(t*1.6)*.025-(1-up)*1.35;
-    heldLit+=((heldGlow>.5?1:0)-heldLit)*Math.min(1,dt*7); const m=held.userData.art.material, c=.34+.66*heldLit; m.color.setRGB(c,c,c+.08*(1-heldLit)); m.opacity=Math.min(1,heldIn*2.5); m.rotation=Math.sin(t*1.1)*.025;
-    heldFlame.scale.setScalar(.05+.2*heldLit+Math.sin(t*12)*.015*heldLit); heldFlame.material.opacity=.15+.6*heldLit; held.userData.halo.material.opacity=(.04+.2*heldLit)*up; }
+  if(held.visible){ const f=fwdFlat(); heldIn=Math.min(heldIn+dt/2.1,1); const up=heldIn*heldIn*(3-2*heldIn);
+    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=.98-(1-up)*1.25;
+    heldLit+=((heldGlow>.5?1:0)-heldLit)*Math.min(1,dt*3.5); const m=held.userData.art.material, c=.34+.66*heldLit; m.color.setRGB(c,c,c+.08*(1-heldLit)); m.opacity=1;
+    heldFlame.scale.setScalar(.05+.2*heldLit+Math.sin(t*12)*.015*heldLit); heldFlame.material.opacity=.15+.6*heldLit; held.userData.halo.material.opacity=.04+.12*heldLit; }
   updateStar(dt,t);
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
-    const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); F.v=(.35+1.35*ease)*F.rise; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(.3+.7*ease));
-    F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt;
+    const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); const es=Math.min(F.t/2.6,1), g=F.soft?es*es*(3-2*es):ease; F.v=F.soft?1.5*g:(.35+1.35*ease)*F.rise; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(F.soft?g:.3+.7*ease));   // hand-held lanterns lift off from stillness
+    F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt*g; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt*g;
      { const d=F.l.position.distanceTo(camera.position), k=Math.min(Math.max((d-2)/6,0),1); F.l.userData.halo.material.opacity=.14+.3*k*k+Math.sin(t*11+F.ph)*.02; }
     if(F.l.position.y-1.6>2.5+1.7*Math.hypot(F.l.position.x,F.l.position.z)){ scene.remove(F.l); F.l.userData.halo.material.dispose(); if(F.l.userData.custom){ F.l.userData.custom.dispose(); F.l.userData.art.material.dispose(); } flying.splice(i,1); } }
-  // distant lanterns
-  skyLan.forEach(s=>{ const u=s.userData; u.el+=u.vy*dt; if(u.el>.68) u.el=-.04; const a=u.a+Math.sin(t*.1+u.ph)*.03, k=u.sc*THREE.MathUtils.smoothstep(u.el,-.04,.12);
-    s.position.set(Math.sin(a)*u.r,1.6+u.el*u.r,-Math.cos(a)*u.r); s.scale.set(k,k*LH/LW,1); });
   // fireflies
   const fp=ffGeo.attributes.position;
   ffData.forEach((d,i)=>{ fp.setXYZ(i,d.x+Math.sin(t*d.sp+d.ph)*.8,d.y+Math.sin(t*d.sp*1.7+d.ph)*.3,d.z+Math.cos(t*d.sp*1.3+d.ph)*.8); }); fp.needsUpdate=true;
   // the garden dims softly while there are words to read
   if(dome.material.uniforms.map.value){ const to=story.classList.contains('has')?.8:1; dim+=(to-dim)*Math.min(1,dt*1.6); dome.material.uniforms.uDim.value=dim; }
   // uniforms
-  fireflies.material.uniforms.uT.value=t;
-  if(inside||entering||frames<3){ frames++; renderer.render(scene,camera); } requestAnimationFrame(loop);
+  fireflies.material.uniforms.uT.value=t; 
+  renderer.render(scene,camera); requestAnimationFrame(loop);
 }
 loop();
 </script>
