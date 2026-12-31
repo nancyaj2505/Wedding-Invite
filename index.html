@@ -87,6 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- Little memories hidden around the garden ---------- */
 #story{transition:opacity .7s ease}
 body.memory #story{opacity:.16}
+body.memory #catchHint.first{opacity:0}
 #memories{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s}
 #memories.on{opacity:1}
 .mem{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
@@ -103,6 +104,21 @@ body.memory #story{opacity:.16}
 .mem.open .glint{opacity:0}
 .mem.open .card{opacity:1;transform:none;transition:opacity .4s ease,transform .75s cubic-bezier(.2,1.5,.4,1)}
 .mem.open .seal{transform:none;transition:transform .7s cubic-bezier(.2,1.7,.4,1) .22s}
+
+.mem .found{display:flex;gap:7px;justify-content:center;margin-top:11px}
+.mem .found svg{width:10px;height:10px;color:rgba(246,227,184,.22);transition:color .5s ease .5s}
+.mem .found svg.got{color:#ff9d8f}
+.mem.bell .card{padding-top:46px}
+.mem.bell .seal{top:-42px;width:78px;height:78px;margin-left:-39px;transform-origin:50% 0;background:none;box-shadow:none;color:#f0c46f;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,200,120,.45))}
+.mem.bell .seal svg{width:78px;height:78px;transform-origin:50% 6%}
+.mem.bell.ring .seal svg{animation:swing 3s ease-in-out}
+.mem.bell.ring .clap{transform-box:view-box;transform-origin:12px 8px;animation:clap 3s ease-in-out}
+@keyframes swing{0%,100%{transform:rotate(0)}8%{transform:rotate(26deg)}22%{transform:rotate(-24deg)}36%{transform:rotate(19deg)}50%{transform:rotate(-14deg)}64%{transform:rotate(9deg)}78%{transform:rotate(-5deg)}90%{transform:rotate(2deg)}}
+@keyframes clap{0%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}24%{transform:rotate(16deg)}38%{transform:rotate(-13deg)}52%{transform:rotate(10deg)}66%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+#reward{position:fixed;z-index:8;left:50%;top:36%;width:min(86vw,420px);transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;pointer-events:none;text-align:center;padding:34px 12px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,6,18,.85),rgba(4,6,18,.6) 50%,transparent);text-shadow:0 1px 4px #02040e,0 0 16px rgba(255,190,120,.35);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+#reward.show{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .5s ease,transform .9s cubic-bezier(.2,1.5,.4,1)}
+#reward b{display:block;font-weight:500;font-style:italic;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.15;color:var(--gold-l)}
+#reward span{display:block;margin-top:12px;font-size:1.15rem;color:#fff0d4}
 
 /* ---------- HUD ---------- */
 .hud{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
@@ -241,6 +257,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 </div>
 
 <div id="memories" aria-live="polite"></div>
+<div id="reward" role="status"><b>You found all<br>our secrets</b><span>With love, Nancy &amp; Ajay</span></div>
 
 <button class="pill hud" id="musicBtn" aria-label="Toggle music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 
@@ -421,7 +438,8 @@ addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '){ e.prevent
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
 function tap(e){ if(!inside) return; ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
   if(star.state==='fall'){ const v=star.s.position.clone().project(camera); const sx=(v.x+1)/2*innerWidth, sy=(1-v.y)/2*innerHeight;
-    if(Math.hypot(sx-e.clientX,sy-e.clientY)<Math.max(70,innerWidth*.16)) catchStar(); } }
+    if(Math.hypot(sx-e.clientX,sy-e.clientY)<Math.max(70,innerWidth*.16)){ catchStar(); return; } }
+  tapMemory(e); }
 
 /* =================== STORY FLOW =================== */
 let inside=false, cur=-1, unlocked=0, busy=false, wished=false;
@@ -537,32 +555,52 @@ function heartFx(){ if(fxRun) return; const A=center($('#nN')), B=center($('#nA'
 $('#names').addEventListener('click',e=>{ e.stopPropagation(); heartFx(); });
 
 /* sparkle trail: golden sparks follow the finger across the sky */
-const sparks=[];
+const sparks=[], hearts=[];
+const HEART_COL=['#ff8d84','#ffc2b0','#ffd98f','#f6e3b8','#e8636f'];
+function heartBurst(k=1){ const n=Math.round((reduced?20:70)*k), W=innerWidth, H=innerHeight;
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=(.25+Math.random()*.75)*Math.min(W,H)*1.15; hearts.push({x:W/2+(Math.random()-.5)*40,y:H*.36,vx:Math.cos(a)*v,vy:Math.sin(a)*v-H*.12,s:5+Math.random()*11,r:(Math.random()-.5)*.8,w:(Math.random()-.5)*2.4,life:2.6+Math.random()*2.2,c:HEART_COL[i%5],ph:Math.random()*6}); } }
+function drawHearts(dt){ fxc.globalCompositeOperation='source-over';
+  for(let i=hearts.length-1;i>=0;i--){ const h=hearts[i]; h.life-=dt; if(h.life<=0){ hearts.splice(i,1); continue; }
+    const drag=Math.exp(-dt*2.3); h.vx*=drag; h.vy=h.vy*drag-26*dt*2.3; h.x+=(h.vx+Math.sin(h.life*2+h.ph)*16)*dt; h.y+=h.vy*dt; h.r+=h.w*dt*.5;      // fly out, then drift gently upwards
+    fxc.save(); fxc.translate(h.x,h.y); fxc.rotate(Math.sin(h.r)*.6); fxc.scale(h.s/12,h.s/12); fxc.globalAlpha=Math.min(1,h.life/1.1)*.95; fxc.fillStyle=h.c; fxc.shadowColor=h.c; fxc.shadowBlur=10;
+    fxc.beginPath(); fxc.moveTo(0,10); fxc.bezierCurveTo(-16,0,-11,-13,0,-5); fxc.bezierCurveTo(11,-13,16,0,0,10); fxc.fill(); fxc.restore(); } }
 function addSparks(x,y,n=3){ for(let k=0;k<n;k++) sparks.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9-.25,life:1,r:Math.random()*3+3,ph:Math.random()*6});
   if(sparks.length>380) sparks.splice(0,sparks.length-380); }
 let fxPrev=performance.now();
 (function fxLoop(now){ const dt=Math.min((now-fxPrev)/1000,.05); fxPrev=now;
-  if(fxRun||sparks.length){ fxc.clearRect(0,0,innerWidth,innerHeight); fxc.globalCompositeOperation='lighter';
+  if(fxRun||sparks.length||hearts.length){ fxc.clearRect(0,0,innerWidth,innerHeight); fxc.globalCompositeOperation='lighter';
     if(fxRun) fxRun(now);
     for(let i=sparks.length-1;i>=0;i--){ const p=sparks[i]; p.life-=dt*.85; if(p.life<=0){ sparks.splice(i,1); continue; }
       p.x+=p.vx; p.y+=p.vy; p.vy+=.012; const a=p.life*p.life, tw=.7+.3*Math.sin(now/90+p.ph);
       glowDot(p.x,p.y,p.r*4.5*p.life+4,a*tw*.7); glowDot(p.x,p.y,p.r*1.1,a*tw,true); if(i%4===0){ fxc.strokeStyle=`rgba(255,240,210,${a*tw*.8})`; fxc.lineWidth=1; fxc.beginPath(); fxc.moveTo(p.x-p.r*2.2,p.y); fxc.lineTo(p.x+p.r*2.2,p.y); fxc.moveTo(p.x,p.y-p.r*2.2); fxc.lineTo(p.x,p.y+p.r*2.2); fxc.stroke(); } }
-    if(!fxRun&&!sparks.length) fxc.clearRect(0,0,innerWidth,innerHeight); }
+    if(hearts.length) drawHearts(dt);
+    if(!fxRun&&!sparks.length&&!hearts.length) fxc.clearRect(0,0,innerWidth,innerHeight); }
   requestAnimationFrame(fxLoop); })(fxPrev);
 
 /* =================== LITTLE MEMORIES ===================
    Each one is pinned to something in the painting: u = how far across the picture (0 to 1), v = how far down.
    It glints softly, and pops out when a guest swipes round to it. Add a line here to hide another memory. */
 const MEM_ICON={
+  ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="8.700" cy="14" r="5.700"/><circle cx="15.300" cy="14" r="5.700"/><path d="M8.700 8.200L6.900 5.600l1-1.600h1.600l1 1.600z" fill="currentColor" stroke="none"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#a86f22"/><stop offset=".35" stop-color="#ffe6a6"/><stop offset=".7" stop-color="#d79a3c"/><stop offset="1" stop-color="#8f5a18"/></linearGradient></defs><g class="clap"><path d="M12 8v11" stroke="#8f5a18" stroke-width=".8"/><circle cx="12" cy="20.300" r="1.700" fill="#c98a30"/></g><circle cx="12" cy="2.600" r="1.300" fill="none" stroke="#e8b85c" stroke-width=".9"/><path d="M12 3.800c-3.200 0-4.900 2.300-5.100 5.600-.2 3.700-.9 6.200-2.900 8.300v1h16v-1c-2-2.100-2.700-4.600-2.900-8.300C16.900 6.100 15.200 3.800 12 3.800z" fill="url(#bg1)"/><path d="M6.500 12.600c3.300.9 7.700.9 11 0M4.700 17.200c4.300 1 10.300 1 14.600 0" fill="none" stroke="#7d4d12" stroke-width=".5" opacity=".7"/></svg>',
   meet:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4l1.900 5.600L17.500 11.500l-5.600 1.900L10 19l-1.900-5.600L2.500 11.500l5.600-1.900z"/><path d="M18.500 3l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9zM18 15l.7 1.900 1.900.7-1.900.7-.7 1.900-.7-1.900-1.900-.7 1.900-.7z"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500s-8-4.900-8-10.700A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8 3.100c0 5.800-8 10.700-8 10.700z"/></svg>'
 };
 const MEMORIES=[
+  {u:.2245,v:.700,icon:'bell',cls:'bell',title:'Ringing for us at',date:'3:00 PM'},          // the bell tower beside the church
+  {u:.4998,v:.782,icon:'ring', title:'From “together”<br>to “I do”',date:'982 days'},        // the fountain (25 May 2024 to 01 Feb 2027)
   {u:.6325,v:.748,icon:'meet', title:'We first met',  date:'19 · 02 · 2024'},     // the stone bridge
   {u:.7215,v:.792,icon:'heart',title:'Together since',date:'25 · 05 · 2024'}      // the boat at the dock
 ];
-MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem'; e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span></div>`; $('#memories').appendChild(e); m.el=e; });
-let memOpen=null, memAt=0, looked=false;
+MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span><div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div></div>`; $('#memories').appendChild(e); m.el=e; });
+let memOpen=null, memAt=0, looked=false, rewarded=false, rewardAt=0;
+function ringBell(m){ m.el.classList.remove('ring'); void m.el.offsetWidth; m.el.classList.add('ring'); }
+function foundMemory(m){ m.found=true; const n=MEMORIES.filter(k=>k.found).length; MEMORIES.forEach(k=>k.el.querySelectorAll('.found svg').forEach((h,i)=>h.classList.toggle('got',i<n)));
+  if(m.cls==='bell') setTimeout(()=>ringBell(m),550);
+  if(n===MEMORIES.length&&!rewarded){ rewarded=true; rewardAt=performance.now()+2800; } }     // let the last card be read first
+function showReward(){ rewardAt=0; $('#reward').classList.add('show'); heartBurst(); setTimeout(()=>heartBurst(.6),900); setTimeout(()=>$('#reward').classList.remove('show'),6200); }
+/* a tap on the open bell card rings it again */
+function tapMemory(e){ if(!memOpen||memOpen.cls!=='bell') return; const r=memOpen.el.querySelector('.card').getBoundingClientRect(); if(e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top-60&&e.clientY<r.bottom+40){ ringBell(memOpen); memAt=performance.now(); } }
 function updateMemories(G){
   const show=inside&&!busy&&!held.visible&&!$('#sheetBg').classList.contains('show'); $('#memories').classList.toggle('on',show);
   if(Math.abs(yawB)>.12) looked=true;                                       // only once the guest starts exploring
@@ -570,8 +608,11 @@ function updateMemories(G){
   MEMORIES.forEach(m=>{ let x=G.x+yawB/(2*Math.PI)*G.w+m.u*G.w; x=((x-W/2)%G.w+G.w*1.5)%G.w-G.w/2+W/2; m.el.style.transform=`translate(${x.toFixed(1)}px,${(G.y+m.v*G.h).toFixed(1)}px)`; m.el.style.visibility=x>-140&&x<W+140?'visible':'hidden';
     const d=Math.abs(x-W/2)-(m===memOpen?18:0); if(d>reach+30) m.seen=false; if(d<bd){ bd=d; best=m; } });
   if(memOpen&&performance.now()-memAt>5000) memOpen.seen=true;                // tucks away by itself, and waits for the next visit
-  const now=show&&looked&&bd<reach&&!best.seen?best:null;
-  if(now!==memOpen){ if(memOpen){ memOpen.el.classList.remove('open'); memOpen.seen=true; } if(now){ now.el.classList.add('open'); memAt=performance.now(); } memOpen=now; document.body.classList.toggle('memory',!!now); }
+  if(rewardAt&&show&&performance.now()>rewardAt) showReward();
+  const party=$('#reward').classList.contains('show'); if(party&&busy) $('#reward').classList.remove('show');
+  const now=show&&looked&&!party&&bd<reach&&!best.seen?best:null;
+  if(now!==memOpen){ if(memOpen){ memOpen.el.classList.remove('open'); memOpen.seen=true; } if(now){ now.el.classList.add('open'); memAt=performance.now(); foundMemory(now); } memOpen=now; }
+  document.body.classList.toggle('memory',!!now||(party&&!busy));
 }
 
 /* =================== ACTIONS =================== */
