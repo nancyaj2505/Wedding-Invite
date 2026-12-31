@@ -419,7 +419,7 @@ function launch(pos,dir,{delay=0,scale=1,custom=null,rise=1,soft=false}={}){
 }
 
 /* the lantern in your hands */
-const HELD=1.12, held=makeLantern(HELD); held.visible=false; scene.add(held); held.userData.art.material=artMat(artTex);
+const HELD=.92, held=makeLantern(HELD); held.visible=false; scene.add(held); held.userData.art.material=artMat(artTex);
 const heldFlame=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe6b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); heldFlame.position.y=.121; heldFlame.renderOrder=5; held.add(heldFlame);
 let heldGlow=0, heldLit=0, heldIn=1;
 function showHeld(glow,custom=null){ held.userData.custom=custom; held.userData.art.material.map=custom||artTex; held.visible=true; heldGlow=glow; heldLit=0; heldIn=0; }   // it always floats up into view, never pops in
@@ -583,6 +583,7 @@ let fxPrev=performance.now();
    Each one is pinned to something in the painting: u = how far across the picture (0 to 1), v = how far down.
    It glints softly, and pops out when a guest swipes round to it. Add a line here to hide another memory. */
 const MEM_ICON={
+  diamond:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"><circle cx="12" cy="15.600" r="5.900"/><path d="M8.600 4.200L10 2.200h4l1.400 2L12 9z" fill="currentColor" fill-opacity=".35"/><path d="M8.600 4.200h6.800M10.700 4.200L12 9l1.300-4.800" stroke-width=".9"/></svg>',
   ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="8.700" cy="14" r="5.700"/><circle cx="15.300" cy="14" r="5.700"/><path d="M8.700 8.200L6.900 5.600l1-1.600h1.600l1 1.600z" fill="currentColor" stroke="none"/></svg>',
   bell:'<svg viewBox="0 0 24 24"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#a86f22"/><stop offset=".35" stop-color="#ffe6a6"/><stop offset=".7" stop-color="#d79a3c"/><stop offset="1" stop-color="#8f5a18"/></linearGradient></defs><g class="clap"><path d="M12 8v11" stroke="#8f5a18" stroke-width=".8"/><circle cx="12" cy="20.300" r="1.700" fill="#c98a30"/></g><circle cx="12" cy="2.600" r="1.300" fill="none" stroke="#e8b85c" stroke-width=".9"/><path d="M12 3.800c-3.200 0-4.900 2.300-5.100 5.600-.2 3.700-.9 6.200-2.900 8.300v1h16v-1c-2-2.100-2.700-4.600-2.900-8.300C16.900 6.100 15.200 3.800 12 3.800z" fill="url(#bg1)"/><path d="M6.500 12.600c3.300.9 7.700.9 11 0M4.700 17.200c4.300 1 10.300 1 14.600 0" fill="none" stroke="#7d4d12" stroke-width=".5" opacity=".7"/></svg>',
   meet:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4l1.900 5.600L17.500 11.500l-5.600 1.900L10 19l-1.900-5.600L2.500 11.500l5.600-1.900z"/><path d="M18.500 3l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9zM18 15l.7 1.900 1.900.7-1.900.7-.7 1.900-.7-1.900-1.900-.7 1.900-.7z"/></svg>',
@@ -590,9 +591,9 @@ const MEM_ICON={
 };
 const MEMORIES=[
   {u:.2245,v:.700,icon:'bell',cls:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM'},          // the bell tower beside the church
-  {u:.4998,v:.782,icon:'ring', title:'From “together”<br>to “I do”',date:'982 days'},        // the fountain (25 May 2024 to 01 Feb 2027)
-  {u:.6325,v:.748,icon:'meet', title:'We first met',  date:'19 · 02 · 2024'},     // the stone bridge
-  {u:.7215,v:.792,icon:'heart',title:'Together since',date:'25 · 05 · 2024'}      // the boat at the dock
+  {u:.4998,v:.782,icon:'meet',   title:'We first met', date:'19 · 02 · 2024'},                // the fountain
+  {u:.6325,v:.748,icon:'diamond',title:'The proposal', date:'25 · 05 · 2024'},                // the stone bridge
+  {u:.7215,v:.792,icon:'ring',   title:'From “together”<br>to “I do”',date:'982 days'}        // the boat (25 May 2024 to 01 Feb 2027)
 ];
 MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span>${m.more?`<em>${m.more}</em>`:''}<div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div></div>`; $('#memories').appendChild(e); m.el=e; });
 let memOpen=null, memAt=0, looked=false, rewarded=false, rewardAt=0;
@@ -731,7 +732,7 @@ function loop(){
   camera.updateMatrixWorld();
   // lantern in your hands
   if(held.visible){ const f=fwdFlat(); heldIn=Math.min(heldIn+dt/2.1,1); const up=heldIn*heldIn*(3-2*heldIn);
-    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=.86-(1-up)*1.4;
+    held.position.copy(camera.position).addScaledVector(f,2.1); held.position.y=.935-(1-up)*1.4;
     heldLit+=((heldGlow>.5?1:0)-heldLit)*Math.min(1,dt*3.5); const m=held.userData.art.material, c=.34+.66*heldLit; m.color.setRGB(c,c,c+.08*(1-heldLit)); m.opacity=1;
     heldFlame.scale.setScalar(.05+.2*heldLit+Math.sin(t*12)*.015*heldLit); heldFlame.material.opacity=.15+.6*heldLit; held.userData.halo.material.opacity=.04+.12*heldLit; }
   updateStar(dt,t);
