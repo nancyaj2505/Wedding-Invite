@@ -412,11 +412,11 @@ function makeLantern(scale=1){
 }
 /* released lanterns */
 const flying=[];
-function launch(pos,dir,{delay=0,scale=1,custom=null,rise=1,soft=false}={}){
+function launch(pos,dir,{delay=0,scale=1,custom=null,rise=1,soft=false,calm=0}={}){
   const l=makeLantern(scale); l.position.copy(pos); l.visible=false; scene.add(l);
   if(custom||soft){ l.userData.art.material=artMat(custom||artTex); l.userData.custom=custom; }
   if(soft){ const f=heldFlame.clone(); f.material=heldFlame.material.clone(); l.add(f); l.userData.flame=f; }
-  flying.push({l,soft,v:.35,t:-delay,rise,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0))});
+  flying.push({l,soft,calm,v:.35,t:-delay,rise,ph:Math.random()*9,dir:dir.clone().setY(0).normalize().multiplyScalar(rnd(.7,1.0))});
 }
 
 /* the lantern in your hands */
@@ -666,10 +666,10 @@ function downloadIcs(){ const esc=t=>t.replace(/([,;\\])/g,'\\$1'); const L=["BE
     "LOCATION:"+esc(ev.location),"DESCRIPTION:"+esc(ev.details),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Reminder","END:VALARM","END:VEVENT"));
   L.push("END:VCALENDAR"); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:'text/calendar'})); a.download='Nancy-Ajay-Wedding.ics';
   document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file downloaded'); }
-function lightSky(){ chime(); const f=fwdFlat(), n=reduced?26:48;
+function lightSky(){ chime(); const f=fwdFlat(), n=reduced?26:52;
   while(flying.length>110){ const F=flying.shift(); scene.remove(F.l); F.l.userData.halo.material.dispose(); }   // keep older phones smooth
   for(let i=0;i<n;i++){ const ahead=i<n*.8, a=Math.atan2(f.x,f.z)+(ahead?rnd(-.55,.55):rnd(.55,Math.PI*2-.55)), r=ahead?rnd(4,20):rnd(3,10), d=new THREE.Vector3(Math.sin(a),0,Math.cos(a));   // most rise right where the guest is looking
-    launch(d.clone().multiplyScalar(r).setY(1.6-r*.56-rnd(.9,1.2)),d,{delay:i<n*.45?rnd(0,.7):rnd(.7,4.5),scale:rnd(.85,1.3),rise:.95+r*.14}); } }   // from just below the screen, whatever the distance
+    launch(d.clone().multiplyScalar(r).setY(1.6-r*.53-rnd(.92,1.02)),d,{delay:i<n*.3?rnd(0,1.6):rnd(1.6,11),scale:rnd(.85,1.3),rise:.95+r*.14,calm:.36*rnd(.85,1.15)}); } }   // from just below the screen, whatever the distance
 
 /* countdown */
 setInterval(()=>{ const d=WEDDING-Date.now(); if(d<=0){ $('#cd').innerHTML='<div class="scr" style="font-size:2.4rem">Today is the day!</div>'; return; }
@@ -734,7 +734,7 @@ function loop(){
   updateStar(dt,t);
   // flying lanterns
   for(let i=flying.length-1;i>=0;i--){ const F=flying[i]; F.t+=dt; if(F.t<0){ F.l.visible=false; continue; } F.l.visible=true;
-    const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); const es=Math.min(F.t/2.6,1), g=F.soft?es*es*(3-2*es):ease; F.v=F.soft?1.5*g:(.35+1.35*ease)*F.rise; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(F.soft?g:.3+.7*ease));   // hand-held lanterns lift off from stillness
+    const e=Math.min(F.t/1.4,1), ease=e*e*(3-2*e); const es=Math.min(F.t/2.6,1), g=F.soft?es*es*(3-2*es):ease; F.v=F.soft?1.5*g:F.calm?1.7*F.rise*F.calm*(.7+.3*ease):(.35+1.35*ease)*F.rise; F.l.position.y+=F.v*dt; F.l.position.addScaledVector(F.dir,dt*(F.soft?g:F.calm||.3+.7*ease));   // hand-held lanterns lift off from stillness
     F.l.position.x+=Math.sin(t*.6+F.ph)*.12*dt*g; F.l.position.z+=Math.cos(t*.5+F.ph)*.12*dt*g;
      { const d=F.l.position.distanceTo(camera.position), k=Math.min(Math.max((d-2)/6,0),1); F.l.userData.halo.material.opacity=.14+.3*k*k+Math.sin(t*11+F.ph)*.02; }
     if(F.l.position.y-1.6>2.5+1.7*Math.hypot(F.l.position.x,F.l.position.z)){ scene.remove(F.l); F.l.userData.halo.material.dispose(); if(F.l.userData.custom){ F.l.userData.custom.dispose(); F.l.userData.art.material.dispose(); } flying.splice(i,1); } }
