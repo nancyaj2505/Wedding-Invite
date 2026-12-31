@@ -94,25 +94,23 @@ body.memory #catchHint.first{opacity:0}
 .mem .glint{position:absolute;left:-17px;top:-17px;width:34px;height:34px;background:radial-gradient(circle,rgba(255,244,214,.95) 0 6%,rgba(255,206,120,.5) 18%,rgba(255,180,90,0) 62%);animation:twk 2.2s ease-in-out infinite;transition:opacity .5s}
 .mem .glint::before,.mem .glint::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:1.5px;margin:-.75px 0 0 -17px;background:linear-gradient(90deg,transparent,#fff2cf,transparent)}
 .mem .glint::after{transform:rotate(90deg)}
-.mem .card{position:absolute;left:-108px;bottom:34px;width:216px;padding:32px 12px 15px;text-align:center;border-radius:18px;border:1px solid rgba(240,208,144,.6);background:linear-gradient(160deg,rgba(255,236,196,.1),rgba(12,17,40,.16) 45%,rgba(12,17,40,.24));backdrop-filter:blur(2px) brightness(.74);-webkit-backdrop-filter:blur(2px) brightness(.74);box-shadow:inset 0 0 22px rgba(255,214,140,.1),0 0 26px rgba(255,196,110,.14);
+.mem .card{position:absolute;left:-81px;bottom:28px;width:162px;padding:25px 8px 11px;text-align:center;border-radius:14px;border:1px solid rgba(240,208,144,.6);background:linear-gradient(160deg,rgba(255,236,196,.1),rgba(12,17,40,.16) 45%,rgba(12,17,40,.24));backdrop-filter:blur(2px) brightness(.74);-webkit-backdrop-filter:blur(2px) brightness(.74);box-shadow:inset 0 0 22px rgba(255,214,140,.1),0 0 26px rgba(255,196,110,.14);
   opacity:0;transform:translateY(46px) scale(.3);transform-origin:50% 100%;transition:opacity .35s ease,transform .5s cubic-bezier(.4,0,.8,.4)}
-.mem .card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(240,208,144,.2)}
-.mem .card::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:32px;background:linear-gradient(rgba(240,208,144,.75),rgba(255,236,190,.15))}
-.mem .seal{position:absolute;left:50%;top:-24px;width:46px;height:46px;margin-left:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffe2a4;border:1px solid rgba(240,208,144,.75);background:rgba(16,21,46,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 0 18px rgba(255,200,120,.35);filter:drop-shadow(0 0 5px rgba(255,205,125,.4));transform:scale(0) rotate(-50deg);transition:transform .3s}
-.mem .seal svg{width:27px;height:27px}
-.mem .card b{display:block;font-weight:500;font-style:italic;font-size:1.34rem;color:#ffe9bd;line-height:1.15;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
-.mem .card span{display:block;margin-top:6px;font-size:1.28rem;letter-spacing:.16em;margin-right:-.16em;color:#fff6e2;white-space:nowrap;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
-.mem .card em{display:block;margin-top:4px;font-size:1.12rem;letter-spacing:.06em;color:#ffe9bd;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem .card::before{content:"";position:absolute;inset:4px;border-radius:10px;border:1px solid rgba(240,208,144,.2)}
+.mem .card::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:linear-gradient(rgba(240,208,144,.75),rgba(255,236,190,.15))}
+.mem .seal{position:absolute;left:50%;top:-20px;width:38px;height:38px;margin-left:-19px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffe2a4;border:1px solid rgba(240,208,144,.75);background:rgba(16,21,46,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 0 18px rgba(255,200,120,.35);filter:drop-shadow(0 0 5px rgba(255,205,125,.4));transform:scale(0) rotate(-50deg);transition:transform .3s}
+.mem .seal svg{width:22px;height:22px}
+.mem .card b{display:block;font-weight:500;font-style:italic;font-size:1.08rem;color:#ffe9bd;line-height:1.15;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem .card span{display:block;margin-top:4px;font-size:1.04rem;letter-spacing:.13em;margin-right:-.13em;color:#fff6e2;white-space:nowrap;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
+.mem .card em{display:block;margin-top:2px;font-size:.96rem;letter-spacing:.05em;color:#ffe9bd;text-shadow:0 1px 3px #02040e,0 0 12px rgba(2,4,14,.9)}
 .mem.open .glint{opacity:.75}
 .mem.open .card{opacity:1;transform:none;transition:opacity .4s ease,transform .75s cubic-bezier(.2,1.5,.4,1)}
 .mem.open .seal{transform:none;transition:transform .7s cubic-bezier(.2,1.7,.4,1) .22s}
 
-.mem .found{display:flex;gap:7px;justify-content:center;margin-top:11px}
-.mem .found svg{width:10px;height:10px;color:rgba(246,227,184,.4);transition:color .5s ease .5s}
+.mem .found{display:flex;gap:6px;justify-content:center;margin-top:7px}
+.mem .found svg{width:8px;height:8px;color:rgba(246,227,184,.4);transition:color .5s ease .5s}
 .mem .found svg.got{color:#ff9d8f}
-.mem.bell .card{padding-top:46px}
-.mem.bell .seal{top:-42px;width:78px;height:78px;margin-left:-39px;transform-origin:50% 0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#f0c46f;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,200,120,.45))}
-.mem.bell .seal svg{width:78px;height:78px;transform-origin:50% 6%}
+.mem.bell .seal svg{transform-origin:50% 8%}
 .mem.bell.ring .seal svg{animation:swing 3s ease-in-out}
 .mem.bell.ring .clap{transform-box:view-box;transform-origin:12px 8px;animation:clap 3s ease-in-out}
 @keyframes swing{0%,100%{transform:rotate(0)}8%{transform:rotate(26deg)}22%{transform:rotate(-24deg)}36%{transform:rotate(19deg)}50%{transform:rotate(-14deg)}64%{transform:rotate(9deg)}78%{transform:rotate(-5deg)}90%{transform:rotate(2deg)}}
@@ -580,23 +578,31 @@ let fxPrev=performance.now();
   requestAnimationFrame(fxLoop); })(fxPrev);
 
 /* =================== LITTLE MEMORIES ===================
-   Each one is pinned to something in the painting: u = how far across the picture (0 to 1), v = how far down.
-   It glints softly, and pops out when a guest swipes round to it. Add a line here to hide another memory. */
+   PLACES are pinned to things in the painting: u = how far across (0 to 1), v = how far down. They glint softly, and open when a guest swipes round to them.
+   STORY is always told in this order: the first place a guest reaches, from either direction, shows the first line, the next place the second, and so on.
+   A place with its own card (the bell tower) always shows that card. */
 const MEM_ICON={
   diamond:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"><circle cx="12" cy="15.600" r="5.900"/><path d="M8.600 4.200L10 2.200h4l1.400 2L12 9z" fill="currentColor" fill-opacity=".35"/><path d="M8.600 4.200h6.800M10.700 4.200L12 9l1.300-4.800" stroke-width=".9"/></svg>',
   ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500"><circle cx="8.700" cy="14" r="5.700"/><circle cx="15.300" cy="14" r="5.700"/><path d="M8.700 8.200L6.900 5.600l1-1.600h1.600l1 1.600z" fill="currentColor" stroke="none"/></svg>',
-  bell:'<svg viewBox="0 0 24 24"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#a86f22"/><stop offset=".35" stop-color="#ffe6a6"/><stop offset=".7" stop-color="#d79a3c"/><stop offset="1" stop-color="#8f5a18"/></linearGradient></defs><g class="clap"><path d="M12 8v11" stroke="#8f5a18" stroke-width=".8"/><circle cx="12" cy="20.300" r="1.700" fill="#c98a30"/></g><circle cx="12" cy="2.600" r="1.300" fill="none" stroke="#e8b85c" stroke-width=".9"/><path d="M12 3.800c-3.200 0-4.900 2.300-5.100 5.600-.2 3.700-.9 6.200-2.900 8.300v1h16v-1c-2-2.100-2.700-4.600-2.900-8.300C16.900 6.100 15.200 3.800 12 3.800z" fill="url(#bg1)"/><path d="M6.500 12.600c3.300.9 7.700.9 11 0M4.700 17.200c4.300 1 10.300 1 14.600 0" fill="none" stroke="#7d4d12" stroke-width=".5" opacity=".7"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><g class="clap"><path d="M12 9v9"/><circle cx="12" cy="20" r="1.500" fill="currentColor"/></g><circle cx="12" cy="3" r="1.200"/><path d="M12 4.300c-3.100 0-4.700 2.200-4.900 5.300-.2 3.500-.9 5.700-2.700 7.600h15.200c-1.800-1.900-2.500-4.100-2.700-7.600C16.700 6.500 15.100 4.300 12 4.300z" fill="currentColor" fill-opacity=".28"/></svg>',
   meet:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4l1.900 5.600L17.500 11.500l-5.600 1.900L10 19l-1.900-5.600L2.500 11.500l5.600-1.900z"/><path d="M18.500 3l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9zM18 15l.7 1.900 1.900.7-1.900.7-.7 1.900-.7-1.900-1.900-.7 1.900-.7z"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500s-8-4.900-8-10.700A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8 3.100c0 5.800-8 10.700-8 10.700z"/></svg>'
 };
-const MEMORIES=[
-  {u:.2245,v:.700,icon:'bell',cls:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM'},          // the bell tower beside the church
-  {u:.4998,v:.782,icon:'meet',   title:'We first met', date:'19 · 02 · 2024'},                // the fountain
-  {u:.6325,v:.748,icon:'diamond',title:'The proposal', date:'25 · 05 · 2024'},                // the stone bridge
-  {u:.7215,v:.792,icon:'ring',   title:'From “together”<br>to “I do”',date:'982 days'}        // the boat (25 May 2024 to 01 Feb 2027)
+const STORY=[
+  {icon:'meet',   title:'We first met', date:'19 · 02 · 2024'},
+  {icon:'diamond',title:'The proposal', date:'25 · 05 · 2024'},
+  {icon:'ring',   title:'From “together”<br>to “I do”',date:'982 days'}                        // 25 May 2024 to 01 Feb 2027
 ];
-MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML=`<i class="glint"></i><div class="card"><div class="seal">${MEM_ICON[m.icon]}</div><b>${m.title}</b><span>${m.date}</span>${m.more?`<em>${m.more}</em>`:''}<div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div></div>`; $('#memories').appendChild(e); m.el=e; });
-let memOpen=null, memAt=0, looked=false, rewarded=false, rewardAt=0;
+const MEMORIES=[
+  {u:.2245,v:.700,cls:'bell',card:{icon:'bell',title:'Ringing for us on',date:'01 · 02 · 2027',more:'at 3:00 PM'}},   // the bell tower
+  {u:.4998,v:.782},          // the fountain
+  {u:.7215,v:.792},          // the boat
+  {u:.9345,v:.735}           // the pavilion by the jetty
+];
+let told=0;
+function fillCard(m,c){ m.card=c; m.el.querySelector('.card').innerHTML=`<div class="seal">${MEM_ICON[c.icon]}</div><b>${c.title}</b><span>${c.date}</span>${c.more?`<em>${c.more}</em>`:''}<div class="found">${MEM_ICON.heart.repeat(MEMORIES.length)}</div>`; }
+MEMORIES.forEach(m=>{ const e=document.createElement('div'); e.className='mem '+(m.cls||''); e.innerHTML='<i class="glint"></i><div class="card"></div>'; $('#memories').appendChild(e); m.el=e; if(m.card) fillCard(m,m.card); });
+let memOpen=null, memNear=null, nearAt=0, memAt=0, looked=false, rewarded=false, rewardAt=0;
 function ringBell(m){ m.el.classList.remove('ring'); void m.el.offsetWidth; m.el.classList.add('ring'); }
 function foundMemory(m){ m.found=true; const n=MEMORIES.filter(k=>k.found).length; MEMORIES.forEach(k=>k.el.querySelectorAll('.found svg').forEach((h,i)=>h.classList.toggle('got',i<n)));
   if(m.cls==='bell') setTimeout(()=>ringBell(m),550);
@@ -613,8 +619,12 @@ function updateMemories(G){
   if(memOpen&&performance.now()-memAt>5000) memOpen.seen=true;                // tucks away by itself, and waits for the next visit
   if(rewardAt&&show&&performance.now()>rewardAt) showReward();
   const party=$('#reward').classList.contains('show'); if(party&&busy) $('#reward').classList.remove('show');
-  const now=show&&looked&&!party&&bd<reach&&!best.seen?best:null;
-  if(now!==memOpen){ if(memOpen){ memOpen.el.classList.remove('open'); memOpen.seen=true; } if(now){ now.el.classList.add('open'); memAt=performance.now(); foundMemory(now); } memOpen=now; }
+  const near=show&&looked&&!party&&bd<reach&&!best.seen?best:null;
+  if(near!==memNear){ memNear=near; nearAt=performance.now(); }
+  const now=near===memOpen||performance.now()-nearAt>280?near:null;                 // a quick flick past a place does not open it
+  if(now!==memOpen){ if(memOpen){ const m=memOpen; m.el.classList.remove('open'); m.seen=true;
+      if(!m.cls&&!rewarded&&!m.read&&performance.now()-memAt<1100&&m.card===STORY[told-1]){ told--; m.card=null; m.found=false; } else m.read=true; }      // gone before it could be read: keep that line for the next place
+     if(now){ if(!now.card){ fillCard(now,STORY[told++]); void now.el.offsetWidth; } now.el.classList.add('open'); memAt=performance.now(); foundMemory(now); } memOpen=now; }
   document.body.classList.toggle('memory',!!now||(party&&!busy));
 }
 
