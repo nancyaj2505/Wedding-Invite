@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #welcome .tag{font-style:italic;font-size:clamp(1.12rem,5vw,1.55rem);color:#f6e3b8;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.3s}
 #welcome .date{font-size:clamp(1.15rem,5.2vw,1.5rem);font-weight:500;letter-spacing:.3em;margin:min(1.2vh,10px) -.3em 0 0;color:#fff0cc;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.6s}
 #welcome .open{position:relative;animation-delay:1.8s}
-#enter{pointer-events:auto;min-height:48px;padding:10px 30px;border-radius:999px;font-weight:600;font-size:1.3rem;line-height:1.2;white-space:nowrap;background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s ease}
+#enter{pointer-events:auto;min-height:50px;padding:10px 28px;border-radius:999px;font-size:1rem;line-height:1.3;white-space:nowrap;font-family:'Montserrat','Tiro Tamil',sans-serif;font-weight:500;letter-spacing:0;text-shadow:0 1px 2px rgba(10,6,2,.7);color:#ffedc4;border:1px solid #f0cd88;background:linear-gradient(rgba(255,208,128,.34),rgba(226,164,76,.2)),rgba(24,17,12,.66);box-shadow:inset 0 1px 0 rgba(255,240,205,.28),0 0 20px rgba(255,190,100,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s ease}
 #enter:active{transform:scale(.97)}
 #welcome.gone #enter{pointer-events:none}
 #welcome .note{margin-top:14px;font-family:'Montserrat',sans-serif;font-size:.84rem;letter-spacing:.01em;color:#f3dfb4;text-shadow:0 1px 3px #02040e,0 0 10px #02040e,0 0 18px rgba(2,4,14,.9);animation-delay:2.1s}
@@ -172,7 +172,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid rgba(226,189,120,.7);
   font-family:'Montserrat',sans-serif;font-size:.86rem;font-weight:500;letter-spacing:0;color:var(--gold-l);background:rgba(7,10,24,.62);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none}
-.act.solid{background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;font-weight:600}
+.act.solid{color:#ffedc4;border:1px solid #f0cd88;background:linear-gradient(rgba(255,208,128,.34),rgba(226,164,76,.2)),rgba(24,17,12,.66);box-shadow:inset 0 1px 0 rgba(255,240,205,.28),0 0 20px rgba(255,190,100,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:0 1px 2px rgba(10,6,2,.7)}
 .act svg{width:15px;height:15px;flex:none}
 #release{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:.64rem;letter-spacing:.24em;
   text-transform:uppercase;color:#2a1a08;background:linear-gradient(135deg,#ffd896,#e2a85a);box-shadow:0 0 28px rgba(255,180,90,.45);transition:opacity .5s,transform .5s}
@@ -220,7 +220,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .langs svg{width:16px;height:16px;color:#f0cf8e;margin-right:4px;flex:none}
 .langs button,body.ta .langs button{height:34px;padding:0 10px;border-radius:999px;font-family:'Montserrat','Tiro Tamil',sans-serif;font-size:13px;line-height:34px;letter-spacing:0;white-space:nowrap;color:rgba(246,227,184,.72);transition:background .3s,color .3s}
 .langs button[data-l=ta],body.ta .langs button[data-l=ta]{font-size:13.5px}
-.langs button.on,body.ta .langs button.on{background:rgba(246,202,122,.7);color:#140b02;font-weight:600}
+.langs button.on,body.ta .langs button.on{background:linear-gradient(rgba(255,208,128,.38),rgba(226,164,76,.24));box-shadow:inset 0 0 0 1px rgba(240,205,136,.75);color:#ffedc4;font-weight:500}
 #langTop{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:21;opacity:0;transition:opacity 1.2s ease 1.6s}
 body.ready #langTop{opacity:1}
 body.inside #langTop,#welcome.gone~#langTop{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility 0s .6s}
@@ -235,7 +235,7 @@ body.ta #detailsBtn{letter-spacing:0}
 .ev .eb{margin-top:3px}
 .ev .v{font-size:1.32rem;font-weight:500;color:var(--gold-l);margin-top:7px;line-height:1.2}
 .ev .addr{font-size:min(1.08rem,4.5vw);margin:3px 0 11px;line-height:1.35}
-.cta{display:flex;align-items:center;justify-content:center;width:fit-content;min-width:230px;min-height:46px;padding:8px 30px;margin:18px auto 0;border-radius:999px;font-size:1.25rem;font-weight:600;background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cta{display:flex;align-items:center;justify-content:center;width:fit-content;min-width:200px;min-height:46px;padding:9px 26px;margin:18px auto 0;border-radius:999px;font-size:.94rem;font-family:'Montserrat','Tiro Tamil',sans-serif;font-weight:500;letter-spacing:0;text-shadow:0 1px 2px rgba(10,6,2,.7);color:#ffedc4;border:1px solid #f0cd88;background:linear-gradient(rgba(255,208,128,.34),rgba(226,164,76,.2)),rgba(24,17,12,.66);box-shadow:inset 0 1px 0 rgba(255,240,205,.28),0 0 20px rgba(255,190,100,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .pick{display:flex;gap:8px;margin-top:12px}
 .pick button{flex:1;padding:13px 8px;border-radius:12px;border:1px solid rgba(226,189,120,.35);background:rgba(255,255,255,.04);font-size:1.1rem;color:rgba(255,246,226,.85)}
 .pick button.on{border-color:#f0cf8e;background:rgba(240,207,142,.17);color:#fff6e2}
@@ -248,14 +248,14 @@ body.ta #detailsBtn{letter-spacing:0}
 body.ta,body.ta button,body.ta input,body.ta textarea{font-family:'Cormorant Garamond','Tiro Tamil',serif}
 body.ta .eb,body.ta .act,body.ta .hint,body.ta .pill,body.ta .toast,body.ta #enter,body.ta #welcome .top,body.ta #welcome .note,body.ta #catchHint,body.ta .cd small,body.ta .time small{font-family:'Montserrat','Tiro Tamil',serif;letter-spacing:0;text-indent:0;margin-right:0;text-transform:none}
 body.ta .eb,body.ta .hint{font-size:.88rem}body.ta .act{font-size:.84rem;padding:9px 13px}body.ta .pill{font-size:.84rem}body.ta .toast{font-size:.84rem}
-body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(1.02rem,4.2vw,1.15rem);padding:10px 26px}body.ta #welcome .note{font-size:.84rem}
+body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:1.02rem}body.ta #welcome .note{font-size:.84rem}
 body.ta .name,body.ta .venue,body.ta .date-big{font-family:'Cormorant Garamond','Tiro Tamil',serif;letter-spacing:0}
 body.ta .fam .nm{font-size:clamp(1.3rem,5.8vw,1.9rem);line-height:1.3;margin-top:6px!important}body.ta .fam .amp{font-size:1.6rem;line-height:1;margin:4px 0 0!important}body.ta .fam .it{font-size:min(.88rem,3.7vw)!important;line-height:1.55}body.ta .fam .sep{margin:6px auto!important}body.ta .fam .lead{font-size:min(.94rem,3.8vw)!important;margin-top:9px!important;line-height:1.6}body.ta .venue{font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.35}body.ta .date-big{font-size:clamp(1.8rem,8vw,2.6rem)}body.ta .fam .par{font-size:min(.84rem,3.3vw);line-height:1.5;margin-top:1px;white-space:nowrap}body.ta .chap{padding:0 12px}
 body.ta .addr{font-size:min(.92rem,3.8vw);line-height:1.65}body.ta .lead{font-size:min(1.06rem,4.35vw)!important;line-height:1.65}body.ta .it{line-height:1.7}body.ta .verse{font-size:clamp(1.2rem,5.2vw,1.7rem)!important;line-height:1.6}
 body.ta .time small{font-size:1.02rem;margin:0 7px}body.ta .cd small{font-size:.82rem}body.ta .cd{gap:12px}
 body.ta #catchHint{font-size:min(.84rem,3.3vw);padding:0 11px;gap:6px}body.ta #catchHint.first{font-family:'Tiro Tamil',serif;font-size:clamp(1rem,4.6vw,1.6rem);padding:24px 14px;gap:9px}
 body.ta #names{font-size:clamp(1.9rem,8.4vw,2.8rem)!important;line-height:1.35!important}body.ta .mem .card b{font-size:.94rem;line-height:1.35}body.ta .mem .card em{font-size:.9rem}body.ta #reward b{font-size:clamp(1.2rem,5.2vw,1.5rem);line-height:1.45}body.ta #reward span{font-size:.98rem}
-body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height:1.4}body.ta .ev .t{font-size:1.4rem;line-height:1.3}body.ta .ev .addr{font-size:min(.84rem,3.25vw)}body.ta .cta{font-size:1.1rem}body.ta .pick button,body.ta .count{font-size:1rem}
+body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height:1.4}body.ta .ev .t{font-size:1.4rem;line-height:1.3}body.ta .ev .addr{font-size:min(.84rem,3.25vw)}body.ta .cta{font-family:'Montserrat','Tiro Tamil',sans-serif;font-size:.98rem}body.ta .pick button,body.ta .count{font-size:1rem}
 
 /* ---------- Sheets ---------- */
 #sheetBg{position:fixed;inset:0;z-index:30;background:rgba(3,4,10,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
