@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #welcome .tag{font-style:italic;font-size:clamp(1.12rem,5vw,1.55rem);color:#f6e3b8;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.3s}
 #welcome .date{font-size:clamp(1.15rem,5.2vw,1.5rem);font-weight:500;letter-spacing:.3em;margin:min(1.2vh,10px) -.3em 0 0;color:#fff0cc;text-shadow:0 1px 3px rgba(2,4,14,.95),0 0 14px rgba(2,4,14,.8);animation-delay:1.6s}
 #welcome .open{position:relative;animation-delay:1.8s}
-#enter{pointer-events:auto;min-height:56px;padding:15px 36px;border-radius:999px;font-weight:600;font-size:1.4rem;line-height:1.2;color:#2a1a08;white-space:nowrap;background:linear-gradient(135deg,#ffe0a6,#e2ad5c);box-shadow:0 6px 26px rgba(2,4,14,.6),0 0 34px rgba(255,190,100,.35);transition:transform .15s ease}
+#enter{pointer-events:auto;min-height:48px;padding:10px 30px;border-radius:999px;font-weight:600;font-size:1.3rem;line-height:1.2;white-space:nowrap;background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s ease}
 #enter:active{transform:scale(.97)}
 #welcome.gone #enter{pointer-events:none}
 #welcome .note{margin-top:14px;font-family:'Montserrat',sans-serif;font-size:.84rem;letter-spacing:.01em;color:#f3dfb4;text-shadow:0 1px 3px #02040e,0 0 10px #02040e,0 0 18px rgba(2,4,14,.9);animation-delay:2.1s}
@@ -172,7 +172,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid rgba(226,189,120,.7);
   font-family:'Montserrat',sans-serif;font-size:.86rem;font-weight:500;letter-spacing:0;color:var(--gold-l);background:rgba(7,10,24,.62);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none}
-#actions .solid{background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent}
+.act.solid{background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;font-weight:600}
 .act svg{width:15px;height:15px;flex:none}
 #release{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:.64rem;letter-spacing:.24em;
   text-transform:uppercase;color:#2a1a08;background:linear-gradient(135deg,#ffd896,#e2a85a);box-shadow:0 0 28px rgba(255,180,90,.45);transition:opacity .5s,transform .5s}
@@ -191,7 +191,7 @@ body.inside .hud{opacity:1;pointer-events:auto}
 #nav .nb{height:46px;min-width:46px;border-radius:999px;background:rgba(7,10,24,.55);font-family:'Montserrat','Tiro Tamil',sans-serif;font-size:.9rem;font-weight:500;gap:7px;border:1px solid rgba(226,189,120,.45);display:flex;align-items:center;justify-content:center;color:var(--gold-l)}
 #nav #next{padding:0 15px 0 19px}
 #nav #next.go{border-color:#f0cf8e;background:rgba(74,53,22,.78);color:#fff0cc}
-#nav .nb:disabled{opacity:.28}#nav #next:disabled{visibility:hidden}
+#nav .nb:disabled{opacity:.28}#nav #next:disabled{display:none}
 .venue,.ev .v,.verse{text-wrap:balance}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff0c6;outline-offset:3px}
 #dots{display:flex;gap:7px;align-items:center}
@@ -220,7 +220,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .langs svg{width:16px;height:16px;color:#f0cf8e;margin-right:4px;flex:none}
 .langs button,body.ta .langs button{height:34px;padding:0 10px;border-radius:999px;font-family:'Montserrat','Tiro Tamil',sans-serif;font-size:13px;line-height:34px;letter-spacing:0;white-space:nowrap;color:rgba(246,227,184,.72);transition:background .3s,color .3s}
 .langs button[data-l=ta],body.ta .langs button[data-l=ta]{font-size:13.5px}
-.langs button.on,body.ta .langs button.on{background:linear-gradient(135deg,#ffe0a6,#e2ad5c);color:#2a1a08;font-weight:500}
+.langs button.on,body.ta .langs button.on{background:rgba(246,202,122,.7);color:#140b02;font-weight:600}
 #langTop{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:21;opacity:0;transition:opacity 1.2s ease 1.6s}
 body.ready #langTop{opacity:1}
 body.inside #langTop,#welcome.gone~#langTop{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility 0s .6s}
@@ -235,7 +235,7 @@ body.ta #detailsBtn{letter-spacing:0}
 .ev .eb{margin-top:3px}
 .ev .v{font-size:1.32rem;font-weight:500;color:var(--gold-l);margin-top:7px;line-height:1.2}
 .ev .addr{font-size:min(1.08rem,4.5vw);margin:3px 0 11px;line-height:1.35}
-.cta{display:flex;align-items:center;justify-content:center;width:100%;max-width:400px;min-height:54px;margin:18px auto 0;border-radius:999px;font-size:1.35rem;font-weight:600;color:#2a1a08;background:linear-gradient(135deg,#ffe0a6,#e2ad5c)}
+.cta{display:flex;align-items:center;justify-content:center;width:fit-content;min-width:230px;min-height:46px;padding:8px 30px;margin:18px auto 0;border-radius:999px;font-size:1.25rem;font-weight:600;background:rgba(246,202,122,.7);border:1.5px solid #07080d;color:#140b02;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .pick{display:flex;gap:8px;margin-top:12px}
 .pick button{flex:1;padding:13px 8px;border-radius:12px;border:1px solid rgba(226,189,120,.35);background:rgba(255,255,255,.04);font-size:1.1rem;color:rgba(255,246,226,.85)}
 .pick button.on{border-color:#f0cf8e;background:rgba(240,207,142,.17);color:#fff6e2}
@@ -248,7 +248,7 @@ body.ta #detailsBtn{letter-spacing:0}
 body.ta,body.ta button,body.ta input,body.ta textarea{font-family:'Cormorant Garamond','Tiro Tamil',serif}
 body.ta .eb,body.ta .act,body.ta .hint,body.ta .pill,body.ta .toast,body.ta #enter,body.ta #welcome .top,body.ta #welcome .note,body.ta #catchHint,body.ta .cd small,body.ta .time small{font-family:'Montserrat','Tiro Tamil',serif;letter-spacing:0;text-indent:0;margin-right:0;text-transform:none}
 body.ta .eb,body.ta .hint{font-size:.88rem}body.ta .act{font-size:.84rem;padding:9px 13px}body.ta .pill{font-size:.84rem}body.ta .toast{font-size:.84rem}
-body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(1.04rem,4.4vw,1.2rem);padding:16px 30px}body.ta #welcome .note{font-size:.84rem}
+body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(1.02rem,4.2vw,1.15rem);padding:10px 26px}body.ta #welcome .note{font-size:.84rem}
 body.ta .name,body.ta .venue,body.ta .date-big{font-family:'Cormorant Garamond','Tiro Tamil',serif;letter-spacing:0}
 body.ta .fam .nm{font-size:clamp(1.3rem,5.8vw,1.9rem);line-height:1.3;margin-top:6px!important}body.ta .fam .amp{font-size:1.6rem;line-height:1;margin:4px 0 0!important}body.ta .fam .it{font-size:min(.88rem,3.7vw)!important;line-height:1.55}body.ta .fam .sep{margin:6px auto!important}body.ta .fam .lead{font-size:min(.94rem,3.8vw)!important;margin-top:9px!important;line-height:1.6}body.ta .venue{font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.35}body.ta .date-big{font-size:clamp(1.8rem,8vw,2.6rem)}body.ta .fam .par{font-size:min(.84rem,3.3vw);line-height:1.5;margin-top:1px;white-space:nowrap}body.ta .chap{padding:0 12px}
 body.ta .addr{font-size:min(.92rem,3.8vw);line-height:1.65}body.ta .lead{font-size:min(1.06rem,4.35vw)!important;line-height:1.65}body.ta .it{line-height:1.7}body.ta .verse{font-size:clamp(1.2rem,5.2vw,1.7rem)!important;line-height:1.6}
@@ -270,7 +270,6 @@ body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height
   color:var(--ivory);font-family:'Cormorant Garamond',serif;font-size:1.15rem;outline:none;resize:none}
 .sheet input::placeholder,.sheet textarea::placeholder{color:rgba(246,227,184,.4)}
 .sheet .row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.sheet .solid{background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent}
 .toast{position:fixed;left:50%;top:66px;transform:translate(-50%,-20px);opacity:0;z-index:40;background:rgba(7,10,24,.85);border:1px solid rgba(226,189,120,.6);
   font-family:'Montserrat',sans-serif;font-size:.86rem;letter-spacing:0;line-height:1.35;padding:11px 20px;border-radius:999px;transition:all .35s;pointer-events:none;color:var(--gold-l)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -687,9 +686,9 @@ function next(){
   if(busy||!inside) return;
   if(cur<unlocked-1){ setCur(cur+1); return; }
   if(unlocked>=N) return;
-  // the button always moves on, with or without the star: a lantern rises and the next words appear
-  star.state='idle'; star.s.visible=false; star.trail.forEach(t=>t.visible=false); held.visible=false;
-  releaseHeld(()=>{ unlocked++; setCur(unlocked-1); spawnStar(2.4); });
+  // the same moment as tapping the star: it flies into the lantern, lights it, and the lantern rises
+  if(star.state!=='fall'){ startFall(); star.loc.copy(star.a); star.loc.y*=.86; star.s.position.copy(onScreen(star.loc)); }     // none in the sky just now: one comes down from the top
+  catchStar();
 }
 function prev(){ if(busy||cur<=0) return; setCur(cur-1); }
 $('#release').onclick=next; $('#next').onclick=next; $('#prev').onclick=prev;
@@ -850,7 +849,7 @@ const ACTIONS=[
   ()=>`<a class="act" href="${gmaps(MAPS.ceremony.q)}" target="_blank" rel="noopener">${ICON.pin}${tr('Directions')}</a><button class="act" data-a="map-ceremony">${ICON.map}${tr('View map')}</button>`,
   ()=>`<a class="act" href="${gmaps(MAPS.reception.q)}" target="_blank" rel="noopener">${ICON.pin}${tr('Directions')}</a><button class="act" data-a="map-reception">${ICON.map}${tr('View map')}</button>`,
   ()=>`<a class="act" href="${gcal}" target="_blank" rel="noopener">${ICON.cal}Google Calendar</a><button class="act" data-a="ics">${ICON.dl}Apple / Outlook</button>`,
-  ()=> wished ? `<span class="hint">${tr('Your wish has been saved for the couple ✦')}</span>` : `<button class="act" data-a="wish" style="background:linear-gradient(135deg,#ffd896,#e2a85a);color:#2a1a08;border-color:transparent">${ICON.wish}${tr('Make a wish')}</button>`,
+  ()=> wished ? `<span class="hint">${tr('Your wish has been saved for the couple ✦')}</span>` : `<button class="act solid" data-a="wish">${ICON.wish}${tr('Make a wish')}</button>`,
   ()=>(RSVP?`<button class="act solid" data-a="rsvp">${lang==='ta'?TA.rsvpBtn:'Will you join us?'}</button>`:'')+`<button class="act" data-a="share">${ICON.share}${tr('Share invite')}</button><button class="act" data-a="all">✦ ${tr('Light up the sky')}</button>`
 ];
 $('#actions').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
