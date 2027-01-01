@@ -92,16 +92,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lead{font-size:1.45rem;font-weight:300;line-height:1.45}
 
 /* Upright screens: every word stays in the sky, above the church towers */
-@media(max-aspect-ratio:1/1){#story{top:64px;height:calc(57.5vh - 64px);height:calc(57.5dvh - 64px)}}
-/* Wide screens: fill more of the sky */
-@media(min-width:900px) and (min-aspect-ratio:1/1){
-  #story{top:66px;height:57vh}
-  #welcome h1 img{width:min(50vh,620px)}
-  .fam .nm,body.ta .fam .nm{font-size:min(8.6vh,5.4rem)}.fam .it{font-size:1.2rem!important}.fam .par{font-size:1.25rem}.fam .lead{font-size:1.5rem!important}
-  body.ta .fam .nm{font-size:min(6vh,3.4rem)}
-  .venue{font-size:min(8vh,4.6rem)}.time{font-size:min(9vh,5rem)}.date-big{font-size:min(10vh,5.6rem)}.cd b{font-size:3.4rem}.cd div{min-width:96px}.addr{font-size:1.4rem}.chap .eb{font-size:1.05rem}.lead{font-size:1.9rem}
-  .verse{max-width:860px}
-}
+@media(max-aspect-ratio:1/1){#story{top:calc(64px*var(--ui,1));height:calc(57.5vh - 64px*var(--ui,1));height:calc(57.5dvh - 64px*var(--ui,1))}}
+/* Bigger screens (--ui is set by the page from the screen's size): buttons, panels and the front page all grow together */
+body.grow #welcome,body.grow .pill,body.grow #langTop,body.grow #dock,body.grow .sheet,body.grow #catchHint,body.grow .toast,body.grow #reward,body.grow .mem .card,body.grow .mem .glint,body.grow .fb-in,body.grow .fb-top .langs{zoom:var(--ui)}
+body.grow .sheet{max-height:calc(90vh/var(--ui))!important}body.grow .sheet iframe{height:calc(52vh/var(--ui))}
+body.tall #welcome{padding-top:calc(8vh/var(--ui))}
+body.tall #welcome h1 img{width:calc(80vw/var(--ui))}
+body.tall .fb-top{padding-top:9vh}body.tall .fb-top img{width:72vw}body.tall .fb-top p{font-size:calc(1.45rem*var(--ui))}
+/* Laptops: the church keeps the left, the words take the whole open sky on the right */
+body.wide #story{left:36vw;right:2vw;top:calc(62px*var(--ui));height:calc(70vh - 62px*var(--ui))}
+body.wide #welcome{padding:calc(7vh/var(--ui)) calc(2vw/var(--ui)) calc(4vh/var(--ui)) calc(36vw/var(--ui))}
+body.wide #welcome h1 img{width:calc(min(58vh,46vw)/var(--ui))}
+body.wide #welcome .tag{font-size:1.7rem}body.wide #welcome .date{font-size:1.6rem}
+body.wide #dock{left:calc(36vw/var(--ui));right:calc(2vw/var(--ui));background:none;padding-top:0}
+body.wide #catchHint{left:calc(67vw/var(--ui))}
+body.wide .fam p br{display:none}
+body.wide .fam .nm{font-size:4rem}body.wide.ta .fam .nm{font-size:2.5rem}body.wide .fam .it{font-size:1.2rem!important}body.wide .fam .par{font-size:1.3rem}body.wide .fam .lead{font-size:1.5rem!important}
+body.wide.ta .fam .it,body.wide.ta .fam .par{font-size:1.05rem!important}body.wide.ta .fam .lead{font-size:1.15rem!important;max-width:620px;text-wrap:balance}
+body.wide .verse{max-width:15em}
+body.tall .venue{max-width:7.4em}body.tall.ta .venue{max-width:9em}
+body.wide #dots{padding:10px 13px;border-radius:99px;background:rgba(7,10,24,.62)}
 
 /* ---------- Little memories hidden around the garden ---------- */
 #story{transition:opacity .7s ease}
@@ -303,15 +313,15 @@ body.ta .fb-top p{font-size:min(1.15rem,4.7vw)}body.ta .fb-in{padding-left:12px;
 <!-- Words written in the sky -->
 <div id="story">
   <div class="chap fam" data-c="0">
-    <p class="it" style="--i:0;font-size:1rem" data-t="c0a">In the name of the Father,<br>and of the Son, and of the Holy Spirit</p>
+    <p class="it" style="--i:0;font-size:1rem" data-t="c0a">In the name of the Father, <br>and of the Son, and of the Holy Spirit</p>
     <div class="sep" style="--i:0;margin:10px auto"></div>
-    <p class="it" style="--i:1;font-size:1rem" data-t="c0b">With the blessings of Almighty God<br>and the love of our families</p>
+    <p class="it" style="--i:1;font-size:1rem" data-t="c0b">With the blessings of Almighty God <br>and the love of our families</p>
     <div class="name nm glow" style="--i:2;margin-top:12px" data-t="bride">Nancy Priyadharshini</div>
     <div class="par" style="--i:2" data-t="brideP"><i>daughter of</i> Mr. Christopher Franklin &amp; Mrs. Lalitha</div>
     <div class="amp" style="--i:3;margin:2px 0">&amp;</div>
     <div class="name nm glow" style="--i:4" data-t="groom">Ajay Raj</div>
     <div class="par" style="--i:4" data-t="groomP"><i>son of</i> Mr. Rajasubramanian &amp; Mrs. Karthiyayini</div>
-    <p class="lead glow" style="--i:5;margin-top:12px;font-size:1.15rem" data-t="c0c">joyfully invite you to celebrate<br>their <i>Holy Matrimony</i></p>
+    <p class="lead glow" style="--i:5;margin-top:12px;font-size:1.15rem" data-t="c0c">joyfully invite you to celebrate <br>their <i>Holy Matrimony</i></p>
   </div>
   <div class="chap" data-c="4">
     <p class="eb" style="--i:0" data-t="hm">Holy Matrimony</p>
@@ -418,13 +428,13 @@ body.ta .fb-top p{font-size:min(1.15rem,4.7vw)}body.ta .fb-in{padding-left:12px;
     <p data-t="day">Monday · 01 February 2027</p>
   </div>
   <div class="fb-in">
-    <p class="lead" data-t="c0b">With the blessings of Almighty God<br>and the love of our families</p>
+    <p class="lead" data-t="c0b">With the blessings of Almighty God <br>and the love of our families</p>
     <div class="name" style="margin-top:16px" data-t="bride">Nancy Priyadharshini</div>
     <div class="par" data-t="brideP"><i>daughter of</i> Mr. Christopher Franklin &amp; Mrs. Lalitha</div>
     <div class="amp">&amp;</div>
     <div class="name" data-t="groom">Ajay Raj</div>
     <div class="par" data-t="groomP"><i>son of</i> Mr. Rajasubramanian &amp; Mrs. Karthiyayini</div>
-    <p class="lead" style="margin-top:16px" data-t="c0c">joyfully invite you to celebrate<br>their <i>Holy Matrimony</i></p>
+    <p class="lead" style="margin-top:16px" data-t="c0c">joyfully invite you to celebrate <br>their <i>Holy Matrimony</i></p>
     <div id="fbDay"></div>
     <button class="cta" data-rsvp hidden data-t="rsvp">Will you join us?</button>
     <div class="sheetless row" style="margin-top:14px"><a class="act" data-cal target="_blank" rel="noopener" data-t="atc">Add to calendar</a></div>
@@ -434,6 +444,11 @@ body.ta .fb-top p{font-size:min(1.15rem,4.7vw)}body.ta .fb-in{padding-left:12px;
 <script>
 /* Everything here works even on phones that cannot draw the 3D garden. */
 const $ = s=>document.querySelector(s);
+/* "tall": tablets, and phones showing the desktop site. "wide": laptops. --ui is how much buttons and panels grow. */
+function screenSize(){ const W=document.documentElement.clientWidth, H=window.innerHeight, tall=W<=H&&W>=600, wide=W>H&&W>=900&&H>=540, b=document.body;
+  const ui=tall?Math.min(2.1,W/500):wide?Math.max(1.05,Math.min(1.9,Math.min(H/660,W/1180))):1;
+  b.style.setProperty('--ui',ui.toFixed(3)); b.classList.toggle('grow',ui>1); b.classList.toggle('tall',tall); b.classList.toggle('wide',wide); }
+addEventListener('resize',screenSize); screenSize();
 function showPlain(){ if(window.inviteOpen) return; document.body.classList.add('plain','ready'); }     // the simple page, with the same details and reply
 /* =================== CONFIG ===================
    WISH_FORM: wishes and replies are both saved into your Google Form → Google Sheet.
@@ -456,9 +471,9 @@ const MAPS = { ceremony:{title:"Our Lady of Lourdes Church",q:"Our Lady of Lourd
    Words on the page carry data-t="key"; the English is what is written in the page, the Tamil is here. */
 const TA={
   top:'எங்கள் திருமண அழைப்பிதழ்', tag:'இரு பாதைகள், இனி ஒரே பயணம்', next:'அடுத்து', enter:'அழைப்பிதழைத் திறக்க', note:'இசையுடன் · சுற்றிப் பார்க்க நகர்த்துங்கள்',
-  c0a:'தந்தை, மகன், தூய ஆவியாரின்<br>பெயராலே', c0b:'எல்லாம் வல்ல இறைவனின் ஆசியுடனும்<br>எங்கள் குடும்பத்தினரின் அன்புடனும்',
+  c0a:'தந்தை, மகன், தூய ஆவியாரின் <br>பெயராலே', c0b:'எல்லாம் வல்ல இறைவனின் ஆசியுடனும் <br>எங்கள் குடும்பத்தினரின் அன்புடனும்',
   bride:'நான்சி பிரியதர்ஷினி', brideP:'திரு. கிறிஸ்டோபர் ஃபிராங்கிளின் – திருமதி. லலிதா<br><i>தம்பதியரின் அன்புப் புதல்வி</i>', groom:'அஜய் ராஜ்', groomP:'திரு. ராஜசுப்பிரமணியன் – திருமதி. கார்த்தியாயினி<br><i>தம்பதியரின் அன்புப் புதல்வன்</i>',
-  c0c:'இவர்களது <i>திருமணத் திருப்பலியில்</i><br>குடும்பத்துடன் வருகைதந்து வாழ்த்தியருள<br>அன்புடன் அழைக்கின்றோம்',
+  c0c:'இவர்களது <i>திருமணத் திருப்பலியில்</i> <br>குடும்பத்துடன் வருகைதந்து வாழ்த்தியருள <br>அன்புடன் அழைக்கின்றோம்',
   hm:'திருமணத் திருப்பலி', t1:'<small>மாலை</small>3:00<small>மணி</small>', t1s:'மாலை 3:00 மணி', v1:'புனித லூர்து அன்னை ஆலயம்', a1:'எண். 47, ராஜ ராஜேஸ்வரி நகர்,<br>3வது குறுக்குத் தெரு, கணேஷ் நகர்,<br>மடிப்பாக்கம், சென்னை – 600 091',
   wr:'திருமண வரவேற்பு', t2:'<small>மாலை</small>6:30<small>மணி முதல்</small>', t2s:'மாலை 6:30 மணி முதல்', v2:'வாணி பேலஸ் திருமண மண்டபம்', a2:'எண். 19, திருவின் நகர், ஈச்சங்காடு சந்திப்பு,<br>கீழ்க்கட்டளை, சென்னை – 600 117',
   day:'திங்கட்கிழமை · 01 பிப்ரவரி 2027', std:'நாளைக் குறித்துக்கொள்ளுங்கள்', date:'01 பிப்ரவரி 2027', dayC:'திங்கட்கிழமை · சென்னை', cd1:'நாட்கள்', cd2:'மணி', cd3:'நிமிடம்', cd4:'விநாடி',
@@ -543,7 +558,7 @@ const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
   uniforms:{map:{value:null},uW:{value:new THREE.Vector2(1,1)},uB:{value:new THREE.Vector4(0,0,1,1)},uDim:{value:0}},
   vertexShader:`varying vec2 vQ; void main(){ vQ=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }`,
   fragmentShader:`precision highp float; uniform sampler2D map; uniform vec2 uW; uniform vec4 uB; uniform float uDim; varying vec2 vQ;
-    void main(){ vec2 p=vec2(vQ.x,1.-vQ.y)*uW; vec2 t=(p-uB.xy)/uB.zw;
+    void main(){ vec2 p=vec2(vQ.x,1.-vQ.y)*uW; vec2 t=(p-uB.xy)/uB.zw; t.x+=.31*step(t.y,0.);
       vec3 c=textureLod(map,vec2(fract(t.x),1.-clamp(abs(t.y),.001,.999)),0.).rgb;
       gl_FragColor=vec4(c*vec3(uDim,uDim,uDim+(1.-uDim)*.12*step(.01,uDim)),1.);
       #include <colorspace_fragment>
@@ -551,7 +566,7 @@ const dome=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
 dome.frustumCulled=false; dome.renderOrder=-10; world.add(dome);
 new THREE.TextureLoader().load('garden.webp?v=3',t=>{ setTimeout(sceneReady,60); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter; dome.material.uniforms.map.value=t; dome.material.uniforms.uDim.value=1; renderer.initTexture(t); $('#gl').classList.add('ready'); },undefined,()=>sceneReady());
 // where the garden sits on this screen: the very same place on the front page and inside
-function gardenBox(){ const W=VW, H=VH, h=Math.max(H,W>H?H*1.3:0,1.4*W/GARDEN.ratio), w=h*GARDEN.ratio; return {x:W*(W>H?.3:.181)-w*GARDEN.u,y:W<=H&&W<900?H*.075:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)),w,h}; }
+function gardenBox(){ const W=VW, H=VH, h=Math.max(H,W>H?H*1.3:0,1.4*W/GARDEN.ratio), w=h*GARDEN.ratio; return {x:W*(W>H?.3:.181)-w*GARDEN.u,y:W<=H?H*.075:Math.min(0,Math.max(H-h,H*.8-h*GARDEN.door)),w,h}; }
 
 /* twinkling points shader (stars, fireflies, constellation) */
 function twinkleMat(speed=1){
@@ -643,8 +658,12 @@ function showText(i){
   if(i<0){ story.classList.remove('has'); return; }
   textTimer=setTimeout(()=>{ chaps[i].classList.add('on'); story.classList.add('has'); },180);
 }
-/* long scenes are gently reduced so they always fit the sky on this screen */
-function fitChaps(){ const room=story.clientHeight-4; chaps.forEach(c=>{ c.style.zoom=1; const k=c.children, a=k[0], b=k[k.length-1], h=b.offsetTop+b.offsetHeight-a.offsetTop; if(h>room) c.style.zoom=Math.max(.8,room/h); }); }
+/* each scene is sized to fill the sky on this screen: a little smaller on short phones, much larger on big screens, without breaking its lines */
+function fitChaps(){ const room=story.clientHeight-4, B=document.body.classList, max=B.contains('tall')?2.7:B.contains('wide')?Math.max(2,1.9*parseFloat(document.body.style.getPropertyValue('--ui'))):1;
+  chaps.forEach(c=>{ const k=c.children, H=z=>{ c.style.zoom=z; return k[k.length-1].getBoundingClientRect().bottom-k[0].getBoundingClientRect().top; };
+    const h=H(1); if(h>room){ H(Math.max(.8,room/h)); return; }
+    let z=1; for(let t=1.05;t<=max;t+=.05){ const n=H(t); if(n>room||n>h*t*1.04||[...k].some(e=>{ const r=e.getBoundingClientRect(), p=story.getBoundingClientRect(); return r.left<p.left+8||r.right>p.right-8; })) break; z=t; }
+    c.style.zoom=z; }); }
 onLang.push(fitChaps); addEventListener('resize',fitChaps); document.fonts&&document.fonts.ready.then(fitChaps); document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitChaps);
 function setCur(i){
   cur=i; showText(i);
@@ -697,19 +716,20 @@ const STARTEX=(()=>{ const z=256,c=document.createElement('canvas'); c.width=c.h
   [[0,1],[Math.PI/2,1],[Math.PI/4,.55],[-Math.PI/4,.55]].forEach(([a,l])=>{ x.save(); x.translate(C,C); x.rotate(a); const lg=x.createLinearGradient(-C*l,0,C*l,0);
     lg.addColorStop(0,'rgba(255,240,210,0)'); lg.addColorStop(.5,'rgba(255,252,240,.95)'); lg.addColorStop(1,'rgba(255,240,210,0)'); x.fillStyle=lg; x.fillRect(-C*l,-2.2*l,2*C*l,4.4*l); x.restore(); });
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
-const star={s:new THREE.Sprite(new THREE.SpriteMaterial({map:STARTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),trail:[],hist:[],loc:new THREE.Vector3(),state:'idle',t:0,wait:0,a:new THREE.Vector3(),b:new THREE.Vector3(),from:new THREE.Vector3(),ph:0};
+const star={s:new THREE.Sprite(new THREE.SpriteMaterial({map:STARTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),trail:[],hist:[],loc:new THREE.Vector3(),state:'idle',t:0,wait:0,a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3(),far:0,near:0,from:new THREE.Vector3(),ph:0};
 star.s.visible=false; star.s.renderOrder=20; scene.add(star.s);
 for(let i=0;i<14;i++){ const tr=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe6b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})); tr.visible=false; tr.renderOrder=19; scene.add(tr); star.trail.push(tr); }
 const onScreen=v=>v.clone().applyQuaternion(camera.quaternion).add(camera.position), offScreen=v=>v.clone().sub(camera.position).applyQuaternion(camera.quaternion.clone().invert());
 function camPoint(x,y,z,out){ return out.set(x,y,z).applyQuaternion(camera.quaternion).add(camera.position); }
 function spawnStar(delay=1.4){ if(star.state==='fall'||star.state==='fly') return; star.state='wait'; star.wait=delay; }
-/* The star never crosses the words: beside them where there is room, otherwise over the garden below them. */
+/* The star always falls from the top of the sky. Where there is room it comes down beside the words; on phones it slips down the edge,
+   small and faint like a distant star while it is behind the words, then shines out in the open sky below them. */
 function starPath(){ const W=VW,H=VH,z=6.5,k=Math.tan(camera.fov*Math.PI/360)*z, P=(x,y,o)=>o.set((x/W*2-1)*k*camera.aspect,(1-y/H*2)*k,-z);
   let L=W/2,R=W/2,B=H*.3; document.querySelectorAll('.chap.on>*,#catchHint.first:not(.off)').forEach(e=>{ const r=e.getBoundingClientRect(); L=Math.min(L,r.left); R=Math.max(R,r.right); B=Math.max(B,r.bottom); });
-  const side=Math.random()<.5?-1:1, room=Math.min(L,W-R);
-  if(room>=170){ const x=side<0?L-room*.45:R+room*.45; P(x+side*50,-50,star.a); P(x-side*10,H*.72,star.b); return; }
+  let side=Math.random()<.5?-1:1; if(Math.max(L,W-R)>=170&&(side<0?L:W-R)<170) side=-side; const room=side<0?L:W-R;
+  if(room>=170&&W>H){ const x=side<0?L-room*.45:R+room*.45; P(x+side*50,-50,star.a); P(x-side*10,H*.72,star.b); star.c.lerpVectors(star.a,star.b,.5); star.far=0; return; }
   const dock=($('#actions').children.length?$('#actions'):$('#nav')).getBoundingClientRect().top; let top=B+48, bot=dock-40; if(bot<top) top=bot=Math.max(B+30,(top+bot)/2);
-  P(side>0?W+40:-40,top,star.a); P(side>0?-40:W+40,bot,star.b); }
+  const X=f=>side>0?W*f:W*(1-f); P(X(.86),-50,star.a); P(X(1.0),top,star.c); P(X(.3),bot,star.b); star.far=P(0,B+14,new THREE.Vector3()).y; star.near=P(0,B+60,new THREE.Vector3()).y; }
 function startFall(){ starPath();
   star.state='fall'; star.t=0; star.ph=Math.random()*6; star.hist.length=0; star.s.visible=true; if(AC&&playing){ const t=AC.currentTime+.02; bell(96,t,.05); bell(100,t+.12,.04); } }
 function catchStar(){ if(star.state!=='fall'||busy) return; star.state='fly'; star.t=0; star.from.copy(offScreen(star.s.position));
@@ -720,8 +740,8 @@ function starLanded(){ star.state='idle'; star.s.visible=false; star.trail.forEa
 function updateStar(dt,t){
   if(star.state==='wait'){ if(inside&&!busy&&cur>=unlocked-1&&unlocked<N&&!$('#sheetBg').classList.contains('show')){ star.wait-=dt; if(star.wait<=0) startFall(); } return; }
   if(star.state==='fall'){ star.t+=dt/9; const q=star.t; if(q>=1){ star.state='idle'; star.s.visible=false; star.trail.forEach(s=>s.visible=false); spawnStar(.6); return; }
-    star.loc.lerpVectors(star.a,star.b,q); star.loc.x+=Math.sin(q*6+star.ph)*.12; star.s.position.copy(onScreen(star.loc)); const tw=1+Math.sin(t*9)*.12;
-    star.s.scale.setScalar(.95*tw); star.s.material.opacity=Math.min(1,q*6)*(q>.85?(1-q)/.15:1); star.s.material.rotation=t*.6; }
+    const u=1-Math.pow(1-q,1.7), v=1-u; star.loc.set(0,0,0).addScaledVector(star.a,v*v).addScaledVector(star.c,2*u*v).addScaledVector(star.b,u*u); const lit=star.far?1-THREE.MathUtils.smoothstep(star.loc.y,star.near,star.far):1; star.s.position.copy(onScreen(star.loc)); const tw=1+Math.sin(t*9)*.12;
+    star.s.scale.setScalar((.42+.53*lit)*tw); star.s.material.opacity=(.5+.5*lit)*(q>.85?(1-q)/.15:1); star.s.material.rotation=t*.6; }
   else if(star.state==='fly'){ star.t+=dt/2.1; const q=Math.min(star.t,1), e=q*q*(3-2*q); const target=held.position.clone(); target.y+=.121*HELD; target.copy(offScreen(target));
     const mid=star.from.clone().lerp(target,.5); mid.y+=.6; star.loc.set((1-e)*(1-e)*star.from.x+2*(1-e)*e*mid.x+e*e*target.x,(1-e)*(1-e)*star.from.y+2*(1-e)*e*mid.y+e*e*target.y,(1-e)*(1-e)*star.from.z+2*(1-e)*e*mid.z+e*e*target.z); star.s.position.copy(onScreen(star.loc));
     star.s.scale.setScalar(.95*(1-e*.7)); star.s.material.rotation=t*3; if(q>.8) heldGlow=1; star.s.material.opacity=1-THREE.MathUtils.smoothstep(q,.86,1); if(q>=1){ starLanded(); return; } }   // the star melts into the flame
