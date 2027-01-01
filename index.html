@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #enter,#openTip{pointer-events:auto;border:1px solid rgba(233,200,136,.85);background:rgba(16,20,34,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 #welcome.gone #enter,#welcome.gone #openTip{pointer-events:none}
 #enter{padding:19px 34px;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(.72rem,3.2vw,.9rem);letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#f3dcab;white-space:nowrap;animation:ring 2.6s ease-out 3.4s infinite}
-#openTip{position:absolute;left:50%;bottom:calc(100% + 15px);white-space:nowrap;padding:10px 18px;border-radius:12px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.14rem;line-height:1.1;color:#f8e6bd;
+#openTip{position:absolute;left:50%;bottom:calc(100% + 15px);width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-wrap:balance;padding:10px 18px;border-radius:12px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.14rem;line-height:1.1;color:#f8e6bd;
   opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.95);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
 #openTip::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#141829;border:solid rgba(233,200,136,.85);border-width:0 1px 1px 0;transform:rotate(45deg)}
 #openTip.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);animation:nudge 1.9s ease-in-out .9s infinite}
@@ -192,9 +192,17 @@ body:not(.ready) #welcome *{animation-play-state:paused!important}
 body.ready #detailsBtn{opacity:1}
 #detailsBtn svg{width:15px;height:15px}
 @media(max-width:600px){body.inside #detailsBtn{padding:0}body.inside #detailsBtn span{display:none}}
-.langBtn{font-family:'Tiro Tamil','Cormorant Garamond',serif;font-size:.98rem;line-height:1.2;color:#f8e6bd;border:1px solid rgba(233,200,136,.7);border-radius:999px;background:rgba(16,20,34,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:7px 20px 8px;white-space:nowrap;letter-spacing:0;text-transform:none}
-#welcome .langBtn{position:absolute;left:50%;bottom:calc(100% + 66px);transform:translateX(-50%);pointer-events:auto}
-#welcome.gone .langBtn{pointer-events:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.langs{display:inline-flex;align-items:center;height:40px;padding:0 4px 0 10px;gap:2px;border-radius:999px;border:1px solid rgba(233,200,136,.55);background:rgba(7,10,24,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.langs svg{width:16px;height:16px;color:#f0cf8e;margin-right:4px;flex:none}
+.langs button,body.ta .langs button{height:30px;padding:0 10px;border-radius:999px;font-family:'Montserrat','Tiro Tamil',sans-serif;font-size:12px;line-height:30px;letter-spacing:0;white-space:nowrap;color:rgba(246,227,184,.72);transition:background .3s,color .3s}
+.langs button[data-l=ta],body.ta .langs button[data-l=ta]{font-size:13.5px}
+.langs button.on,body.ta .langs button.on{background:linear-gradient(135deg,#ffe0a6,#e2ad5c);color:#2a1a08;font-weight:500}
+#langTop{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:21;opacity:0;transition:opacity 1.2s ease 1.6s}
+body.ready #langTop{opacity:1}
+body.inside #langTop,#welcome.gone~#langTop{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility 0s .6s}
+body.ta #detailsBtn{letter-spacing:0}
+@media(max-width:375px){#langTop{padding-left:4px}#langTop svg{display:none}.langs button{padding:0 9px}}
 #detailsSheet,#rsvpSheet{max-height:88vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ev{margin-top:14px;padding:15px 14px 16px;text-align:center;border:1px solid rgba(226,189,120,.32);border-radius:16px;background:rgba(255,236,196,.035)}
 .ev .t{font-size:1.75rem;font-weight:500;color:#fff6e2;margin-top:5px;line-height:1.1}
@@ -211,7 +219,7 @@ body.ready #detailsBtn{opacity:1}
 body.ta,body.ta button,body.ta input,body.ta textarea{font-family:'Cormorant Garamond','Tiro Tamil',serif}
 body.ta .eb,body.ta .act,body.ta .hint,body.ta .pill,body.ta .toast,body.ta #enter,body.ta #welcome .top,body.ta #welcome .note,body.ta #catchHint,body.ta .cd small,body.ta .time small{font-family:'Montserrat','Tiro Tamil',serif;letter-spacing:0;text-indent:0;margin-right:0;text-transform:none}
 body.ta .eb,body.ta .hint{font-size:.88rem}body.ta .act{font-size:.76rem;padding:9px 12px}body.ta .pill{font-size:.8rem}body.ta .toast{font-size:.84rem}
-body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(.94rem,4vw,1.12rem);padding:16px 30px}body.ta #welcome .note{font-size:clamp(.76rem,3.3vw,.9rem)}body.ta #openTip{font-size:1rem}
+body.ta #welcome .top{font-size:clamp(.86rem,3.7vw,1.1rem)}body.ta #welcome .tag{font-size:clamp(1.02rem,4.5vw,1.4rem)}body.ta #enter{font-size:clamp(.94rem,4vw,1.12rem);padding:16px 30px}body.ta #welcome .note{font-size:clamp(.76rem,3.3vw,.9rem)}body.ta #openTip{font-size:min(.95rem,3.9vw);line-height:1.5;padding:7px 16px}
 body.ta .name,body.ta .venue,body.ta .date-big{font-family:'Cormorant Garamond','Tiro Tamil',serif;letter-spacing:0}
 body.ta .fam .nm{font-size:clamp(1.3rem,5.8vw,1.9rem);line-height:1.3;margin-top:6px!important}body.ta .fam .amp{font-size:1.6rem;line-height:1;margin:4px 0 0!important}body.ta .fam .it{font-size:min(.88rem,3.7vw)!important;line-height:1.55}body.ta .fam .sep{margin:6px auto!important}body.ta .fam .lead{font-size:min(.94rem,3.8vw)!important;margin-top:9px!important;line-height:1.6}body.ta .venue{font-size:clamp(1.3rem,6vw,2.1rem);line-height:1.35}body.ta .date-big{font-size:clamp(1.8rem,8vw,2.6rem)}body.ta .fam .par{font-size:min(.84rem,3.3vw);line-height:1.5;margin-top:1px;white-space:nowrap}body.ta .chap{padding:0 12px}
 body.ta .addr{font-size:min(.92rem,3.8vw);line-height:1.65}body.ta .lead{font-size:min(1.06rem,4.35vw)!important;line-height:1.65}body.ta .it{line-height:1.7}body.ta .verse{font-size:clamp(1.2rem,5.2vw,1.7rem)!important;line-height:1.6}
@@ -256,7 +264,6 @@ body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height
   </div>
   <div>
     <div class="open in">
-      <button class="langBtn" type="button">தமிழ்</button>
       <button id="openTip" type="button" tabindex="-1" data-t="tip">Click here to open your invitation</button>
       <button id="enter" data-t="enter">Step into our story</button>
     </div>
@@ -320,6 +327,7 @@ body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height
 <div id="reward" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.500s-8-4.900-8-10.700A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8 3.100c0 5.800-8 10.700-8 10.700z"/></svg></i><b data-t="rw1">You’ve walked<br>through our story</b><span data-t="rw2">With love, Nancy &amp; Ajay</span></div>
 
 <button class="pill" id="detailsBtn" aria-label="Wedding details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="det">Details</span></button>
+<div class="langs" id="langTop" role="group" aria-label="Language / மொழி"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.800 3.800 6 3.800 9s-.8 6.200-3.800 9c-3-2.800-3.800-6-3.800-9S9 5.800 12 3z"/></svg><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 <button class="pill hud" id="musicBtn" aria-label="Toggle music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 
 <div id="catchHint" class="off first"><b>✦</b><span>Tap the falling star</span><b>✦</b></div>
@@ -357,7 +365,7 @@ body.ta .sheet h3{font-size:1.35rem}body.ta .ev .v{font-size:1.12rem;line-height
   <div class="ev"><p class="eb" data-t="wr">Wedding Reception</p><div class="t" data-t="t2s">6:30 PM onwards</div><div class="v" data-t="v2">Vani Palace Wedding Hall</div>
     <p class="addr" data-t="a2">No. 19, Thiruvin Nagar, Echankadu Junction,<br>Keelkattalai, Chennai – 600 117</p><a class="act solid" id="dir2" target="_blank" rel="noopener" data-t="dir">Directions</a></div>
   <div class="row"><button class="act" id="rsvpOpen" hidden data-t="rsvp">Will you join us?</button><a class="act" id="dcal" target="_blank" rel="noopener" data-t="atc">Add to calendar</a></div>
-  <div class="row"><button class="langBtn" type="button">தமிழ்</button><button class="act" data-close data-t="close">Close</button></div>
+  <div class="row"><div class="langs" role="group" aria-label="Language / மொழி"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.800 3.800 6 3.800 9s-.8 6.200-3.800 9c-3-2.800-3.800-6-3.800-9S9 5.800 12 3z"/></svg><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div><button class="act" data-close data-t="close">Close</button></div>
 </div>
 <div class="sheet" id="rsvpSheet">
   <h3 data-t="rsvp">Will you join us?</h3>
@@ -426,15 +434,15 @@ document.querySelectorAll('[data-t]').forEach(e=>e._en=e.innerHTML); document.qu
 const onLang=[];                                       // things drawn by the script that need redrawing
 function setLang(l){ lang=l; try{ localStorage.setItem('invite-lang',l); }catch(e){} document.documentElement.lang=l; document.body.classList.toggle('ta',l==='ta');
   document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=l==='ta'&&TA[e.dataset.t]||e._en); document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=l==='ta'&&TA[e.dataset.tp]||e._en);
-  document.querySelectorAll('.langBtn').forEach(b=>b.textContent=l==='ta'?'English':'தமிழ்'); onLang.forEach(f=>f()); }
-document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>setLang(lang==='ta'?'en':'ta')));
+  document.querySelectorAll('.langs button').forEach(b=>{ b.classList.toggle('on',b.dataset.l===l); b.setAttribute('aria-pressed',b.dataset.l===l); }); onLang.forEach(f=>f()); }
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* =================== RENDERER =================== */
 let renderer;
 try{ renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true}); }
-catch(e){ $('#fallback').style.display='block'; $('#welcome').style.display='none'; $('#detailsBtn').style.display='none'; document.body.classList.add('ready'); window.inviteOpen=true; throw e; }
+catch(e){ $('#fallback').style.display='block'; $('#welcome').style.display='none'; $('#detailsBtn').style.display=$('#langTop').style.display='none'; document.body.classList.add('ready'); window.inviteOpen=true; throw e; }
 const DPR=Math.min(devicePixelRatio,2);
 renderer.setPixelRatio(DPR);
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
