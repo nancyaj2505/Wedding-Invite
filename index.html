@@ -215,6 +215,7 @@ body.ta #detailsBtn{letter-spacing:0}
 .count div{display:flex;align-items:center;gap:6px}.count output{min-width:34px;text-align:center;font-size:1.35rem;color:var(--gold-l)}
 .count button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(226,189,120,.45);font-size:1.3rem;line-height:1;color:var(--gold-l)}
 
+.toast{width:max-content;max-width:calc(100vw - 40px);text-align:center}
 /* ---------- Tamil ---------- */
 body.ta,body.ta button,body.ta input,body.ta textarea{font-family:'Cormorant Garamond','Tiro Tamil',serif}
 body.ta .eb,body.ta .act,body.ta .hint,body.ta .pill,body.ta .toast,body.ta #enter,body.ta #welcome .top,body.ta #welcome .note,body.ta #catchHint,body.ta .cd small,body.ta .time small{font-family:'Montserrat','Tiro Tamil',serif;letter-spacing:0;text-indent:0;margin-right:0;text-transform:none}
@@ -394,7 +395,7 @@ import * as THREE from 'three';
      name, wish     : the entry.XXXXXXX ids of the "Name" and "Wish" questions
      attend, guests : the entry.XXXXXXX ids of the "Will you attend?" and "Number of guests" questions
    The "Will you join us?" button stays hidden until attend and guests are filled in. */
-const WISH_FORM = { url:"https://docs.google.com/forms/d/e/1FAIpQLSdg7CVKUGMbWvK4EShM_a65plw00jtF463fmTIMFLjZ755m5g/viewform", name:"entry.1167779463", wish:"entry.1460547125", attend:"", guests:"" };
+const WISH_FORM = { url:"https://docs.google.com/forms/d/e/1FAIpQLSdg7CVKUGMbWvK4EShM_a65plw00jtF463fmTIMFLjZ755m5g/viewform", name:"entry.1167779463", wish:"entry.1460547125", attend:"entry.793471877", guests:"entry.1286331070" };
 const WEDDING = new Date("2027-02-01T15:00:00+05:30").getTime();
 const EVENTS = [
   {key:"ceremony",title:"Holy Matrimony — Nancy & Ajay",start:"20270201T093000Z",end:"20270201T110000Z",
